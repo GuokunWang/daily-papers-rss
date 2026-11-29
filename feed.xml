@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>10月30日 (1/5) FOCUS: Active Critic Learning for Long-Horizon Language Model Agents</title>
-<link>https://arxiv.org/abs/2610.35801</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.35801</guid>
-<description><![CDATA[**作者**：Zhengping Jiang 等（约翰霍普金斯大学）
-
-**总结**：约翰霍普金斯大学团队提出 FOCUS：用主动学习选择最能降低 Critic 估计误差的状态做分支采样，以压缩边界上的段级价值做 TD(λ) 信用分配。Qwen3.5-9B 上 BrowseComp-Plus 达 55.4%，比最强基线高 7.2 个点，DeonticBench 与 LocBench 同样领先。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月30日-15主动-Critic-长程提效-10-30)]]></description>
-<pubDate>Fri, 30 Oct 2026 01:18:01 GMT</pubDate>
-</item>
-<item>
-<title>10月30日 (2/5) InterQ-RL: Interaction-Aware Correction of Execution Mismatch in Quantized Agentic RL</title>
-<link>https://arxiv.org/abs/2610.35303</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.35303</guid>
-<description><![CDATA[**作者**：Yingbo Hao 等（华南理工大学、腾讯）
-
-**总结**：华南理工大学与腾讯团队针对多轮 Agent RL 的量化 rollout：8bit 执行器与学习器之间的执行失配会沿策略历史累积，InterQ-RL 用有界前缀修正予以纠正且不增加前向。在 4 档设置中均为最强量化端点，与 BF16 差距在 0.7 个点以内，两档反超 BF16。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月30日-25量化-Rollout-失配修正-10-30)]]></description>
-<pubDate>Fri, 30 Oct 2026 01:18:01 GMT</pubDate>
-</item>
-<item>
-<title>10月30日 (3/5) Improving Reasoning with Rollout Agreement for Group-Based Policy Optimization</title>
-<link>https://arxiv.org/abs/2610.34951</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.34951</guid>
-<description><![CDATA[**作者**：Sohyun Son 等（庆熙大学）
-
-**总结**：庆熙大学团队发现 GRPO 组内正确轨迹的低一致性者虚假推理更多（35% 对 22%），提出把推理一致性加进正确轨迹的奖励。无需额外采样与外部评估器，1.5B 模型 5 个数学基准平均 pass@1 达 55.5%，超 GRPO 6.0 个点，虚假推理率从 32% 降至 18%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月30日-35Rollout-一致性奖励-10-30)]]></description>
-<pubDate>Fri, 30 Oct 2026 01:18:01 GMT</pubDate>
-</item>
-<item>
-<title>10月30日 (4/5) Priority-Preserving Advantage Aggregation for Multi-Reward Policy Optimization</title>
-<link>https://arxiv.org/abs/2610.34862</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.34862</guid>
-<description><![CDATA[**作者**：Xiangchi Yuan 等（佐治亚理工学院、达特茅斯学院、圣母大学）
-
-**总结**：佐治亚理工、达特茅斯与圣母大学团队指出多目标 RL 的加性聚合会让辅助优势翻转主目标偏好，提出符号保持的非对称优势聚合 PAPO。数学推理上 PAPO-GRPO 平均准确率 59.9%，同时长度合规率升至 87.6%；工具使用与安全对齐上同样保持主目标最优。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月30日-45多奖励优先级聚合-10-30)]]></description>
-<pubDate>Fri, 30 Oct 2026 01:18:01 GMT</pubDate>
-</item>
-<item>
-<title>10月30日 (5/5) When Fine-Grained Credit Assignment Helps and Hurts: Multimodal Agentic Reinforcement Learning through Video Editing</title>
-<link>https://arxiv.org/abs/2610.35497</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.35497</guid>
-<description><![CDATA[**作者**：Lei Zhao 等（宾夕法尼亚大学、Philo Labs）
-
-**总结**：宾夕法尼亚大学与 Philo Labs 团队以长程视频编辑为 testbed，系统比较细粒度信用分配：衰减过程奖励在 60 回合以上的 Fine Cut 上相对纯结果 GRPO 提升 45.4%，但在短任务上收益有限；固定权重过程奖励会越训越刷分，OPSD 则基本失效。
-
-**今日点评**：今天 5 篇有一个共同主题：RL 提效的瓶颈正在从采更多转向把信用分对地方——FOCUS 挑选分支位置、RoAR 筛掉虚假推理轨迹、PAPO 保住主目标、InterQ-RL 修正整段历史的执行失配、视频编辑研究给过程奖励设衰减。省预算的关键不是少采样，而是让每一份采样信号的指向更准。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月30日-55细粒度信用分配取舍-10-30)]]></description>
-<pubDate>Fri, 30 Oct 2026 01:18:01 GMT</pubDate>
-</item>
-<item>
 <title>10月31日 (1/5) Sandman: Building and Operating Sandboxes for Agentic Reinforcement Learning on Shared Kubernetes</title>
 <link>https://arxiv.org/abs/2610.39711</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2610.39711</guid>
@@ -1714,6 +1657,63 @@
 
 **今日点评**：今日五篇有个共同指向：RL 训练的账本正在被一笔笔算清——CARE-OPD 把长程蒸馏的训练时间砍掉 45%、MeterRouter 让多智能体按预算花钱、CAFA 把 GRPO 的反馈打分省掉近一半；另一边 PROVE 与在线环境修复在修奖励信号本身的可信度：一个治多智能体串通，一个堵验证器漏洞。另注：感恩节假期 arXiv 暂无新公告，本批为 11 月 25 日公告中尚未推送的精选。]]></description>
 <pubDate>Sat, 28 Nov 2026 00:56:10 GMT</pubDate>
+</item>
+<item>
+<title>11月29日 (1/5) Diverse Alternative Reasoning Traces for Hard Math Problems</title>
+<link>https://arxiv.org/abs/2611.34928</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.34928</guid>
+<description><![CDATA[**作者**：Lukas Aichberger 等（Apple、卡内基梅隆大学、约翰开普勒林茨大学）
+
+**总结**：Apple 团队提出 DART，从被拒绝的推理轨迹出发，拆解步骤并对高不确定性步骤生成多样化替代解；在同等采样预算下比蒙特卡洛采样多恢复 37% 的 DeepMath-103K 难题，每条被接受轨迹的成本低 30%。用挖掘轨迹后训练 Llama-3.1-8B-Instruct，在 MATH-500 与 AIME 六组评测中五组排名第一。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-15难数学题轨迹挖掘-11-29)]]></description>
+<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
+</item>
+<item>
+<title>11月29日 (2/5) PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL</title>
+<link>https://arxiv.org/abs/2611.33648</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.33648</guid>
+<description><![CDATA[**作者**：Kaiwen Hu 等（Meta、加州大学伯克利分校）
+
+**总结**：Meta 与伯克利的团队发现，SFT 阶段工具调用深度越高，GRPO 后工具使用越容易崩溃：High 组工具发起率跌破 10%，而 Low 组升至约 75%。按“每次工具调用前的推理长度”筛选、只保留前 25% 的 SFT 轨迹后，RL 后整体准确率从 66.13% 提升至 69.35%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-25SFT推理保工具调用-11-29)]]></description>
+<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
+</item>
+<item>
+<title>11月29日 (3/5) Beyond the Last Loop: Reinforcement Learning with a Teacher Extrapolated from the Model Itself</title>
+<link>https://arxiv.org/abs/2611.31939</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.31939</guid>
+<description><![CDATA[**作者**：Linghua Zhang（未注明机构）
+
+**总结**：循环语言模型自身藏着一个更强教师——从首个循环到末个循环外推的分布。ELGO 在 GRPO 之上加逐 token 蒸馏项指向该教师分布，在 Ouro-1.4B-Thinking 上五项数学基准平均 avg@8 从 62.32 提升至 64.20，全部优于纯 GRPO；而把奖励分摊到各循环的做法反而跌至 50.16。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-35模型自生教师做RL-11-29)]]></description>
+<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
+</item>
+<item>
+<title>11月29日 (4/5) Learning from Unreliable Operator References: Claim-Level Rewards for Customer Support Agents</title>
+<link>https://arxiv.org/abs/2611.34341</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.34341</guid>
+<description><![CDATA[**作者**：Dmitrii Stoianov 等（T-Tech）
+
+**总结**：T-Tech 的研究发现，约四分之一的人工客服回复事实声明在智能体知识库中缺乏依据。把回复拆成逐条声明验证、可验证声明作为 GRPO 奖励目标后，离线幻觉率从 13.6% 降至 8.6%；上线 A/B 测试中无需人工介入的会话占比从 63.3% 升至 80.8%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-45客服声明级GRPO奖励-11-29)]]></description>
+<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
+</item>
+<item>
+<title>11月29日 (5/5) Loupe: Reinforcing Knowledge-Intensive Video Generation Agents</title>
+<link>https://arxiv.org/abs/2611.31895</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.31895</guid>
+<description><![CDATA[**作者**：Kai Zeng 等（DP Technology、北京大学、蚂蚁集团）
+
+**总结**：Loupe 智能体先检索验证图文证据，再写带参考图的时序视频提示词，并用按提示词定制的细粒度评分（RBC）做步骤级 GRPO，且 RL 全程无需渲染视频。MiniMax-H3 在 Search-VBench 上的总分从 32.80 涨至 70.67，三个视频底座全部提升。
+
+**今日点评**：今日五篇有一个共同主题：RL 训练的收益越来越多来自“把奖励信号做细、做准”，而不是“把采样量堆大”。DART 在被拒绝轨迹里定向改写高不确定步骤，PRIOR 用调用前推理长度筛选 SFT 数据，ELGO 用模型自身的外推分布提供逐 token 的稠密信号，声明级奖励把客服回复拆到事实声明再计分，Loupe 则按提示词定制评分细则做步骤级 GRPO——五篇都在做同一件事：让每一次梯度更新都拿到更干净、更定位的反馈。值得注意的是，其中三篇（PRIOR、ELGO、声明级奖励）都报告了“粗粒度做法反而有害”的对照：奖励分摊到循环上会跌破基线，只看最终答案的 RL 会丢掉工具使用，只模仿人工回复会学到幻觉。高效 RL 的下一站，可能不是更大的 rollout 预算，而是更精细的信用分配。另：今日仍无 arXiv 新公告（感恩节假期），五篇均选自 11 月 24–25 日批次的剩余备选；下次公告预计 11 月 30 日（周一）00:00 UTC，届时将恢复按最新批次选题。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-55知识视频生成智能体-11-29)]]></description>
+<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
 </item>
 </channel>
 </rss>
