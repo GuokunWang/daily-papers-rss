@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>10月31日 (1/5) Sandman: Building and Operating Sandboxes for Agentic Reinforcement Learning on Shared Kubernetes</title>
-<link>https://arxiv.org/abs/2610.39711</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.39711</guid>
-<description><![CDATA[**作者**：Yiming Yan 等（Amazon）
-
-**总结**：Amazon 内部的 Sandman 把 Agent RL 的任务沙箱做成共享 Kubernetes 上的服务：任务镜像加一个小 daemon 即成为有状态沙箱，provider 与 pool 两层调度扛住突发创建。生产验证中 4 个 SWE 训练 campaign 创建了 313 万个沙箱，暖池把评分获取从 6.2 秒降到 0.12 秒，但空闲成本也随之翻倍，取舍必须算进成本里。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月31日-15共享集群沙箱服务-10-31)]]></description>
-<pubDate>Sat, 31 Oct 2026 00:55:36 GMT</pubDate>
-</item>
-<item>
-<title>10月31日 (2/5) SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2610.38391</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.38391</guid>
-<description><![CDATA[**作者**：Qirui Liu 等（浙江大学、蚂蚁集团）
-
-**总结**：SCOPE 指出长程 Agent RL 的结果奖励与步骤质量并不一致：成功轨迹里 29.8% 的步骤是错的，失败轨迹里 42.4% 的步骤是对的。它只在定位出的关键错误步上蒸馏 step-specific 的 hindsight skill，并用有界带符号系数防止辅助更新失稳。Qwen2.5-3B 在 ALFWorld 上达到 97.7%，未见任务上比 GRPO 高 23.2 个百分点且交互少 46.7%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月31日-25关键步选择性蒸馏-10-31)]]></description>
-<pubDate>Sat, 31 Oct 2026 00:55:36 GMT</pubDate>
-</item>
-<item>
-<title>10月31日 (3/5) Where to Learn and How Far to Roll Out: Efficient Adaptive Training for GUI Agents</title>
-<link>https://arxiv.org/abs/2610.39251</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.39251</guid>
-<description><![CDATA[**作者**：Yuxiang Chai 等（阿里巴巴、香港中文大学）
-
-**总结**：这篇把 GUI Agent 的 GRPO 训练从“每次从头滚完整轨迹”改成“从可恢复检查点出发、只练不确定的 pivot”：动作分歧选出策略真正犹豫的中间态，再按掌握程度在 Local、Suffix、Root 之间自适应推进。相比 Vanilla GRPO，环境交互减少 56–61%，MobileGym 与 CUA-Gym-Hub 的 held-out 表现反而更高。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月31日-35GUI-自适应训练提效-10-31)]]></description>
-<pubDate>Sat, 31 Oct 2026 00:55:36 GMT</pubDate>
-</item>
-<item>
-<title>10月31日 (4/5) Distributional Reward Calibration and Budget-Neutral Credit Assignment for Multimodal RLVR</title>
-<link>https://arxiv.org/abs/2610.40250</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.40250</guid>
-<description><![CDATA[**作者**：Lang Chen 等（通讯作者：深圳大学）
-
-**总结**：TACE 把 GRPO 优势估计拆成两步：样本级用一维最优传输把奖励秩映射到标准正态，替代会保留分布形状的线性标准化；token 级对证据对比做轨迹内秩校准并重归一化为均值 1，只重新分配 verifier 的信用、绝不放大总量。Qwen3-VL-8B 在 MMMU、MathVista、MathVision 上均领先 RLSD，但在 ZeroBench 与 WeMath 上回落，结果诚实地混合。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月31日-45两阶段优势信用分配-10-31)]]></description>
-<pubDate>Sat, 31 Oct 2026 00:55:36 GMT</pubDate>
-</item>
-<item>
-<title>10月31日 (5/5) Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI</title>
-<link>https://arxiv.org/abs/2610.38095</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.38095</guid>
-<description><![CDATA[**作者**：NVIDIA 等（NVIDIA）
-
-**总结**：NVIDIA 的 Nemotron 3.5 家族把效率做进架构与训练全链路：Super 为 120B 总参数、12B 激活的多模态模型，Lightning 为 30B 总参数、3B 激活的文本模型，混合 Mamba-Transformer 的 MoE 结构配合 RLVR/RLHF 与多教师在策略蒸馏。Super 在 SWE-bench Pro 上达到 51.78%，NVFP4 量化相对 BF16 的中位精度恢复为 99.62%。
-
-**今日点评**：今日 5 篇有一个共同主线：效率正在从“换一个目标函数”转向“重新分配预算与供给”——TACE 重新分配 verifier 的信用，SCOPE 与 GUI 自适应训练重新分配学习信号该落在哪一步、该滚多远，Sandman 重新分配沙箱这种环境供给，而 Nemotron 3.5 则把效率做进模型本身。单篇看都是提效，合起来看是 Agent RL 从“能跑起来”走向“跑得起、跑得稳”的工程化转折。读的时候建议按“我的瓶颈在信用、步骤、环境还是模型”对号入座，而不是把所有提效方法叠加使用。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--10月31日-55高效-MoE-智能体模型-10-31)]]></description>
-<pubDate>Sat, 31 Oct 2026 00:55:36 GMT</pubDate>
-</item>
-<item>
 <title>11月1日 (1/5) PIVOT: Progressive Intervention via Online Teacher Correction</title>
 <link>https://arxiv.org/abs/2610.40576</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2610.40576</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-55知识视频生成智能体-11-29)]]></description>
 <pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
+</item>
+<item>
+<title>11月30日 (1/5) Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?</title>
+<link>https://arxiv.org/abs/2611.32131</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.32131</guid>
+<description><![CDATA[**作者**：Tianliang Lv 等（百度 ERNIE 团队）
+
+**总结**：百度 ERNIE 团队系统对比推理努力训练的 OPD 与 RL 两条路：长度惩罚 RL 能把 AIME25 思考量压掉 70% 且精度不掉，但多档混训会塌档；多教师 OPD 把高中低三档干净分开，低/中档比高档少用 58%/43% 的思考 token。最后只用一个 token 级 KL 锚点，就能在单阶段 RL 里复现分档，成果用于 ERNIE-5.5-Flash-Preview。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月30日-15推理努力OPD-胜-RL-11-30)]]></description>
+<pubDate>Mon, 30 Nov 2026 01:01:58 +0000</pubDate>
+</item>
+<item>
+<title>11月30日 (2/5) Are We Rewarding the Wrong Module? Module-Specific Policy Optimization for Multimodal Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2611.32687</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.32687</guid>
+<description><![CDATA[**作者**：HuiSeong Cho 等（延世大学）
+
+**总结**：多模态 GRPO 让视觉编码器、投影器、LLM 共用同一份结果优势，感知对而答案错时视觉模块会被错罚。MSPO 用感知清单题单独给视觉编码器算置信度感知优势，Qwen2.5-VL-3B 七基准平均 35.20%→37.21%，7B 版 41.98%→44.03%，超过同期六个 RL 基线。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月30日-25多模态-RL-按模块分奖-11-30)]]></description>
+<pubDate>Mon, 30 Nov 2026 01:01:58 +0000</pubDate>
+</item>
+<item>
+<title>11月30日 (3/5) Agentic Reinforcement Learning with Immediate and Prospective Credit Assignment for Medical Visual Reasoning</title>
+<link>https://arxiv.org/abs/2611.33777</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.33777</guid>
+<description><![CDATA[**作者**：Yuqi Cheng 等（佐治亚理工学院、同济大学）
+
+**总结**：医疗 VQA 智能体要学会“看哪里、看几眼”：MedPACT 在 GRPO 里给每个视觉观察动作算即时信用与前瞻信用，Qwen3-VL-8B 底座在六个医疗 VQA 基准上全部最佳。4B 版相对 MedVR 生成 token 减少 85.4%、延迟降低 90.9%，小模型赢过 30B 大模型。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月30日-35医疗-VQA-信用分配-11-30)]]></description>
+<pubDate>Mon, 30 Nov 2026 01:01:58 +0000</pubDate>
+</item>
+<item>
+<title>11月30日 (4/5) Avalon-M1: Reinforcement Learning from Collective Rewards</title>
+<link>https://arxiv.org/abs/2611.32539</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.32539</guid>
+<description><![CDATA[**作者**：Iliyan Zarov 等（General Reasoning）
+
+**总结**：General Reasoning 提出 RLCR：CEO 带最多 8 名专家的智能体组织共享同一策略、按共同结果优势联合训练，120B 的 Avalon-M1-Mini 在 147 个环境上训练。8 人组织把 IMO-ProofBench-Advanced 从 23.8% 提到 39.0%，12 个基准平均分与单智能体相当、延迟只要约三分之一。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月30日-45多智能体组织式-RL-11-30)]]></description>
+<pubDate>Mon, 30 Nov 2026 01:01:58 +0000</pubDate>
+</item>
+<item>
+<title>11月30日 (5/5) How Many Samples Is RL Worth? Best-of-N versus RL Post-Training for Text-to-Image Models</title>
+<link>https://arxiv.org/abs/2611.33232</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.33232</guid>
+<description><![CDATA[**作者**：Salil Bhatnagar（博世研究院）
+
+**总结**：RL 后训练到底值多少次采样？在 SD3.5 Medium 与公开 Flow-GRPO 检查点上，398 条新提示人工实测：非位置类提示上 best-of-16 约等于一张 RL 图，位置类提示上 RL 遥遥领先（人找 8 张底图仅 52% 找对，RL 一张即 92%）。结论是 RL 的价值集中在基座模型“有但够不着”的能力上。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月30日-55一次-RL-顶多少采样-11-30)
+
+**今日点评**：今日五篇有个共同指向：奖励信号的“精度”与“性价比”——百度用 token 级稠密目标把推理努力分档，MSPO 与 MedPACT 把信用分到模块与观察动作，Avalon-M1 把优势分给整个智能体组织，而 BoN 对照则直接问 RL 的每一分提升值多少采样。五篇里最值得跟进的是百度这篇 OPD vs RL 与 MedPACT：一个给了推理降本的可抄配方（高档一个 KL 锚点），一个证明了小模型加细信用能赢过大模型。]]></description>
+<pubDate>Mon, 30 Nov 2026 01:01:58 +0000</pubDate>
 </item>
 </channel>
 </rss>
