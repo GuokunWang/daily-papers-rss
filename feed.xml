@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月2日 (1/5) Training Foundation Models with a Single Algorithm</title>
-<link>https://arxiv.org/abs/2610.40564</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.40564</guid>
-<description><![CDATA[**作者**：Yuda Song 等（卡内基梅隆大学、约翰斯·霍普金斯大学、Aurora Innovation）
-
-**总结**：该文把预训练、中训、SFT 与 RL 统一写成对成功分布的极大似然拟合，四个阶段共享一个加权似然损失，训练全程只改变数据混合比例。受控实验中统一训练在精度、覆盖与泛化上优于分阶段训练，且更好地保留了预训练通用能力。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月2日-15单算法统一训练-11-02)]]></description>
-<pubDate>Mon, 02 Nov 2026 00:58:48 +0000</pubDate>
-</item>
-<item>
-<title>11月2日 (2/5) When Does Closed-Loop Curriculum Adaptation Help GRPO? An Analysis on Countdown</title>
-<link>https://arxiv.org/abs/2610.39056</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.39056</guid>
-<description><![CDATA[**作者**：Yuv Raj Pant 等（德克萨斯基督教大学、德克萨斯农工大学金斯维尔分校）
-
-**总结**：ClosedLoopGaussian 每 100 步用探针估计各难度桶通过率，反馈调节高斯课程的推进速度与复习宽度，不改奖励、模型与 GRPO 优化器。Countdown 四种子平均精确匹配 42.4%，高于固定课程的 35.0% 与原生 GRPO 的 26.4%，且避免了原生 GRPO 在两个种子上塌到 7.7% 的情况。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月2日-25闭环课程-GRPO-11-02)]]></description>
-<pubDate>Mon, 02 Nov 2026 00:58:48 +0000</pubDate>
-</item>
-<item>
-<title>11月2日 (3/5) Reward-Adaptive Co-Evolution of Policy and Rubric</title>
-<link>https://arxiv.org/abs/2610.40096</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.40096</guid>
-<description><![CDATA[**作者**：Yizhu Chen 等（北京大学、百度、中科院自动化所）
-
-**总结**：RACE 按每组 rollout 的奖励信息量决定训策略、缓存给 rubric 训练还是屏蔽，并只在奖励持续饱和时切换进 rubric 阶段。Qwen3-8B 在八个下游任务上平均 73.0 分，全面超过固定交替基线 EvoLM，RewardBench2 也从 46.0 升至 49.2。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月2日-35奖励自适应共演化-11-02)]]></description>
-<pubDate>Mon, 02 Nov 2026 00:58:48 +0000</pubDate>
-</item>
-<item>
-<title>11月2日 (4/5) Learning to Reason from Reference Samples Alone: Reinforced Adversarial Learning for Modern LLM Post-Training</title>
-<link>https://arxiv.org/abs/2610.38851</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.38851</guid>
-<description><![CDATA[**作者**：Albert Bou 等（Edison Scientific Inc.）
-
-**总结**：RAL 只用参考答案、不给验证器与推理过程，让并行训练的 LLM 评委把“像参考答案的概率”作为生成器唯一的 RL 奖励。四位数乘法上 4B 评委达到 94.9% 精度、超过可验证奖励基线，NIH 基金摘要上人类评委误判率达到 55%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月2日-45参考答案对抗训练-11-02)]]></description>
-<pubDate>Mon, 02 Nov 2026 00:58:48 +0000</pubDate>
-</item>
-<item>
-<title>11月2日 (5/5) On-Policy Self-Distillation with Teacher Evolution</title>
-<link>https://arxiv.org/abs/2610.38637</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2610.38637</guid>
-<description><![CDATA[**作者**：Shufan Shen 等（中科院计算所、中国科学院大学、美团）
-
-**总结**：TESD 发现自蒸馏停滞的根源是教师本身不会教，于是用环境奖励直接训练教师、并按教师可靠性给学生损失加权。Qwen3-8B 上 SciKnowEval 与工具任务平均 75.61%，超过 GRPO 的 74.94% 与 SDPO 的 70.21%，且留出任务平均分更高、遗忘更轻。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月2日-55教师进化自蒸馏-11-02)
-
-**今日点评**：今日五篇的共同线索，是把训练信号的质量问题摆到台面上：统一训练质疑阶段划分本身，闭环课程与 RACE 分别在采样分布与奖励更新时机上按信号状态做决策，RAL 在没有验证器时从参考答案里学出奖励，TESD 则直接去修自蒸馏里最弱的一环——教师自己。五篇结论大多来自中小模型或受控任务，迁移到大模型长程任务时仍需验证；但“先保证信号可信，再谈规模”这个排序，是高效 RL 训练值得跟进的共识。]]></description>
-<pubDate>Mon, 02 Nov 2026 00:58:48 +0000</pubDate>
-</item>
-<item>
 <title>11月3日 (1/5) bf16 Rounding Silently Discards Most RL Policy Updates: A Hidden Training-Inference Mismatch and an Unbiased One-Line Fix</title>
 <link>https://arxiv.org/abs/2610.41073</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2610.41073</guid>
@@ -1714,6 +1657,63 @@
 
 **今日点评**：今天五篇的共同主线是“RL 训练的效率与保真”：PocketRL 把 RLVR 的硬件门槛打到一张消费级显卡，ProCAP 与“失败样本”两篇分别从信用分配和失败监督上省预算、提信号精度，内生遗忘与 PSPO 则提醒我们——只盯 pass@1 会丢掉覆盖率与少数派正确答案。最值得跟进的是 PocketRL（可直接上手复现）与 ProCAP（长程智能体 RL 的信用分配新范式）。]]></description>
 <pubDate>Tue, 01 Dec 2026 00:54:33 GMT</pubDate>
+</item>
+<item>
+<title>12月2日 (1/5) Ratio-Free Policy Optimization: A Bias-Variance View of On-Policy Fine-Tuning</title>
+<link>https://arxiv.org/abs/2611.38446</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.38446</guid>
+<description><![CDATA[**作者**：Xiaohu Xie 等（Amazon）
+
+**总结**：Amazon 团队发现实际 LLM 强化学习从不是严格 on-policy：每批 rollout 复用多步优化、采样来自独立推理引擎，GRPO 会随之退化甚至在代码任务上崩溃。RFPO 去掉重要性比率，改用优势加权的极大似然目标，辅以 z-score 优势、负样本与逐 token 信任域，在 Qwen3-4B 上全程稳定（MATH-500 0.873–0.875、LiveCodeBench-v6 0.67），且每步比无 KL 的 GRPO 快 1.4 倍。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-15无比率策略优化-12-02)]]></description>
+<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
+</item>
+<item>
+<title>12月2日 (2/5) Thompson-Sampled Curriculum for GRPO: Improving the Accuracy-Rollout Efficiency Frontier</title>
+<link>https://arxiv.org/abs/2611.39369</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.39369</guid>
+<description><![CDATA[**作者**：O. Ozan Koyluoglu（Samaya AI）
+
+**总结**：GRPO 只有组内奖励有差异时才产生梯度，标准数学集上约一半 rollout 落在零方差组、白白烧掉算力。Samaya AI 的 Thompson 采样课程在生成前预测哪些 prompt 会产出有区分度的奖励，Qwen3-1.7B 训练带来的准确率增益相对提高约 32%，去除 55–96% 的零方差组，DAPO 达到同样精度约需 2 倍 rollout。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-25GRPO-课程采样提效-12-02-2)]]></description>
+<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
+</item>
+<item>
+<title>12月2日 (3/5) LookAheadOPD: Progress-Guided On-Policy Distillation for Agentic Tasks</title>
+<link>https://arxiv.org/abs/2611.38242</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.38242</guid>
+<description><![CDATA[**作者**：Haojun Shi 等（耶鲁大学）
+
+**总结**：耶鲁团队指出教师偏好的动作未必推动任务进展，LookAheadOPD 在师生分歧的决策点做 5 步前瞻、按预期进展自适应加权蒸馏强度。Qwen3-4B 学生在 ALFWorld、WebShop、ScienceWorld 上成功率分别达 47.4%、22.2%、26.2%，全面超过 30B 教师。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-35前瞻式-OPD-蒸馏-12-02)]]></description>
+<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
+</item>
+<item>
+<title>12月2日 (4/5) Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</title>
+<link>https://arxiv.org/abs/2611.41862</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.41862</guid>
+<description><![CDATA[**作者**：Milad Aghajohari 等（Mila、蒙特利尔大学）
+
+**总结**：Mila 团队重新框定 RLVR 失配问题——应训练采样器而非训练器，在训练器前向中重放采样器的隐状态、logits 与路由决策。在 INT8 采样、INT4 KV 缓存与权重陈旧等严重失配下更稳定、奖励更高，且从数学上证明 Score Centering 只是其特例。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-45训练采样器而非训练器-12-02)]]></description>
+<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
+</item>
+<item>
+<title>12月2日 (5/5) Draw Once: Coupled Stochastic Rounding for RL Post-Training</title>
+<link>https://arxiv.org/abs/2611.39082</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2611.39082</guid>
+<description><![CDATA[**作者**：Chuyue Wang 等（宾夕法尼亚大学）
+
+**总结**：宾大团队发现 RL 后训练每次导出 FP8 权重都重新随机舍入，一次 redraw 约改变三分之一权重，既耗带宽又扰动似然比。Draw Once 让每个权重只抽一次阈值、每次导出复用，逻辑谜题准确率提高 11.1–19.4 个百分点，编码权重变化的字节数降到 1/266。
+
+**今日点评**：今日五篇共同指向 RL 训练的“漂移”与“浪费”：RFPO 与 Sampler Replay 分别从优化器与采样器两侧处理训练–推理漂移，TSC 盯住 GRPO 一半算力白烧的零方差组，LookAheadOPD 让教师监督只花在能推进任务的决策上，Draw Once 则把 FP8 舍入噪声从权重导出中钉死。最值得跟进的是 RFPO（GRPO 在代码任务上的崩溃是生产级 RL 的真问题）与 Sampler Replay（概念重构加多尺度验证）。另外值得注意：今天同一批里还有 Δ-OPD、FrontierSD 两篇 OPD 相关工作，OPD 正从“怎么蒸”走向“蒸哪里”。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-55一次舍入稳-RL-训练-12-02-3)]]></description>
+<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
 </item>
 </channel>
 </rss>
