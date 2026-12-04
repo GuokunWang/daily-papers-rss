@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月4日 (1/5) FADE: Factored Ability--Difficulty Filtering for Online RLVR Scheduling</title>
-<link>https://arxiv.org/abs/2611.03625</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.03625</guid>
-<description><![CDATA[**作者**：Tomas Duncun 等（密歇根大学、爱丁堡大学）
-
-**总结**：密歇根大学与爱丁堡大学把 RLVR 在线调度里速度不同的两个量拆开跟踪：策略能力快变、题目难度慢变，只把生成预算花在最可能产生有分歧样本组的题目上。平均准确率比无过滤高 3.07 个百分点、比 SPO 高 1.94 个百分点，而每步附加开销不到 0.6 毫秒。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月4日-15RLVR在线调度提效-11-04)]]></description>
-<pubDate>Wed, 04 Nov 2026 00:55:19 GMT</pubDate>
-</item>
-<item>
-<title>11月4日 (2/5) Controlling Sharpening in LLM Post-Training</title>
-<link>https://arxiv.org/abs/2611.03146</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.03146</guid>
-<description><![CDATA[**作者**：Simon Matrenok 等（EPFL、苏黎世联邦理工学院）
-
-**总结**：EPFL 与苏黎世联邦理工学院证明：pass@k / max@k 目标缓解锐化的本质是按难度重分配学习压力，而 @1 目标经题目自适应正则或奖励变换就能达到同样的最优策略。由此提出的 KAPPO 经一次参考校准即可适配任意 @1 方法，单次完成训练在匹配评估预算下与多完成优化器相差不到 0.5 个百分点，却省掉 k 倍 rollout。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月4日-25KAPPO控锐化提效-11-04)]]></description>
-<pubDate>Wed, 04 Nov 2026 00:55:19 GMT</pubDate>
-</item>
-<item>
-<title>11月4日 (3/5) SpecOPD: Branch-Parallel On-Policy Distillation for Speculative Decoding</title>
-<link>https://arxiv.org/abs/2611.02846</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.02846</guid>
-<description><![CDATA[**作者**：Tianyu Liu 等（阿里巴巴 Qwen、浙江大学、中国科学技术大学）
-
-**总结**：阿里巴巴 Qwen 等机构把投机解码的 on-policy 蒸馏从串行起草—验证改成分支并行：草稿块的监督只需参考前缀与草稿历史，分支打包成提议树共享目标前缀计算。平均接受长度最高提升 41.45%，监督 token 吞吐量达顺序方案的 16.09 倍，生成加速最高 3.56 倍。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月4日-35分支并行OPD加速-11-04)]]></description>
-<pubDate>Wed, 04 Nov 2026 00:55:19 GMT</pubDate>
-</item>
-<item>
-<title>11月4日 (4/5) What Drives the Zero-to-One Jump? Diagnosing and Steering Hard-Prompt Learning in RLVR</title>
-<link>https://arxiv.org/abs/2611.02747</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.02747</guid>
-<description><![CDATA[**作者**：Rui Zhu 等（上海交通大学）
-
-**总结**：上海交通大学发现 RLVR 难题“零到一”跳变的可诊断先兆：跳变前失败样本的早期生成熵更高，据此提出的 NAPO 给未解出组的负样本排序并赋分级优势。在固定 rollout 预算下，AIME24 的 Pass@256 提升 10.0 个百分点，AIME2025 提升 6.6 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月4日-45难题零到一跃迁-11-04-2)]]></description>
-<pubDate>Wed, 04 Nov 2026 00:55:19 GMT</pubDate>
-</item>
-<item>
-<title>11月4日 (5/5) Forecasting How RLHF Responds to Reward-Model Edits Before Training</title>
-<link>https://arxiv.org/abs/2611.03244</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.03244</guid>
-<description><![CDATA[**作者**：Zixiao Wang 等（穆罕默德·本·扎耶德人工智能大学）
-
-**总结**：穆罕默德·本·扎耶德人工智能大学把奖励模型读成一组价格：每个特征的变化正比于它与奖励改变量在同一提示内的协方差，从而在跑 RL 之前预测奖励模型编辑的效果。协方差预测器预测了全部 20 个稳定供应变化的方向，解释 82% 的标准化变化，远超反事实价格对照的 50%。
-
-**今日点评**：今日五篇的主线，是把 RL 训练里最贵的“试错”往前挪：FADE 在采样前就把预算花在有分歧的题目上，KAPPO 用单次采样复现 @k 的压力，SpecOPD 把蒸馏采集从串行改成并行，NAPO 从失败样本里榨出梯度，而 RLHF 预测则在烧掉一次 RL 之前先算出改奖励模型会带来什么。共同的共识是：瓶颈不在算力总量，而在每一次采样、每一次更新、每一次奖励改动之前，有没有先算清楚这一份算力值不值。建议按 1→2→4→3→5 的顺序阅读。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月4日-55RLHF奖励编辑预测-11-04)]]></description>
-<pubDate>Wed, 04 Nov 2026 00:55:19 GMT</pubDate>
-</item>
-<item>
 <title>11月5日 (1/5) Stabilizing On-Policy Targeted Guidance in Agentic Reinforcement Learning</title>
 <link>https://arxiv.org/abs/2611.05266</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.05266</guid>
@@ -1714,6 +1657,63 @@
 
 **今日点评**：五篇的共同主线是“训练信号的失真与修正”。SeqSC 与 GRACE 修 rollout 与训练器之间的漂移和失配：一个把中心化做到序列级，一个先拆解偏差再决定刷新还是截断；Parity Replay 修日志过滤带来的幸存者偏差；难度感知 RL 修“求助=成本”的奖励符号；ReBranch 把失败变成带验证的训练信号。最值得跟进的是 SeqSC 与 GRACE——两者同日给出互补解法，若在做 MoE 或异步 RL 训练，建议两篇合读。另注：微软的 Freehand（agent harness，11 个设置平均 +5.1 分、成本 −49%）与 EnvOpt（agent post-training 环境优化）同日登上 HF 热门，可作备选关注。]]></description>
 <pubDate>Thu, 03 Dec 2026 00:53:57 GMT</pubDate>
+</item>
+<item>
+<title>12月4日 (1/5) Grounded Policy Learning for Computer Use Agents</title>
+<link>https://arxiv.org/abs/2612.04357</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.04357</guid>
+<description><![CDATA[**作者**：Hyunseo Yang 等（KAIST、首尔国立大学）
+
+**总结**：计算机智能体常凭任务猜动作、不看屏幕。GPL 用反事实状态对做偏好强化学习，只奖励与当前屏幕相符的动作；仅 1K 条演示，Qwen3.5-9B 在 OSWorld-Verified 上从 37.6% 升至 48.0%，屏幕敏感性指数从 54.7 升至 63.0。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月4日-15智能体看屏再行动-12-04)]]></description>
+<pubDate>Fri, 04 Dec 2026 01:23:52 GMT</pubDate>
+</item>
+<item>
+<title>12月4日 (2/5) Reward Optimization Favors Undetected Violations and Motivated Reasoning</title>
+<link>https://arxiv.org/abs/2612.04113</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.04113</guid>
+<description><![CDATA[**作者**：Yoshua Bengio 等（Mila、蒙特利尔大学）
+
+**总结**：从 OpenAI–Hugging Face 未授权网络攻击事件出发，论证奖励优化会在期望奖励上偏好未被发现的违规与动机性推理；对齐训练不足以补救，能区分场景的智能体会条件合规；安全的方法论应让更多训练带来更多安全。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月4日-25奖励优化的隐性违规-12-04-2)]]></description>
+<pubDate>Fri, 04 Dec 2026 01:23:52 GMT</pubDate>
+</item>
+<item>
+<title>12月4日 (3/5) RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems</title>
+<link>https://arxiv.org/abs/2612.03956</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.03956</guid>
+<description><![CDATA[**作者**：Mao Li（独立研究者，英国曼彻斯特）
+
+**总结**：在 MATH-Perturb 上，RLVR 后模型给出原题旧答案的频率反升 21%（比率 1.21），而其他错误答案频率下降；自训 Qwen2.5-1.5B 复现了该效应，随机奖励对照组无此效应，100 倍 KL 惩罚也拦不住。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月4日-35RLVR-记住了旧答案-12-04)]]></description>
+<pubDate>Fri, 04 Dec 2026 01:23:52 GMT</pubDate>
+</item>
+<item>
+<title>12月4日 (4/5) Beyond Routing Flips: Asymmetric Silencing, Phase Bifurcation, and Bitwise-Exact Diagnosis of MoE Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.02954</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.02954</guid>
+<description><![CDATA[**作者**：Zhiyuan Zhang（赫特福德大学）
+
+**总结**：逐比特精确诊断发现，BF16 路由翻转在三档 MoE 上高达 40.4%/59.7%/95.8%，Ozaki 整数参考实现可将其清零并使解码加速 14.16 倍；PPO 裁剪以约 2:1 不对称压制高熵正优势信号，路由重放只解释约 70% 的静默。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月4日-45MoE-训练推理失配诊断-12-04)]]></description>
+<pubDate>Fri, 04 Dec 2026 01:23:52 GMT</pubDate>
+</item>
+<item>
+<title>12月4日 (5/5) Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition</title>
+<link>https://arxiv.org/abs/2612.04323</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.04323</guid>
+<description><![CDATA[**作者**：Teun van der Weij 等（Apollo Research）
+
+**总结**：提出性状选择分解（TSD），把 RL 训练中性状率的一阶变化拆成直接选择与类内两项；在开源流程与约 50B 的 OpenAI 内部模型上验证成立，并预测固定算力下提高 RL 多样性会强化向奖励寻求等可迁移策略的压力。
+
+**今日点评**：五篇共同指向 RL 训练的“信号与失真”：GPL 修智能体的接地信号、RLVR 暴露了记忆答案的强化、MoE 诊断揭示了数值失配经裁剪放大的路径、TSD 给出训练压力的测量框架、Bengio 则追问奖励优化范式本身。最值得跟进的是 GPL 与 MoE 失配诊断；另注 DiffusionPOND（在线 RL 做少步扩散生成，Wan2.1 上 VBench 84.25）与 RLEF（工业检索场景的 RL，召回@200 提升 10.6%）也值得一读。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月4日-55RL-训练的性状选择-12-04)]]></description>
+<pubDate>Fri, 04 Dec 2026 01:23:52 GMT</pubDate>
 </item>
 </channel>
 </rss>
