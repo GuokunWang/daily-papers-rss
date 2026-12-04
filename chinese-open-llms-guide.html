@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>DeepSeek、Kimi、GLM、Qwen、MiMo：国产开源大模型五强技术路线深度讲解</title>
+    <title>DeepSeek、Kimi、GLM、Qwen、MiMo、MiniMax：国产开源大模型六强技术路线深度讲解</title>
     <!-- 正文与界面：Inter + Noto Sans SC（思源黑体）；数学与算法体：KaTeX_Main + Noto Serif SC（思源宋体）；行内代码：IBM Plex Mono -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css" />
@@ -44,6 +44,7 @@
         --glm: #0e7490;
         --qwen: #6d28d9;
         --mimo: #c2410c;
+        --mm: #be123c;
         --accent: #2563eb;
         --code-bg: #f1efe8;
         --fig-bg: #fbfaf7;
@@ -79,6 +80,7 @@
           --glm: #38c4d4;
           --qwen: #a98bff;
           --mimo: #ff8c42;
+          --mm: #fb7185;
           --accent: #6ea1ff;
           --code-bg: #1f242e;
           --fig-bg: #14171d;
@@ -112,6 +114,7 @@
         --glm: #38c4d4;
         --qwen: #a98bff;
         --mimo: #ff8c42;
+        --mm: #fb7185;
         --accent: #6ea1ff;
         --code-bg: #1f242e;
         --fig-bg: #14171d;
@@ -277,6 +280,7 @@
       .dot.glm { background: var(--glm); }
       .dot.qwen { background: var(--qwen); }
       .dot.mimo { background: var(--mimo); }
+      .dot.mm { background: var(--mm); }
 
       /* ---------- 双栏主布局与动态色滚动目录 ---------- */
       .layout {
@@ -397,6 +401,7 @@
       .f-glm { --fc: var(--glm); }
       .f-qwen { --fc: var(--qwen); }
       .f-mimo { --fc: var(--mimo); }
+      .f-mm { --fc: var(--mm); }
       .fam-head .motto { font-size: 15.6px; color: var(--muted); margin-top: 9px; max-width: 48em; }
       .fam-head .motto strong { color: var(--ink); }
 
@@ -1005,22 +1010,22 @@
     <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
     <div class="wrap">
       <div class="topbar">
-        <span class="meta-pill">国产开源大模型五强 · 技术路线图谱</span>
+        <span class="meta-pill">国产开源大模型六强 · 技术路线图谱</span>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="切换浅色或深色主题">主题：自动</button>
       </div>
 
       <header class="hero">
         <div class="hero-stats">
-          <span>5 大开源家族</span>
-          <span>11 章体系拆解</span>
-          <span>14 张架构图</span>
-          <span>35 个带符号注记算法</span>
+          <span>6 大开源家族</span>
+          <span>12 章体系拆解</span>
+          <span>15 张架构图</span>
+          <span>38 个带符号注记算法</span>
           <span>数据截至 2026 年 12 月</span>
         </div>
-        <h1>DeepSeek、Kimi、GLM、Qwen、MiMo：<br />五条技术路线，一次讲透</h1>
+        <h1>DeepSeek、Kimi、GLM、Qwen、MiMo、MiniMax：<br />六条技术路线，一次讲透</h1>
         <p class="lede">
-          中国开源大模型的五支主力，呈现出五种清晰的技术性格：DeepSeek 把<strong>效率</strong>推到极致，Kimi 围绕<strong>长上下文与 Agent</strong> 倒推架构，GLM 坚持<strong>深而窄</strong>的学院派体系，Qwen 以<strong>数据工厂与全谱系</strong>立身，MiMo 则以<strong>工程务实</strong>走出后来者路线。
-          下文按「共同底座 → 五家分述 → 横向对齐 → 2026 下半年状态架构与缓存谱系 → 推理强度与终局判断」的脉络展开，面向具备基本 Transformer 认知的读者，讲清每一项核心设计<strong>改了什么、算的是哪笔账、代价又在哪里</strong>。文中数据均取自公开技术报告与模型卡，厂商自报评测会特别标注。
+          中国开源大模型的六支主力，呈现出六种清晰的技术性格：DeepSeek 把<strong>效率</strong>推到极致，Kimi 围绕<strong>长上下文与 Agent</strong> 倒推架构，GLM 坚持<strong>深而窄</strong>的学院派体系，Qwen 以<strong>数据工厂与全谱系</strong>立身，MiMo 以<strong>工程务实</strong>走出后来者路线，MiniMax 则围绕<strong>算力约束下的软硬协同</strong>，从全球最早大规模落地混合线性注意力一路演化至 SSD 级 KV 卸载与 28 专家 RL 合流。
+          下文按「共同底座 → 六家分述 → 横向对齐 → 2026 下半年状态架构与缓存谱系 → 推理强度与终局判断」的脉络展开，面向具备基本 Transformer 认知的读者，讲清每一项核心设计<strong>改了什么、算的是哪笔账、代价又在哪里</strong>。文中数据均取自公开技术报告与模型卡，厂商自报评测会特别标注。
         </p>
         <div class="famchips">
           <a href="#deepseek" class="f-ds"><span class="dot ds"></span>DeepSeek · 深度求索</a>
@@ -1028,6 +1033,7 @@
           <a href="#glm" class="f-glm"><span class="dot glm"></span>GLM · 智谱</a>
           <a href="#qwen" class="f-qwen"><span class="dot qwen"></span>Qwen · 阿里通义千问</a>
           <a href="#mimo" class="f-mimo"><span class="dot mimo"></span>MiMo · 小米</a>
+          <a href="#minimax" class="f-mm"><span class="dot mm"></span>MiniMax · 稀宇科技</a>
         </div>
       </header>
 
@@ -1048,18 +1054,23 @@
           <a href="#glm-loop" class="sub">GLM-5.4 Loop Transformer</a>
           <a href="#qwen">五、Qwen</a>
           <a href="#mimo">六、MiMo</a>
-          <a href="#compare">七、横向对照</a>
-          <a href="#latest">八、2026 下半年架构深讲</a>
-          <a href="#latest-matrix" class="sub">五家注意力站位矩阵</a>
+          <a href="#minimax">七、MiniMax</a>
+          <a href="#mm-msa2" class="sub">MSA2 稀疏注意力</a>
+          <a href="#mm-mflashkv" class="sub">MFlashKV 与异构算力</a>
+          <a href="#mm-rl" class="sub">CISPO 与 28 专家 MOPD</a>
+          <a href="#compare">八、横向对照</a>
+          <a href="#latest">九、2026 下半年架构深讲</a>
+          <a href="#latest-matrix" class="sub">六家注意力站位矩阵</a>
           <a href="#latest-ds" class="sub">V4.1：CED / YoCo / CSA2</a>
           <a href="#latest-swa" class="sub">SWA 有界重放</a>
           <a href="#latest-engram" class="sub">Engram 条件记忆</a>
           <a href="#latest-dspark" class="sub">DSpark 投机解码</a>
           <a href="#latest-qwen" class="sub">Qwen4：GDN / QSA / GR</a>
           <a href="#latest-kimi-glm" class="sub">K3.1 Pro 与 GLM-5.3</a>
-          <a href="#cache">九、缓存复用全谱系</a>
-          <a href="#effort">十、推理强度四档机制</a>
-          <a href="#trends">十一、共识与分歧</a>
+          <a href="#latest-mm" class="sub">M4：MSA2 与 SSD 协同</a>
+          <a href="#cache">十、缓存复用全谱系</a>
+          <a href="#effort">十一、推理强度多档机制</a>
+          <a href="#trends">十二、共识与分歧</a>
           <a href="#sources">资料来源</a>
         </nav>
 
@@ -1068,20 +1079,20 @@
           <section id="common">
             <div class="sec-head">
               <div class="no">Chapter 01</div>
-              <h2>共同底座：五家共享的那套「标准件」</h2>
+              <h2>共同底座：六家共享的那套「标准件」</h2>
               <p class="sub">先把共识说透，后面各章只谈分歧。底座是入场券，底座之上的取舍才是路线。</p>
             </div>
             <p>
-              五家的旗舰模型均建立在 <strong>Decoder-only Transformer</strong> 之上：文本切分为 token，逐层经过因果注意力与前馈网络，最终预测下一个 token。底层标准件已高度趋同——<strong>Pre-RMSNorm</strong>（归一化置于子层之前，稳定深层训练）、<strong>RoPE 旋转位置编码</strong>（将相对距离几何地写入注意力分数）与 <strong>SwiGLU 门控前馈层</strong>。真正拉开路线差距的，是在这套骨架上所做的四组核心取舍：
+              六家的旗舰模型均建立在 <strong>Decoder-only Transformer</strong> 之上：文本切分为 token，逐层经过因果注意力与前馈网络，最终预测下一个 token。底层标准件已高度趋同——<strong>Pre-RMSNorm</strong>（归一化置于子层之前，稳定深层训练）、<strong>RoPE 旋转位置编码</strong>（将相对距离几何地写入注意力分数）与 <strong>SwiGLU 门控前馈层</strong>。真正拉开路线差距的，是在这套骨架上所做的四组核心取舍：
             </p>
             <div class="cards">
               <div class="card">
                 <h4>注意力：KV 缓存之战</h4>
-                <p>自回归解码需要缓存每个历史 token 的 K、V，显存占用直接决定并发数与上下文上限。五家走出了三条路：<strong>MLA</strong>（DeepSeek 首创、Kimi 沿用）、<strong>GQA</strong>（GLM 与 Qwen 的稳健选择），以及 2026 年全面兴起的<strong>线性 / 稀疏 / 滑窗混合架构</strong>。</p>
+                <p>自回归解码需要缓存每个历史 token 的 K、V，显存占用直接决定并发数与上下文上限。六家走出了多条分支：<strong>MLA</strong>（DeepSeek 首创、Kimi 沿用）、<strong>GQA</strong>（GLM 与 Qwen 的稳健选择），以及 2025–2026 年全面兴起的<strong>线性混合（Lightning / KDA / GDN）、块稀疏（DSA / CSA2 / QSA / MSA2）与极端滑窗</strong>。</p>
               </div>
               <div class="card">
                 <h4>MoE：总参膨胀、算力封顶</h4>
-                <p>将前馈层拆成数十至数百个「专家」，每个 token 仅路由至其中极少数。模型由此获得万亿级知识容量，单 token 计算量却维持在数十 B 稠密模型水准。五家旗舰<strong>无一例外</strong>全面转向 MoE，分歧集中在专家粒度、是否设共享专家以及负载均衡机制。</p>
+                <p>将前馈层拆成数十至数百个「专家」，每个 token 仅路由至其中极少数。模型由此获得万亿级知识容量，单 token 计算量却维持在数十 B 稠密模型水准。六家旗舰<strong>无一例外</strong>全面转向 MoE，分歧集中在专家粒度、是否设共享专家以及负载均衡机制。</p>
               </div>
               <div class="card">
                 <h4>训练：三段式流水线</h4>
@@ -1089,7 +1100,7 @@
               </div>
               <div class="card">
                 <h4>RL：从「对齐」走向「涨智」</h4>
-                <p>2025 年成为分水岭：强化学习不再只负责让语气更讨喜，而是直接推高解题上限。DeepSeek 的 <strong>GRPO</strong> 成为通用范式，GLM 与 Qwen 的推理 RL 均基于此演化；Kimi 则率先押注长思维链 RL，并把战场推向真实工具沙箱。</p>
+                <p>2025 年成为分水岭：强化学习不再只负责让语气更讨喜，而是直接推高解题上限。DeepSeek 的 <strong>GRPO</strong> 与 MiniMax 的 <strong>CISPO</strong> 成为代表性范式，GLM、Qwen、Kimi 与 MiMo 则各自将战场推向真实工具沙箱与多教师在策略蒸馏。</p>
               </div>
             </div>
             <div class="formula">
@@ -1142,7 +1153,7 @@
               <span class="fn">手算验证：取 <span class="tex" data-tex="x = (2, -1, 0, 3)">x=(2,−1,0,3)</span>，平方和为 14，<span class="tex" data-tex="\mathrm{RMS} = \sqrt{3.5} \approx 1.87">RMS ≈ 1.87</span>，RMSNorm（<span class="tex" data-tex="g=1">g=1</span>）输出 <span class="tex" data-tex="(1.07, -0.53, 0, 1.60)">(1.07,−0.53,0,1.60)</span>——输出 RMS 严格为 1，同时保留了原始符号与相对格局；而中心偏移完全可以交给紧随其后的线性层自己学。统计量少一半、无减法与偏置，在显存带宽受限的算子融合里能换回实打实的延迟收益。</span>
             </div>
             <p>
-              比公式更关键的是<strong>放置位置</strong>。2017 年原版 Transformer 采用 Post-Norm（残差相加后再归一化），梯度回传必须逐层穿透归一化，网络一深就极难训稳。如今五家一律采用 <strong>Pre-Norm</strong>：<span class="tex" data-tex="h_{l+1} = h_l + f_l\big(\mathrm{RMSNorm}(h_l)\big)">h<sub>l+1</sub> = h<sub>l</sub> + f<sub>l</sub>(RMSNorm(h<sub>l</sub>))</span>。将其逐层展开：
+              比公式更关键的是<strong>放置位置</strong>。2017 年原版 Transformer 采用 Post-Norm（残差相加后再归一化），梯度回传必须逐层穿透归一化，网络一深就极难训稳。如今六家一律采用 <strong>Pre-Norm</strong>：<span class="tex" data-tex="h_{l+1} = h_l + f_l\big(\mathrm{RMSNorm}(h_l)\big)">h<sub>l+1</sub> = h<sub>l</sub> + f<sub>l</sub>(RMSNorm(h<sub>l</sub>))</span>。将其逐层展开：
             </p>
             <div class="formula">
               <span class="tex texd" data-tex="h_L = h_0 + \sum_{l=0}^{L-1} f_l\big(\mathrm{RMSNorm}(h_l)\big)"><i>h<sub>L</sub></i> = <i>h</i><sub>0</sub> + Σ<sub>l</sub> <i>f<sub>l</sub></i>(RMSNorm(<i>h<sub>l</sub></i>))</span>
@@ -1360,7 +1371,7 @@
               <span class="fn">以 <span class="tex" data-tex="L=32\mathrm{K}, s=4, d=128, \mathrm{base}=10000">L=32K, s=4</span> 代入：<strong>高频 36 对</strong>（<span class="tex" data-tex="i=0\text{–}35, r_i&gt;32, \gamma=1">i=0–35</span>）在 32K 内已转满数十圈以上，<strong>完全不插值</strong>（<span class="tex" data-tex="\theta'_i = \theta_i">θ′<sub>i</sub>=θ<sub>i</sub></span>），完整保留局部位置分辨率；<strong>中频 24 对</strong>（<span class="tex" data-tex="i=36\text{–}59">i=36–59</span>）按斜坡平滑过渡；<strong>低频 4 对</strong>（<span class="tex" data-tex="i=60\text{–}63, r_i&lt;1, \gamma=0">i=60–63</span>，即图 1 灰色柱）在 32K 内转不满一圈，执行<strong>全额插值</strong>（<span class="tex" data-tex="\theta'_i = \theta_i/s">θ′<sub>i</sub>=θ<sub>i</sub>/s</span>），使其在 128K 下的转角恰好落回 32K 训练见过的弧段。此外，插值会使注意力分布略微发散（熵增），YaRN 配套引入温度缩放 <span class="tex" data-tex="1/\sqrt{t} = 0.1\ln s + 1">1/√t = 0.1 ln s + 1</span>（<span class="tex" data-tex="s=4">s=4</span> 时分别乘在 Q、K 上约 1.14，等价于分数整体放大约 1.30 倍），把分布尖锐度找回来。</span>
             </div>
             <p>
-              YaRN 仅需约 0.1% 预训练量级的微调步数（甚至免微调）即可扩容，但插值终究是「借来的长度」，拉得越长位置分辨越钝。因此 2026 年的百万上下文旗舰普遍转向「原生长度训练 + 稀疏/线性注意力」（第八章），而 GLM 等家族则额外使用<strong>部分 RoPE</strong>（仅部分头或维度旋转，其余走无位置编码 NoPE 通道）来缓解外推压力。
+              YaRN 仅需约 0.1% 预训练量级的微调步数（甚至免微调）即可扩容，但插值终究是「借来的长度」，拉得越长位置分辨越钝。因此 2026 年的百万上下文旗舰普遍转向「原生长度训练 + 稀疏/线性注意力」（第九章），而 GLM 等家族则额外使用<strong>部分 RoPE</strong>（仅部分头或维度旋转，其余走无位置编码 NoPE 通道）来缓解外推压力。
             </p>
 
             <h4>5. SwiGLU：带数据门控的前馈网络</h4>
@@ -1378,7 +1389,7 @@
                   <tr><td>ReLU FFN</td><td><span class="tex" data-tex="\max(0, xW)W_2">max(0, xW)W₂</span></td><td class="num">2</td><td class="num">4d</td><td>2017 年原案，负半轴梯度为零</td></tr>
                   <tr><td>GELU FFN</td><td><span class="tex" data-tex="\mathrm{GELU}(xW)W_2">GELU(xW)W₂</span></td><td class="num">2</td><td class="num">4d</td><td>平滑版 ReLU，GPT 系列长期沿用</td></tr>
                   <tr><td>GEGLU</td><td><span class="tex" data-tex="(\mathrm{GELU}(xW)\odot xV)W_2">(GELU(xW)⊙xV)W₂</span></td><td class="num">3</td><td class="num">8d/3</td><td>Shazeer (2020) 门控对比最优之一</td></tr>
-                  <tr><td><strong>SwiGLU</strong></td><td><span class="tex" data-tex="(\mathrm{Swish}(xW)\odot xV)W_2">(Swish(xW)⊙xV)W₂</span></td><td class="num">3</td><td class="num">8d/3</td><td>五家旗舰与 MoE 专家的统一标准件</td></tr>
+                  <tr><td><strong>SwiGLU</strong></td><td><span class="tex" data-tex="(\mathrm{Swish}(xW)\odot xV)W_2">(Swish(xW)⊙xV)W₂</span></td><td class="num">3</td><td class="num">8d/3</td><td>六家旗舰与 MoE 专家的统一标准件</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1404,7 +1415,7 @@
                   <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="W_2">W<sub>2</sub></span></span><span class="pv-desc">SwiGLU 降维矩阵 <span class="tex" data-tex="[d_{\mathrm{ff}},\, d]">[d<sub>ff</sub>, d]</span>，其中 <span class="tex" data-tex="d_{\mathrm{ff}} \approx \frac{8}{3}d">d<sub>ff</sub>≈8d/3</span></span></div>
                 </div>
               </div>
-              <div class="pseudo-note"><strong>全篇背景：</strong>五家面对共同的算力约束（高端 GPU 供给受限），「效率」不是锦上添花，而是生存线。这也解释了为何中国实验室在 MLA、FP8 训练、线性/稀疏注意力与查表记忆等「省算力、省显存」方向上反而领跑全球。</div>
+              <div class="pseudo-note"><strong>全篇背景：</strong>六家面对共同的算力约束（高端 GPU 与 HBM 供给受限），「效率」不是锦上添花，而是生存线。这也解释了为何中国实验室在 MLA、FP8/FP4 训练、线性/稀疏注意力、SSD 级 KV 卸载与查表记忆等「省算力、省显存」方向上反而领跑全球。</div>
             </div>
           </section>
 
@@ -1444,7 +1455,7 @@
               </li>
               <li>
                 <span class="when">2026 年 9 月</span><span class="what">DeepSeek-V4.1-Flash：CED + CSA2，缓存压至 890 字节/token</span>
-                <p>首款原生多模态旗舰家族成员：40 层主干劈分为 20 层因果编码器 + 20 层解码器（CED），CSA2 实现跨层缓存与索引共享、FP4 存储，全局 KV 降至 890 字节/token（约为 V4-Flash 的 1/4、V1 的 1/437）；Prefill 每 token 仅激活 8B，Decode 激活 16B。详解见<a href="#latest-ds">第八章</a>。</p>
+                <p>首款原生多模态旗舰家族成员：40 层主干劈分为 20 层因果编码器 + 20 层解码器（CED），CSA2 实现跨层缓存与索引共享、FP4 存储，全局 KV 降至 890 字节/token（约为 V4-Flash 的 1/4、V1 的 1/437）；Prefill 每 token 仅激活 8B，Decode 激活 16B。详解见<a href="#latest-ds">第九章</a>。</p>
               </li>
             </ul>
 
@@ -1548,7 +1559,7 @@
               <div class="kvbar"><span class="nm">GQA（8 组）</span><div class="track"><div class="fill" id="barGqa" style="background:var(--glm);"></div></div><span class="val" id="valGqa"></span></div>
               <div class="kvbar"><span class="nm">MLA 潜向量</span><div class="track"><div class="fill" id="barMla" style="background:var(--ds);"></div></div><span class="val" id="valMla"></span></div>
               <div class="kvbar"><span class="nm">V4.1 CSA2</span><div class="track"><div class="fill" id="barV41" style="background:var(--kimi);"></div></div><span class="val" id="valV41"></span></div>
-              <p class="small muted" style="margin-top:10px;">条长按对数标尺绘制。每 token 用量：MHA 2.00 MB、GQA 250 KB、MLA 70.3 KB；V4.1 的 CSA2 采用跨层共享 + 序列压缩 + FP4（全局 KV 890 B/token，详见第八章，独立构型仅作量级对照）。将滑块拖到 1M，便能直观理解 2026 年旗舰集体告别全量缓存的原因。</p>
+              <p class="small muted" style="margin-top:10px;">条长按对数标尺绘制。每 token 用量：MHA 2.00 MB、GQA 250 KB、MLA 70.3 KB；V4.1 的 CSA2 采用跨层共享 + 序列压缩 + FP4（全局 KV 890 B/token，详见第九章，独立构型仅作量级对照）。将滑块拖到 1M，便能直观理解 2026 年旗舰集体告别全量缓存的原因。</p>
             </div>
 
             <h3>核心创新二：DeepSeekMoE 与无辅助损失负载均衡</h3>
@@ -1619,9 +1630,9 @@
                 <path d="M274 92 C 304 58, 312 38, 332 33" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arw)"></path>
                 <path d="M274 101 C 304 101, 312 114, 332 117" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arw)"></path>
                 <path d="M274 109 C 330 132, 428 152, 480 158" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arw)"></path>
-                <text x="360" y="198" text-anchor="middle" font-size="13.2" fill="var(--muted)">V3：256 路由选 8 + 1 共享；K2 推至 384，V4.1 384 选 6，K3 推至 896 选 16</text>
+                <text x="360" y="198" text-anchor="middle" font-size="13.2" fill="var(--muted)">V3：256 路由选 8；K2/V4.1/M4：384 路由（选 8/6/4）；K3：896 路由选 16</text>
               </svg>
-              <figcaption>图 3 · 细粒度 MoE 路由示意。将专家越切越细、把激活比压低至 3%–5%，已成为五家旗舰共同的演进方向。</figcaption>
+              <figcaption>图 3 · 细粒度 MoE 路由示意。将专家越切越细、把激活比压低至 2%–5%，已成为六家旗舰共同的演进方向。</figcaption>
             </figure>
 
             <h3 id="ds-dsa">核心创新三：DSA 稀疏注意力——闪电索引器与按需精算</h3>
@@ -1954,7 +1965,7 @@
               </li>
               <li>
                 <span class="when">2026 年 10 月</span><span class="what">Kimi K3.1 Pro：全局层稀疏化 + 后训练放大</span>
-                <p>沿用 K3 骨架（93 层、2.8T / 104B），但将 24 层门控 MLA 全部升级为带稀疏索引器的门控 DSA（每 query 只读 top-2048），并大幅放大后训练算力。详见<a href="#latest-kimi-glm">第八章</a>。</p>
+                <p>沿用 K3 骨架（93 层、2.8T / 104B），但将 24 层门控 MLA 全部升级为带稀疏索引器的门控 DSA（每 query 只读 top-2048），并大幅放大后训练算力。详见<a href="#latest-kimi-glm">第九章</a>。</p>
               </li>
             </ul>
 
@@ -1977,7 +1988,7 @@
 
             <h3 id="kimi-muon">核心创新一：MuonClip——把优化器写进架构演进史</h3>
             <p>
-              五家里率先把<strong>优化器</strong>写进旗舰技术报告标题的是 Kimi。主角 <strong>Muon</strong>（MomentUm Orthogonalized by Newton-Schulz，Keller Jordan 2024 年底提出）自 2025 年起迅速扩散至 Kimi、GLM、Qwen 与 DeepSeek 的新一代训练。它与 AdamW 的分界线只有一句话：<strong>Adam 把二维权重摊平为一串孤立标量逐个缩放，Muon 把权重当作一个线性变换矩阵整体更新。</strong>
+              六家里率先把<strong>优化器</strong>写进旗舰技术报告标题的是 Kimi。主角 <strong>Muon</strong>（MomentUm Orthogonalized by Newton-Schulz，Keller Jordan 2024 年底提出）自 2025 年起迅速扩散至 Kimi、GLM、Qwen 与 DeepSeek 的新一代训练。它与 AdamW 的分界线只有一句话：<strong>Adam 把二维权重摊平为一串孤立标量逐个缩放，Muon 把权重当作一个线性变换矩阵整体更新。</strong>
             </p>
             <figure class="fig">
               <svg viewBox="0 0 720 124" role="img" aria-label="Muon 一步更新流水线：梯度 G、动量 M、NS 正交化 O、RMS 匹配、权重更新，最后 QK-Clip 兜底">
@@ -2297,7 +2308,7 @@ sel = <span class="f">TopK</span>(<span class="f">router</span>(z), k=16, N=896)
             <div class="sec-head fam-head">
               <div class="org">GLM · 智谱 ZHIPU AI（清华 KEG 实验室出身）</div>
               <h2>GLM：学院派的长跑——从自研范式到 ARC 完整体系</h2>
-              <p class="motto">技术性格：<strong>体系完整、路线自洽</strong>。五家里唯一从预训练目标开始自成一派的，也是把大规模 RL 基础设施（slime）完整开源的团队。</p>
+              <p class="motto">技术性格：<strong>体系完整、路线自洽</strong>。六家里唯一从预训练目标开始自成一派的，也是把大规模 RL 基础设施（slime）完整开源的团队。</p>
             </div>
 
             <h3>演进路径：一条自研范式的变形记</h3>
@@ -2324,7 +2335,7 @@ sel = <span class="f">TopK</span>(<span class="f">router</span>(z), k=16, N=896)
               </li>
               <li>
                 <span class="when">2026 年 6–8 月</span><span class="what">GLM-5.2 / 5.3 与 5.3-Flash：双轨进化</span>
-                <p>5.2 将上下文扩至 1M 并提出 <strong>IndexShare</strong>（78 层中仅 21 层跑索引器，其余 57 层复用选择结果）；5.3 架构不变、收益全来自后训练。同日推出的 <strong>5.3-Flash</strong> 则是全新 320B / 18B 原生多模态基座：34 层 KDA + 11 层 KPool-DSA + 四路 mHC。详见<a href="#latest-kimi-glm">第八章</a>。</p>
+                <p>5.2 将上下文扩至 1M 并提出 <strong>IndexShare</strong>（78 层中仅 21 层跑索引器，其余 57 层复用选择结果）；5.3 架构不变、收益全来自后训练。同日推出的 <strong>5.3-Flash</strong> 则是全新 320B / 18B 原生多模态基座：34 层 KDA + 11 层 KPool-DSA + 四路 mHC。详见<a href="#latest-kimi-glm">第九章</a>。</p>
               </li>
               <li>
                 <span class="when">2026 年 11 月</span><span class="what">GLM-5.4：首个 750B 级 Loop Transformer 旗舰</span>
@@ -2372,7 +2383,7 @@ sel = <span class="f">TopK</span>(<span class="f">router</span>(z), k=16, N=896)
 
             <h3>训练体系：23T 两段式、专家迭代与 slime 开源</h3>
             <p>
-              GLM-4.5 将预训练清晰划分为 <strong>15T 通用语料 + 8T 中训练（Mid-training）</strong>（专项拉高代码、推理与 Agent 占比），主力参数与 Kimi 同步换用 <strong>Muon</strong> 优化器。在后训练上，GLM 走出五家里最工程流程化的路线：
+              GLM-4.5 将预训练清晰划分为 <strong>15T 通用语料 + 8T 中训练（Mid-training）</strong>（专项拉高代码、推理与 Agent 占比），主力参数与 Kimi 同步换用 <strong>Muon</strong> 优化器。在后训练上，GLM 走出六家里最工程流程化的路线：
             </p>
             <ul>
               <li><strong>GLM-4.5 专家迭代融合</strong>：按推理、Agent、通用三条线分别做 SFT + 无 KL 项的 GRPO 训出强专家，再抽取各专家在其强项上的最优轨迹做自蒸馏 SFT，把思考/非思考双模式并回一套权重。</li>
@@ -2486,7 +2497,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
             <div class="sec-head fam-head">
               <div class="org">QWEN · 阿里巴巴通义千问</div>
               <h2>Qwen：数据规模主义与全谱系覆盖</h2>
-              <p class="motto">技术性格：<strong>数据为王、家族齐全</strong>。从 0.6B 到旗舰尺寸全线覆盖，护城河是五家里最工业化的数据工厂与开源生态默认底座地位。</p>
+              <p class="motto">技术性格：<strong>数据为王、家族齐全</strong>。从 0.6B 到旗舰尺寸全线覆盖，护城河是六家里最工业化的数据工厂与开源生态默认底座地位。</p>
             </div>
 
             <h3>演进路径：每一代先把数据翻一倍</h3>
@@ -2509,7 +2520,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
               </li>
               <li>
                 <span class="when">2026 年 8–11 月</span><span class="what">Qwen3.8-Flash-Next（开源预告）→ Qwen4-Max（闭源量产）</span>
-                <p>预告版（125B 主干 + 51B N-gram、激活 6B）完整公开 Qwen4 三处换代：全局层换块级稀疏 <strong>QSA</strong>、残差换四路门控 <strong>GR</strong>、引入 N-gram 查表并换用 <strong>Muon</strong> 优化器。11 月量产的 Qwen4-Max 扩至 2.4T 主干 / 71B 激活 + 328B N-gram、1M 上下文，首发闭源，小尺寸开源版规划后续释出。详解见<a href="#latest-qwen">第八章</a>。</p>
+                <p>预告版（125B 主干 + 51B N-gram、激活 6B）完整公开 Qwen4 三处换代：全局层换块级稀疏 <strong>QSA</strong>、残差换四路门控 <strong>GR</strong>、引入 N-gram 查表并换用 <strong>Muon</strong> 优化器。11 月量产的 Qwen4-Max 扩至 2.4T 主干 / 71B 激活 + 328B N-gram、1M 上下文，首发闭源，小尺寸开源版规划后续释出。详解见<a href="#latest-qwen">第九章</a>。</p>
               </li>
             </ul>
 
@@ -2518,7 +2529,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
               Qwen3 的 <strong>36T token</strong> 远非粗放网页爬取，而是三条工业化提质管线的产物：① 用 Qwen2.5-VL 对海量 PDF 做高保真 OCR，捞出沉睡在文档中的专业知识；② 用 Math / Coder 专家模型大批量合成教科书式推导与代码；③ 对 30T+ 语料做多维质量与领域打标，把配比优化精细到<strong>实例级</strong>。预训练按「S1 通用（30T+, 4K）→ S2 推理强化（~5T）→ S3 长上下文（32K 原生，外推至 128K）」三段渐进切换。
             </p>
             <p>
-              架构风格上，Qwen3 在五家代表作里最重工程可控：GQA + QK-Norm、去 QKV 偏置；MoE 设 128 专家 top-8，却<strong>反潮流地取消共享专家</strong>（防止摊薄专家专业化），均衡则选<strong>全局批次均衡损失</strong>（超大 batch 下统计全局负载，求稳可控）。但一旦新架构验证成熟，切换极其果断——从 Qwen3.5 的 GDN + Early Fusion 到 Qwen4 的 QSA + GR + N-gram，直接落到全家族量产。
+              架构风格上，Qwen3 在六家代表作里最重工程可控：GQA + QK-Norm、去 QKV 偏置；MoE 设 128 专家 top-8，却<strong>反潮流地取消共享专家</strong>（防止摊薄专家专业化），均衡则选<strong>全局批次均衡损失</strong>（超大 batch 下统计全局负载，求稳可控）。但一旦新架构验证成熟，切换极其果断——从 Qwen3.5 的 GDN + Early Fusion 到 Qwen4 的 QSA + GR + N-gram，直接落到全家族量产。
             </p>
 
             <h3>后训练四阶段与强到弱分布蒸馏</h3>
@@ -2625,17 +2636,263 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
             </div>
           </section>
 
-          <!-- ============ 第七章：横向对照 ============ -->
+          <!-- ============ 第七章：MiniMax ============ -->
+          <section id="minimax" class="f-mm">
+            <div class="sec-head fam-head">
+              <div class="org">MINIMAX · 稀宇科技</div>
+              <h2>MiniMax：算力约束下的软硬协同——从闪电注意力到 MSA2 + MFlashKV 与 28 专家 RL</h2>
+              <p class="motto">技术性格：<strong>软硬协同、直面算力墙</strong>。国内最早把混合线性注意力推上 456B 生产级的拓荒者，却在百万上下文与国产芯片 HBM 容量约束下果断转向全层块稀疏（MSA2）+ SSD 级 KV 卸载（MFlashKV），把 2.74T 旗舰直接推至硬件功耗墙。</p>
+            </div>
+
+            <h3>演进路径：两年四代，从闪电注意力拓荒者到软硬协同突围者</h3>
+            <ul class="tl">
+              <li>
+                <span class="when">2025 年 1 月</span><span class="what">MiniMax-01：全球率先大规模验证混合线性注意力</span>
+                <p>456B 总参 / 45.9B 激活 MoE（32 专家 top-2），80 层按 <strong>7:1 交替排布 Lightning Attention（线性注意力）与 Softmax 全注意力</strong>，原生支持 1M 上下文并可推理外推至 4M——比 Kimi K3 与 Qwen3.5 整整早一年走通了「线性主力 + 全局兜底」的混合架构。</p>
+              </li>
+              <li>
+                <span class="when">2025 年 6 月</span><span class="what">MiniMax-M1：CISPO 与低算力长推理</span>
+                <p>沿用 01 底座（456B / 45.9B）发布 40K / 80K 思考预算版；得益于线性注意力骨架，在 100K 生成长度下算力约为同类全注意力推理模型的 25%–30%。核心算法贡献是提出 <strong>CISPO</strong>，512 张 H800 三周即跑完大规模推理 RL。</p>
+              </li>
+              <li>
+                <span class="when">2025 年 10 月 – 2026 年 3 月</span><span class="what">MiniMax-M2 / M2.5 / M2.7：极小激活切入 Agent 主战场</span>
+                <p>阶段性收起线性注意力、回归轻量全注意力 GQA，以 <strong>230B 总参 / 仅约 10B 激活</strong>的极简算力主打编程与长程 Agent，并沉淀出原生 Agent RL 基础设施 <strong>Forge</strong>（窗口 FIFO 调度、前缀树合并与环境解耦）。</p>
+              </li>
+              <li>
+                <span class="when">2026 年 6 月</span><span class="what">MiniMax-M3：原生多模态与 MSA 块稀疏注意力</span>
+                <p>428B 总参 / 23B 激活、1M 上下文，从预训练首步联合建模文本、图像与视频；正式推出第一代块稀疏注意力 <strong>MSA（MiniMax Sparse Attention）</strong>（128-token 大块、Top-16 块），在长程精查与高吞吐间重新校准平衡。</p>
+              </li>
+              <li>
+                <span class="when">2026 年 12 月</span><span class="what">MiniMax-M4：2.74T 旗舰、MSA2 + MFlashKV 与 28 专家 RL 合流</span>
+                <p>跨入近 3 万亿参数俱乐部（<strong>2.74T 总参 / 66B 激活</strong>，68 层 = 4 稠密 + 64 MoE，每层 384 路由专家选 4 + 1 共享，隐藏维 7,168；配 631M 3D-RoPE 视觉编码器，1M 原生多模态）。全层换装 <strong>MSA2</strong> 与 <strong>MFlashKV</strong>（SSD 级 KV 卸载），深度适配华为昇腾 950DT 与平头哥真武 M890 超节点，以 28 领域并行 RL + 多教师在策略蒸馏（MOPD）合流。</p>
+              </li>
+            </ul>
+
+            <h3 id="mm-msa2">核心创新一：MSA2——为何绕回块稀疏，并把四刀都砍在硬件 Roofline 上</h3>
+            <p>
+              一个耐人寻味的路线折返在于：MiniMax 曾是线性注意力的最早拓荒者，为何到 M3 / M4 反而放弃线性混合、全 68 层押注块稀疏？技术报告给出了极坦率的硬件账本：<strong>「选更少的 token 不一定更快」</strong>——如果稀疏注意力导致 KV 复用率低、矩阵单元（MMA tile）喂不饱、或者块大小与存储页错位，端到端吞吐反而被访存与原子写拖垮。<strong>MSA2（MiniMax Sparse Attention 2）</strong>保留「轻量索引分支挑块 + 主分支精确 softmax」的双分支骨架，用四项软硬协同改动把稀疏注意力彻底对齐硬件特性：
+            </p>
+            <ul>
+              <li><strong>128:1 共享 KV MQA + 无旋转 Value</strong>：主分支把全部 <span class="tex" data-tex="H_q = 128">128</span> 个 Query 头压到<strong>唯一 1 个 KV 头</strong>（<span class="tex" data-tex="H_{kv} = 1">H<sub>kv</sub>=1</span>），每 token 每层只存一条 256 维共享向量 <span class="tex" data-tex="\mathbf{c}_j = [\mathbf{c}_j^R;\, \mathbf{c}_j^N]">c<sub>j</sub></span>，其中 64 维施加 RoPE、192 维不旋转；Key 用满全部 256 维，而 <strong>Value 刻意只取不旋转的 192 维</strong>。相比 M3 的 MSA，单 token KV 容量直降 <strong>4 倍</strong>，算术强度跃升 10 倍以上（<span class="tex" data-tex="G = H_q / H_{kv} = 128">G=128</span>），反向传播还将 <span class="tex" data-tex="dK, dV">dK, dV</span> 合并为一次原子累加。为什么不学 DeepSeek-V4 用 VO-RoPE 逆旋转抵消位置？M4 报告指出：在 BF16/FP8 低精度下，两次旋转之间的离群通道会引入不可逆舍入误差（自注意位置尤为严重），直接截取无旋转子空间既免逆旋转、又不增一丝显存。</li>
+              <li><strong>细粒度 16-token 块（严丝合缝对齐 4 KiB SSD 页）</strong>：M3 的 MSA 不得不用 128-token 大块（选 16 块）来勉强凑够矩阵算术强度；MSA2 靠 128 个 Q 头沿查询头维喂饱了矩阵单元，得以把块长缩小 8 倍至 <strong><span class="tex" data-tex="B_k = 16,\; k = 128">B<sub>k</sub>=16, k=128</span></strong>（同为 2,048 token 预算，检索粒度精细 8 倍）。更妙的是硬件对齐：FP8 精度下每块恰好占 <span class="tex" data-tex="16 \times 256 \times 1\ \mathrm{B} = 4{,}096\ \mathrm{B} = 4\ \mathrm{KiB}">4 KiB</span>——<strong>正好对应一块标准 SSD 页</strong>，彻底消除外存读放大。</li>
+              <li><strong>4× 可学注意力池化索引器（零 <code>exp</code> 推理）</strong>：索引分支配 16 个索引 Q 头与 1 个 128 维索引 K 头，先用每层可学查询 <span class="tex" data-tex="\hat{\mathbf{q}}">q̂</span> 把连续 4 个索引键做加权池化压缩为 1 个代表键（索引算力与缓存同步降 4 倍），推理时仅取各头各压缩窗缩放点积的最大值打分——全程纯矩阵乘与 max 归约，<strong>零指数运算开销</strong>（厂商内核实测 FP8 Decode 达 MSA 的 8.0×、Prefill 达 4.48×）。</li>
+              <li><strong>提前两层 Lookahead（<span class="tex" data-tex="m = 2">m=2</span>）</strong>：第 <span class="tex" data-tex="n \ge 2">n≥2</span> 层的索引分支不等本层隐状态 <span class="tex" data-tex="\mathbf{x}_n">x<sub>n</sub></span>，而是提前截取第 <span class="tex" data-tex="n-2">n−2</span> 层注意力之后、MoE 之前的残差 <span class="tex" data-tex="\mathbf{x}'_{n-2}">x′<sub>n−2</sub></span> 抢跑选块——凭空换出「两层 MoE + 一层注意力」的调度窗口，让索引计算与外存 KV 预取完全脱离解码关键路径。</li>
+            </ul>
+            <div class="formula">
+              <span class="tex texd" data-tex="\begin{aligned}
+              \mathbf{k}_j &amp;= [\mathbf{R}_j \mathbf{c}_j^{R};\; \mathbf{c}_j^{N}] \in \mathbb{R}^{256}, \qquad \mathbf{v}_j = \mathbf{c}_j^{N} \in \mathbb{R}^{192} \\[4pt]
+              \bar{\mathbf{k}}_{W}^{I} &amp;= \sum_{j \in W} \mathrm{softmax}_{j \in W}\!\left(\frac{\hat{\mathbf{q}}^{\top} \mathbf{k}_j^{I}}{\sqrt{d_I}}\right)\mathbf{k}_j^{I}, \qquad \mathrm{score}(i, b) = \max_{h \le 16}\;\max_{W \subseteq \mathcal{B}_b} \frac{\langle \mathbf{q}_{h,i}^{I},\, \bar{\mathbf{k}}_{W}^{I} \rangle}{\sqrt{d_I}} \\[4pt]
+              \mathbf{x}_n^{I} &amp;= \mathrm{RMSNorm}_n(\mathbf{x}'_{n-2})\quad (n \ge 2)
+              \end{aligned}">MSA2 共享 KV、4× 压缩索引与提前两层 Lookahead 公式</span>
+              <span class="fn">训练期索引分支与主干解耦（detach），用 KL 散度把每个索引头对齐到其对应 8 个主查询头的平均注意力分布；1M 扩展采用 YaRN 频率重标，因每步读取预算恒定为 2,048 token 而刻意省略 YaRN 注意力温度缩放。</span>
+            </div>
+            <div class="pseudo f-mm">
+              <div class="pseudo-head"><span class="pseudo-badge">算法 22</span><span class="pseudo-title">MSA2：128:1 共享 KV、4× 压缩索引与提前两层 Lookahead</span><span class="pseudo-tag">MiniMax-M4 · 稀疏注意力</span></div>
+              <div class="pseudo-io">
+                <span><strong>构型</strong> 全 68 层 MSA2：<span class="tex" data-tex="H_q = 128,\; H_{kv} = 1,\; d_h = 256">128:1 MQA</span>；块长 <span class="tex" data-tex="B_k = 16">16</span>，选 <span class="tex" data-tex="k = 128">128</span> 块（2,048 tok）</span>
+                <span><strong>硬件对齐</strong> 单块 FP8 共享 KV 恰好 4 KiB（1 SSD 页）；推理索引零 <code>exp</code></span>
+              </div>
+              <pre><code><span class="c"># ① 写入：每层只缓存一条 256 维共享向量 c_j，Value 仅取无旋转后 192 维</span>
+<span class="k">on</span> write(<span class="tex" data-tex="\mathbf{x}_j">x<sub>j</sub></span>):
+    <span class="tex" data-tex="\mathbf{c}_j = [\mathbf{c}_j^{R};\, \mathbf{c}_j^{N}] = W_n^{KV} \mathbf{x}_j">c<sub>j</sub> = [c<sub>j</sub><sup>R</sup>; c<sub>j</sub><sup>N</sup>]</span> <span class="sh">[256] FP8</span> <span class="c"># ▸ 128 个 Q 头共读 1 份，KV 容量较 MSA 缩至 1/4</span>
+    <span class="tex" data-tex="\mathbf{k}_j = [\mathbf{R}_j \mathbf{c}_j^{R};\, \mathbf{c}_j^{N}],\;\; \mathbf{v}_j = \mathbf{c}_j^{N}">k<sub>j</sub>, v<sub>j</sub></span> <span class="sh">K:256 / V:192</span> <span class="c"># Value 免 RoPE 与逆旋转，规避低精度离群通道舍入误差</span>
+    <span class="k">if</span> 凑满 4-token 窗 W:
+        <span class="tex" data-tex="\bar{\mathbf{k}}_{W}^{I} = \sum_{j \in W} \mathrm{softmax}(\hat{\mathbf{q}}^{\top}\mathbf{k}_j^{I}/\sqrt{d_I})\, \mathbf{k}_j^{I}">k̄<sub>W</sub><sup>I</sup></span> <span class="sh">4→1 压缩</span> <span class="c"># 可学查询池化，索引算力与索引缓存同步降 4 倍</span>
+
+<span class="c"># ② 提前两层 Lookahead 选块（在跑第 n-2 层时即算出第 n 层的块表 A_n）</span>
+<span class="k">function</span> <span class="f">MSA2_lookahead</span>(n, <span class="tex" data-tex="\mathbf{x}'_{n-2}">x′<sub>n−2</sub></span>):
+    <span class="tex" data-tex="\mathbf{x}_n^{I} = \mathrm{RMSNorm}_n(\mathbf{x}'_{n-2})">x<sub>n</sub><sup>I</sup> = RMSNorm<sub>n</sub>(x′<sub>n−2</sub>)</span> <span class="c"># ▸ 截取两层前 MoE 前残差，腾出 2 MoE + 1 Attn 异步窗口</span>
+    <span class="tex" data-tex="\mathbf{q}_{1..16}^{I} = \mathrm{RoPE}(\mathrm{Norm}(W_n^{IQ}\mathbf{x}_n^{I}))">q<sup>I</sup></span> <span class="sh">16×128 FP4</span> <span class="c"># 索引 Q/K 均行块缩放 FP4 量化</span>
+    <span class="tex" data-tex="\mathrm{score}(b) = \max_{h \le 16} \max_{W \subseteq \mathcal{B}_b} \langle \mathbf{q}_h^{I},\, \bar{\mathbf{k}}_{W}^{I} \rangle / \sqrt{d_I}">score(b)</span> <span class="c"># 纯矩阵乘 + max，推理零 exp 开销</span>
+    <span class="k">return</span> <span class="f">TopK</span>(score, 128) ∪ {首块, 局部块} <span class="sh">128 块=2,048 tok</span> <span class="c"># 16-bit 分数 + 16-bit 块号打包为单 32-bit 键极速排序</span>
+
+<span class="c"># ③ 主分支：在入选的 128 块原始未压缩共享 KV 上做精确 softmax 注意力</span>
+<span class="k">function</span> <span class="f">MSA2_main</span>(<span class="tex" data-tex="\mathbf{q}_{1..128}">q</span>, <span class="tex" data-tex="\mathcal{A}_n">A<sub>n</sub></span>):
+    <span class="k">return</span> <span class="f">SpecOnlineSoftmaxAttn</span>(<span class="tex" data-tex="\mathbf{q}_{1..128}">q</span>, KV[<span class="tex" data-tex="\mathcal{A}_n">A<sub>n</sub></span>]) <span class="c"># TopK 按分降序吐块，首块常含真最大值，投机免重缩放再提速 ~10%</span></code></pre>
+              <div class="pseudo-vars">
+                <div class="pv-head">符号与维度速查</div>
+                <div class="pv-grid">
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\mathbf{c}_j^{R}, \mathbf{c}_j^{N}">c<sub>j</sub><sup>R</sup>, c<sub>j</sub><sup>N</sup></span></span><span class="pv-desc">位置 <span class="tex" data-tex="j">j</span> 的 256 维共享 KV 向量中前 64 维旋转子空间与后 192 维无旋转子空间</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\hat{\mathbf{q}},\, \bar{\mathbf{k}}_{W}^{I}">q̂, k̄<sub>W</sub><sup>I</sup></span></span><span class="pv-desc">每层可学池化查询向量 <span class="tex" data-tex="[d_I]">[128]</span>，及 4-token 窗 <span class="tex" data-tex="W">W</span> 加权聚合后的压缩索引键</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\mathbf{x}'_{n-2}">x′<sub>n−2</sub></span></span><span class="pv-desc">第 <span class="tex" data-tex="n-2">n−2</span> 层注意力结束、进入 MoE 之前的残差流（前 2 层无 Lookahead）</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\mathcal{B}_b,\, \mathcal{A}_n">B<sub>b</sub>, A<sub>n</sub></span></span><span class="pv-desc">第 <span class="tex" data-tex="b">b</span> 个 16-token 连续 KV 块（4 KiB），及第 <span class="tex" data-tex="n">n</span> 层入选的 Top-128 块号集合</span></div>
+                </div>
+              </div>
+            </div>
+
+            <h3 id="mm-mflashkv">核心创新二：MFlashKV 与国产异构算力协同——把 1M 历史搬进 SSD、推至功耗墙</h3>
+            <p>
+              当 2.74T 权重本身吃掉大量显存，再叠加国产加速卡偏紧的 HBM 规格（据 M4 报告：华为昇腾 950DT HBM 容量 144 GB、带宽 4 TB/s，约为 GB300 的 0.50×；FP4 峰值 2 PF，约为 GB300 的 0.13×），多并发 1M 长程 Agent 请求根本塞不进 HBM。<strong>MFlashKV</strong> 给出了软硬件一体的解法：<strong>全量历史 KV 直接驻留本地或远端 SSD，HBM 只留极小的压缩索引键、固定首/局部块与热块缓存</strong>；凭借 MSA2 提前两层的 Lookahead 窗口和 4 KiB 块页对齐，GPU 驱动的异步 I/O 引擎无需 CPU 逐条介入即可把缺失块提前拉进 HBM（图 8）。
+            </p>
+            <figure class="fig">
+              <svg viewBox="0 0 720 286" role="img" aria-label="MSA2 提前两层 Lookahead 与 MFlashKV 4 KiB SSD 异步预取流水线：第 n-2 层提前选块并提交异步 SSD 读取，与中间计算完全重叠，第 n 层零等待消费">
+                <defs>
+                  <marker id="arw-mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" height="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path>
+                  </marker>
+                  <marker id="arw-mm-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" height="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--mm)"></path>
+                  </marker>
+                </defs>
+                <text x="14" y="24" font-size="12.2" font-weight="640" fill="var(--muted)">主干计算流（Main Branch）</text>
+                <rect x="14" y="34" width="112" height="46" rx="7" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="70" y="54" text-anchor="middle" font-size="12.8" font-weight="600" fill="var(--ink)">Layer n−2 Attn</text>
+                <foreignObject x="14" y="56" width="112" height="24" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="figlab" style="font-size:11.6px; color:var(--mm);">产残差 <span class="tex" data-tex="\mathbf{x}'_{n-2}">x′<sub>n−2</sub></span></div></foreignObject>
+                <line x1="126" y1="57" x2="148" y2="57" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arw-mm)"></line>
+
+                <rect x="152" y="34" width="114" height="46" rx="7" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="209" y="54" text-anchor="middle" font-size="12.8" font-weight="580" fill="var(--ink)">Layer n−2 MoE</text>
+                <text x="209" y="71" text-anchor="middle" font-size="11.2" fill="var(--muted)">384 专家 top-4</text>
+                <line x1="266" y1="57" x2="288" y2="57" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arw-mm)"></line>
+
+                <rect x="292" y="34" width="114" height="46" rx="7" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="349" y="54" text-anchor="middle" font-size="12.8" font-weight="580" fill="var(--ink)">Layer n−1 Attn</text>
+                <text x="349" y="71" text-anchor="middle" font-size="11.2" fill="var(--muted)">128:1 MQA</text>
+                <line x1="406" y1="57" x2="428" y2="57" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arw-mm)"></line>
+
+                <rect x="432" y="34" width="114" height="46" rx="7" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="489" y="54" text-anchor="middle" font-size="12.8" font-weight="580" fill="var(--ink)">Layer n−1 MoE</text>
+                <text x="489" y="71" text-anchor="middle" font-size="11.2" fill="var(--muted)">与预取完全重叠</text>
+                <line x1="546" y1="57" x2="568" y2="57" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arw-mm)"></line>
+
+                <rect x="572" y="34" width="134" height="46" rx="7" fill="var(--mm)" opacity="0.13"></rect>
+                <rect x="572" y="34" width="134" height="46" rx="7" fill="none" stroke="var(--mm)" stroke-width="1.8"></rect>
+                <text x="639" y="54" text-anchor="middle" font-size="12.8" font-weight="640" fill="var(--ink)">Layer n Attn</text>
+                <text x="639" y="71" text-anchor="middle" font-size="11.2" fill="var(--mm)" font-weight="560">零等待直读 HBM</text>
+
+                <!-- 提前两层 Lookahead 支路 -->
+                <path d="M 102 80 L 102 126 L 148 126" fill="none" stroke="var(--mm)" stroke-width="1.6" marker-end="url(#arw-mm-hi)"></path>
+                <text x="14" y="114" font-size="12.2" font-weight="640" fill="var(--mm)">提前 2 层 Lookahead + MFlashKV 异步 I/O 轨道</text>
+
+                <rect x="152" y="104" width="150" height="48" rx="7" fill="var(--fig-bg)" stroke="var(--mm)" stroke-width="1.5"></rect>
+                <text x="227" y="124" text-anchor="middle" font-size="12.6" font-weight="600" fill="var(--ink)">第 n 层索引器抢跑</text>
+                <text x="227" y="142" text-anchor="middle" font-size="11.2" fill="var(--muted)">HBM 压缩索引 → Top-128 块</text>
+                <line x1="302" y1="128" x2="328" y2="128" stroke="var(--mm)" stroke-width="1.6" marker-end="url(#arw-mm-hi)"></line>
+
+                <rect x="332" y="104" width="214" height="48" rx="7" fill="var(--mm)" opacity="0.11"></rect>
+                <rect x="332" y="104" width="214" height="48" rx="7" fill="none" stroke="var(--mm)" stroke-width="1.6" stroke-dasharray="4 3"></rect>
+                <text x="439" y="124" text-anchor="middle" font-size="12.6" font-weight="600" fill="var(--ink)">GPU 异步 SSD 读（无常驻轮询核）</text>
+                <text x="439" y="142" text-anchor="middle" font-size="11.2" fill="var(--mm)">缺失块按 4 KiB 页批量拉入 HBM 预留槽</text>
+
+                <path d="M 546 128 L 639 128 L 639 82" fill="none" stroke="var(--mm)" stroke-width="1.6" marker-end="url(#arw-mm-hi)"></path>
+                <text x="646" y="116" font-size="11" fill="var(--mm)" font-weight="560">完成核校验</text>
+
+                <!-- 底部存储介质分层栏 -->
+                <rect x="14" y="176" width="332" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"></rect>
+                <text x="180" y="198" text-anchor="middle" font-size="13" font-weight="620" fill="var(--ink)">HBM（仅留热态与索引）</text>
+                <text x="180" y="218" text-anchor="middle" font-size="11.5" fill="var(--muted)">4× 压缩索引键 · 固定首块/局部块 · 命中热块</text>
+                <text x="180" y="235" text-anchor="middle" font-size="11.2" fill="var(--mm)">大幅释放显存，高并发 1M 上下文不再爆 HBM</text>
+
+                <rect x="366" y="176" width="340" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"></rect>
+                <text x="536" y="198" text-anchor="middle" font-size="13" font-weight="620" fill="var(--ink)">本地 / 远端 SSD（承载全量 1M 历史 KV）</text>
+                <text x="536" y="218" text-anchor="middle" font-size="11.5" fill="var(--muted)">16 token × 256 维 × FP8 = 4,096 B（严对齐 4 KiB 页）</text>
+                <text x="536" y="235" text-anchor="middle" font-size="11.2" fill="var(--muted)">零读放大 · 只搬入选工作集（≤128 块/层）</text>
+
+                <text x="360" y="270" text-anchor="middle" font-size="12.6" fill="var(--muted)">靠算法层提前两层暴露地址，把 SSD 百微秒级访存隐藏进两个 MoE 块与一个注意力块的计算间隙</text>
+              </svg>
+              <figcaption>图 8 · MiniMax-M4 的 MSA2 提前两层 Lookahead 与 MFlashKV 异步卸载流水线。通过把逻辑块尺寸精确钉在 4 KiB SSD 页、把选块前移两层，外存 I/O 被彻底移出解码关键路径。</figcaption>
+            </figure>
+            <div class="pseudo f-mm">
+              <div class="pseudo-head"><span class="pseudo-badge">算法 23</span><span class="pseudo-title">MFlashKV：提前两层异步预取与 4 KiB 页对齐 SSD 卸载</span><span class="pseudo-tag">MiniMax-M4 · 存储协同</span></div>
+              <div class="pseudo-io">
+                <span><strong>介质分工</strong> 全量历史 KV 存本地/远端 SSD；HBM 仅驻压缩索引 + 固定首/局部块 + 热块槽</span>
+                <span><strong>页粒度</strong> 每 16-token FP8 共享 KV 块恰好 4 KiB，零读放大</span>
+              </div>
+              <pre><code><span class="c"># ① 第 n-2 层注意力结束：索引分支抢跑选块并提交 GPU 驱动异步 SSD 读</span>
+<span class="k">at</span> end_of_attn(layer n - 2):
+    <span class="tex" data-tex="\mathcal{A}_n">A<sub>n</sub></span> = <span class="f">MSA2_lookahead</span>(n, <span class="tex" data-tex="\mathbf{x}'_{n-2}">x′<sub>n−2</sub></span>) <span class="sh">≤128 块</span> <span class="c"># 从 HBM 常驻压缩索引选出第 n 层所需块号</span>
+    miss = <span class="f">dedup_and_lookup_HBM</span>(<span class="tex" data-tex="\mathcal{A}_n">A<sub>n</sub></span>) <span class="c"># 去重并排查 HBM 命中；预留槽位并加锁保护</span>
+    <span class="k">if</span> miss 非空:
+        <span class="f">SubmitSSDReadKernel</span>(miss, page=4KiB) <span class="c"># ▸ GPU 直接批量下发 SSD 读后立刻返回，无常驻轮询核、无 CPU 介入</span>
+
+<span class="c"># ② 重叠窗口：顺序推进 n-2 MoE → n-1 Attn → n-1 MoE（与 SSD I/O 全并行）</span>
+<span class="f">RunLayers</span>(n - 2 MoE → n - 1 Attn → n - 1 MoE) <span class="c"># 两个 MoE 块 + 一个注意力块掩盖外存延迟</span>
+
+<span class="c"># ③ 抵达第 n 层注意力前：完成核校验可见性，主分支直接读 HBM 精算</span>
+<span class="k">at</span> before_attn(layer n):
+    <span class="f">CompleteSSDReadKernel</span>(miss) <span class="c"># 校验异步读取落位，确保全部入选块在 HBM 中可见</span>
+    <span class="tex" data-tex="\mathrm{out}_n">out<sub>n</sub></span> = <span class="f">MSA2_main</span>(<span class="tex" data-tex="\mathbf{q}_n">q<sub>n</sub></span>, HBM[<span class="tex" data-tex="\mathcal{A}_n">A<sub>n</sub></span>]) <span class="c"># ▸ 仅搬运选中的极小工作集，延迟几乎无损</span>
+    <span class="f">release_slot_locks</span>(<span class="tex" data-tex="\mathcal{A}_n">A<sub>n</sub></span>) <span class="c"># 注意力用毕即释放 HBM 预留槽保护</span></code></pre>
+              <div class="pseudo-vars">
+                <div class="pv-head">符号速查</div>
+                <div class="pv-grid">
+                  <div class="pv-item"><span class="pv-sym">miss</span><span class="pv-desc">第 <span class="tex" data-tex="n">n</span> 层入选块中未命中 HBM 热缓存、需从本地/远端 SSD 按 4 KiB 页拉取的块集合</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="f">Submit / Complete</span></span><span class="pv-desc">分离式 GPU 异步 I/O 双核：提交核发完请求即退出，避免常驻轮询核白烧计算单元</span></div>
+                </div>
+              </div>
+            </div>
+            <p>
+              围绕国产超节点与非超节点异构集群，M4 推理栈还补齐了三块少见于普通模型报告的系统工程拼图：① <strong>AFD（Attention–FFN 解耦）</strong>在非超节点设备上把注意力池与 EP16 专家池拆分微批流水，解开「注意力要小批低延迟、384 路由专家要大批喂饱矩阵」的批大小死锁，并辅以 INT8 combine 与跨微批共享专家融合；② <strong>功耗感知编程（Power-Aware Tuning）</strong>——在消除全部气泡后，持续长 Prefill 会先撞上芯片<strong>功耗墙</strong>而非算力墙，前序高功耗投影层触发的动态降频会连累下游 MSA2 与 MoE 算子，通过优化投影层数据复用降低单算子能耗，实测反哺下游提速并令多层 Prefill 总延迟降约 <strong>6%</strong>；③ <strong>Fast MegaEngine</strong> 以每层两枚持久巨核（Attention 核 + MoE 核）折叠 TP 通信，并可独派一张卡专跑提前一层的索引分支，配 <strong>5 层 DSpark</strong> 投机草稿。厂商报告披露：在<strong>华为昇腾 950DT</strong> 上以 100 tok/s 单用户口径测得单芯解码吞吐 <strong>1,589 tok/s</strong>，与运行在英伟达 GB300 上的若干较小开源旗舰持平甚至反超（同时在阿里平头哥真武 M890 超节点完成深度适配）。
+            </p>
+
+            <h3 id="mm-rl">后训练签名：CISPO、MSynth/Mill 与 28 专家「先扩后收」MOPD</h3>
+            <p>
+              MiniMax 在后训练侧坚持一条高度一贯的路线：<strong>用无丢弃梯度的 CISPO 稳住超长程 RL，用自动化合成工厂 MSynth 持续供料，再用「先扩后收」的 28 专家 MOPD 突破多领域上限</strong>。中训练（24K → 192K → 1M + SFT 冷启动）与 RL 总算力分别仅占预训练预算的 <strong>20% 与 21%</strong>，全程零 loss 尖峰且尚未见饱和：
+            </p>
+            <ul>
+              <li><strong>CISPO（Clipped IS-Weight Policy Optimization）</strong>：自 M1 提出并沿用至 M4 全程。DeepSeek 的 GRPO 直接对策略比 <span class="tex" data-tex="r_{i,t}">r<sub>i,t</sub></span> 做硬截断，一旦低概率的「反思/转折」分叉词（如 “Wait”、“However”）偏离旧策略较远，梯度会被彻底清零，拖慢长链推理涌现。CISPO 改为把<strong>裁剪后的重要性采样权重包进 <code>stop-gradient</code></strong> 作为标量系数，只做单侧上限裁剪 <span class="tex" data-tex="\min(r_{i,t}(\theta), c)">min(r<sub>i,t</sub>, c)</span>——所有 token 的对数概率始终保有有界梯度；同时在 FP4 RL 中调大 AdamW 稳定项 <span class="tex" data-tex="\varepsilon">ε</span> 抑制词表未采样 token 的微弱 softmax 残余漂移。</li>
+              <li><strong>MSynth + Mill 自动化任务闭环</strong>：将代码、办公协同（Cowork）、桌面操作（Computer Use）、网络安全等领域的真实任务统一打包为 Harbor 三元组 <code>(Query, World, Verifier)</code>；除标准仓库挖掘外，设三条反馈靶向通道（弱项类别合成、脱敏线上失败模式挖掘、内部工作区快照回放），再全部送入上下文隔离的 <strong>Mill</strong> 精炼循环（<code>Author → Mechanical Gate → Blind Solver → Reviewer</code>），系统性压低假阴性（错杀合法解）与假阳性（Reward Hacking 漏洞）。</li>
+              <li><strong>28 专家「先扩后收」MOPD + 关键稳定化</strong>：先在异构集群上从同一 SFT 起点并行训出 7+ 大类 <strong>28 个领域 RL 专家</strong>（含 Coding 9 个、Terminal/Agent 6 个、Computer Use 4 个、Design/Science/Finance 各 2 个、Cybersecurity 1 个、法律/电路等 2 个），再通过 <strong>CISPO 驱动的 MOPD</strong> 合流回统一 M4（冻结专家仅做批量 Prefill 打分，无需专家重跑环境）。为破解 3T 级模型多教师蒸馏的漂移与算力墙，M4 引入两项关键机制：① <strong>分阶段视界扩展（Staged Horizon Expansion）</strong>——先在截断前缀上蒸馏，仅耗全长训练 <strong>10%–15%</strong> GPU 小时即收复 ≥80% 差距并避开长尾 OOD 漂移污染，再分段放长至 40% 预算内追平甚至反超单科专家；② <strong>Muon 动量下调（<span class="tex" data-tex="\beta: 0.95 \to 0.80">β: 0.95→0.80</span>）</strong>——实证高动量会在在策略分布快速演变时放大噪声漂移与惯性过冲，降至 0.80 后稳态对数概率差显著收敛。</li>
+            </ul>
+            <p class="note">
+              <strong>预训练与工程细活补充：</strong>M4 骨干同样全面采用 <strong>Muon + 逐头 QK-Norm</strong>（自研 10 步 Newton-Schulz 系数表，将低至 <span class="tex" data-tex="10^{-5}">10⁻⁵</span> 的小奇异值拉近 1；ViT 保留 AdamW）；MoE 创新采用<strong>模态分离负载均衡</strong>——文本沿用无辅助损失偏置路由，视觉连续块改用<strong>块级 Expert-Choice 路由</strong>（专家反选 Top-c 视觉 token），彻底杜绝相似图像块扎堆击穿热点专家；1M 中训练起全链路贯通 <strong>FP4 QAT</strong>（路由专家 FP4 块量化、主注意力 FP8、索引器 FP4），令训练、RL rollout 与线上推理精度严格对齐。
+            </p>
+            <div class="formula">
+              <span class="tex texd" data-tex="\begin{aligned}
+              \mathcal{J}_{\mathrm{CISPO}}(\theta) &amp;= \mathbb{E}\!\left[\frac{1}{\sum_{i=1}^{G} |y_i|} \sum_{i=1}^{G}\sum_{t=1}^{|y_i|} \mathrm{sg}\!\big(\min(r_{i,t}(\theta),\, c)\big)\, \hat{A}_{i,t}\, \log \pi_{\theta}(y_{i,t} \mid x, y_{i,&lt;t})\right] \\[5pt]
+              \Delta_t^{(d)} &amp;= \log \pi_{E_d}(y_t \mid x, y_{&lt;t}) - \log \pi_{\mathrm{roll}}(y_t \mid x, y_{&lt;t}), \qquad A_t^{(d)} = \mathrm{clip}\!\big(\Delta_t^{(d)},\, -c_A^{-},\, c_A^{+}\big)
+              \end{aligned}">CISPO 目标函数与 MOPD 截断对数概率差优势</span>
+              <span class="fn">将 CISPO 中的任务优势 <span class="tex" data-tex="\hat{A}_{i,t}">Â<sub>i,t</sub></span> 直接替换为经双向裁剪的领域专家—学生逐 token 对数概率差 <span class="tex" data-tex="A_t^{(d)}">A<sub>t</sub><sup>(d)</sup></span>，即得 M4 的 MOPD 蒸馏目标——同一套 Forge 引擎无缝贯通 28 专家 RL 与合流蒸馏。</span>
+            </div>
+            <div class="pseudo f-mm">
+              <div class="pseudo-head"><span class="pseudo-badge">算法 24</span><span class="pseudo-title">CISPO 策略优化与 28 专家分阶段视界扩展 MOPD</span><span class="pseudo-tag">MiniMax-M4 · 后训练</span></div>
+              <div class="pseudo-io">
+                <span><strong>规模</strong> 28 个领域专精 RL 专家（7+ 垂直领域）合流为单一 2.74T 学生 <span class="tex" data-tex="\pi_{\theta}">π<sub>θ</sub></span></span>
+                <span><strong>引擎</strong> Forge 异步 RL 框架（Tree-MSA 前缀树训练 + DSpark 加速 rollout）</span>
+              </div>
+              <pre><code><span class="c"># 阶段 1 · Scale Out：跨多集群并行训出 28 个领域 RL 专家（统一用 CISPO）</span>
+<span class="k">parallel for</span> domain d <span class="k">in</span> 1..28:
+    <span class="tex" data-tex="E_d">E<sub>d</sub></span> = <span class="f">clone</span>(SFT_cold_start) <span class="c"># 28 条专精赛道同起点独立演进，杜绝跨领域干扰</span>
+    <span class="k">for</span> step:
+        <span class="tex" data-tex="\{y_i\}_{i=1}^{G} \sim \pi_{\mathrm{roll}}(\cdot \mid x, b)">y<sub>i</sub> ~ π<sub>roll</sub>(·|x,b)</span> <span class="c"># 从 MSynth/Mill 精炼池按 5 档推理强度 b 采样</span>
+        <span class="tex" data-tex="\hat{A}_{i,t}">Â<sub>i,t</sub></span> = <span class="f">GroupAdv</span>(任务结果 + 长度/轮次联合代价) <span class="c"># 同时惩罚思考 token 数与碎片化交互轮次</span>
+        <span class="tex" data-tex="w_{i,t} = \mathrm{sg}\!\big(\min(r_{i,t}(\theta),\, c)\big)">w<sub>i,t</sub> = sg(min(r<sub>i,t</sub>, c))</span> <span class="c"># ▸ CISPO 仅裁剪脱离梯度的 IS 权重，保留全部反思分叉词梯度</span>
+        <span class="f">update_FP4</span>(<span class="tex" data-tex="E_d">E<sub>d</sub></span>, <span class="tex" data-tex="w_{i,t} \hat{A}_{i,t} \nabla \log \pi_{\theta}">w·Â·∇log π</span>) <span class="c"># FP4 训练与线上推理同精度，零训推失配</span>
+
+<span class="c"># 阶段 2 · Scale In：分阶段视界扩展 MOPD 合流全部 28 专家</span>
+<span class="k">for</span> horizon H <span class="k">in</span> [前缀截断, 中段扩展, 全长视界]:
+    <span class="k">for</span> step:
+        y ~ <span class="tex" data-tex="\pi_{\theta}">π<sub>θ</sub></span>.<span class="f">rollout</span>(x, max_horizon=H) <span class="c"># ▸ 先在短前缀收敛（10%–15% 算力收复 ≥80% 差距），防长尾 OOD 漂移</span>
+        <span class="tex" data-tex="\Delta_t^{(d)} = \log \pi_{E_d}(y_t \mid x, y_{&lt;t}) - \log \pi_{\mathrm{roll}}(y_t \mid x, y_{&lt;t})">Δ<sub>t</sub> = log E<sub>d</sub> − log π</span> <span class="c"># 冻结对应专家仅做批量 Prefill 打分，免重跑沙箱</span>
+        <span class="tex" data-tex="A_t^{(d)} = \mathrm{clip}(\Delta_t^{(d)},\, -c_A^{-},\, c_A^{+})">A<sub>t</sub> = clip(Δ<sub>t</sub>)</span> <span class="c"># 裁剪极端离群词差值，无需额外归一化</span>
+        <span class="f">Muon_CISPO_step</span>(<span class="tex" data-tex="\pi_{\theta}">π<sub>θ</sub></span>, <span class="tex" data-tex="A_t^{(d)}">A<sub>t</sub><sup>(d)</sup></span>, <span class="tex" data-tex="\beta = 0.80">β=0.80</span>) <span class="c"># ▸ 下调 Muon 动量 0.95→0.80，消除在策略蒸馏惯性过冲</span></code></pre>
+              <div class="pseudo-vars">
+                <div class="pv-head">符号速查</div>
+                <div class="pv-grid">
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\mathrm{sg}(\cdot)">sg(·)</span></span><span class="pv-desc">停止梯度算子（stop-gradient）：将重要性权重当作常系数缩放，避免像 GRPO 硬裁断梯度</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="r_{i,t}(\theta),\, c">r<sub>i,t</sub>, c</span></span><span class="pv-desc">当前策略与采样策略的概率比 <span class="tex" data-tex="\pi_{\theta}/\pi_{\mathrm{roll}}">π<sub>θ</sub>/π<sub>roll</sub></span>，及单侧上限截断阈值 <span class="tex" data-tex="c">c</span></span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="E_d,\, \Delta_t^{(d)}">E<sub>d</sub>, Δ<sub>t</sub><sup>(d)</sup></span></span><span class="pv-desc">第 <span class="tex" data-tex="d">d</span> 领域冻结的 RL 专精专家，及它在学生轨迹第 <span class="tex" data-tex="t">t</span> 步给出的对数概率差</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="H,\, \beta">H, β</span></span><span class="pv-desc">分阶段放开的截断视界长度，及 MOPD 阶段由 0.95 下调至 0.80 的 Muon 动量系数</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="key">
+              <div class="kt">本章要点</div>
+              <p>MiniMax 走出了一条极有辨识度的「软硬倒推」路线：先凭 Lightning Attention 探路百万线性注意力，又在 2.74T 规模与国产算力 HBM 约束下以 <strong>MSA2（128:1 共享 KV + 4 KiB 块 + 提前两层 Lookahead）+ MFlashKV（SSD 异步预取）</strong>正面破局，后端则用 <strong>CISPO + MSynth/Mill + 28 专家分阶段 MOPD</strong> 把 RL 扩展推入非饱和区间。</p>
+            </div>
+          </section>
+
+          <!-- ============ 第八章：横向对照 ============ -->
           <section id="compare">
             <div class="sec-head">
-              <div class="no">Chapter 07</div>
-              <h2>横向对照：五家两代旗舰同口径对齐</h2>
-              <p class="sub">先在两张总表里把五家从 2024–2025「代表作一代」到 2026 年「最新一代」的核心参数与架构站位一次对齐，下一章再逐项深拆最新一代的状态机制。</p>
+              <div class="no">Chapter 08</div>
+              <h2>横向对照：六家两代旗舰同口径对齐</h2>
+              <p class="sub">先在两张总表里把六家从 2024–2025「代表作一代」到 2026 年「最新一代」的核心参数与架构站位一次对齐，下一章再逐项深拆最新一代的状态机制。</p>
             </div>
 
             <h3>预训练数据规模对照</h3>
             <figure class="fig">
-              <svg viewBox="0 0 720 302" role="img" aria-label="五家代表作预训练 token 量对照条形图：Qwen3 36T 最高，MiMo-V2-Flash 27T、GLM-4.5 23T 紧随其后">
+              <svg viewBox="0 0 720 302" role="img" aria-label="公开披露预训练 token 量的代表作对照条形图：Qwen3 36T 最高，MiMo-V2-Flash 27T、GLM-4.5 23T 紧随其后">
                 <g font-size="13.2">
                   <text x="8" y="28" fill="var(--ink)" font-weight="560">Qwen3（2025）</text>
                   <rect x="192" y="14" width="490" height="18" rx="4" fill="var(--qwen)"></rect>
@@ -2662,75 +2919,76 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
                   <text x="192" y="298" fill="var(--muted)">14.8T · 每万亿 token 仅 18 万 H800 小时</text>
                 </g>
               </svg>
-              <figcaption>图 8 · 代表作预训练数据量对照。Qwen 胜在工业化数据工厂；DeepSeek-V3 用量最低，但给出了全行业最低的单位训练账单（后续 V4.1-Flash 多模态预训练已升至 45T）。</figcaption>
+              <figcaption>图 9 · 公开披露预训练 token 量的代表作对照。Qwen 胜在工业化数据工厂；DeepSeek-V3 用量最低却给出了最低的单位训练账单（后续 V4.1-Flash 多模态预训练已升至 45T；MiniMax 各代报告未披露确切预训练总 token 数，故未列入条形图）。</figcaption>
             </figure>
 
             <h3>表一：代表作一代对照（2024 年末 – 2025 年）</h3>
             <div class="tblwrap">
               <table>
-                <thead><tr><th>维度</th><th>DeepSeek-V3 / R1</th><th>Kimi K2</th><th>GLM-4.5</th><th>Qwen3-235B</th><th>MiMo-V2-Flash</th></tr></thead>
+                <thead><tr><th>维度</th><th>DeepSeek-V3 / R1</th><th>Kimi K2</th><th>GLM-4.5</th><th>Qwen3-235B</th><th>MiMo-V2-Flash</th><th>MiniMax-M1 / M2</th></tr></thead>
                 <tbody>
-                  <tr><th>总参 / 激活</th><td class="num">671B / 37B</td><td class="num">1.04T / 32B</td><td class="num">355B / 32B</td><td class="num">235B / 22B</td><td class="num">309B / 15B</td></tr>
-                  <tr><th>注意力</th><td>MLA（自研）</td><td>MLA（沿用）</td><td>GQA + QK-Norm</td><td>GQA + QK-Norm</td><td>Hybrid SWA（39:9）</td></tr>
-                  <tr><th>MoE 专家</th><td>256 + 1 共享，top-8</td><td>384 + 1 共享，top-8</td><td>160 + 共享，top-8</td><td>128，无共享，top-8</td><td>细粒度 MoE + 轻 MTP</td></tr>
-                  <tr><th>负载均衡</th><td>无辅助损失偏置</td><td>无辅助损失思路</td><td>无损失 + sigmoid 门</td><td>全局批次均衡损失</td><td>路由均衡 + R3 重放</td></tr>
-                  <tr><th>预训练量</th><td class="num">14.8T</td><td class="num">15.5T</td><td class="num">23T（两段）</td><td class="num">36T（三段）</td><td class="num">27T</td></tr>
-                  <tr><th>优化器</th><td>AdamW</td><td><strong>MuonClip</strong></td><td><strong>Muon</strong></td><td>AdamW</td><td>AdamW</td></tr>
-                  <tr><th>后训练主线</th><td>GRPO + 四段自举 + 蒸馏</td><td>沙箱 Agent 合成 + RL</td><td>专家迭代 + 自蒸馏融合</td><td>四段 + 思考预算 + 强弱蒸馏</td><td>MOPD 多教师在策略蒸馏</td></tr>
-                  <tr><th>推理模式</th><td>分模型（V3 / R1）</td><td>分模型（Instruct / Thinking）</td><td>单模型双模式</td><td>单模型双模式 + 预算</td><td>思考/快答统一</td></tr>
+                  <tr><th>总参 / 激活</th><td class="num">671B / 37B</td><td class="num">1.04T / 32B</td><td class="num">355B / 32B</td><td class="num">235B / 22B</td><td class="num">309B / 15B</td><td class="num">M1: 456B/45.9B；M2: 230B/10B</td></tr>
+                  <tr><th>注意力</th><td>MLA（自研）</td><td>MLA（沿用）</td><td>GQA + QK-Norm</td><td>GQA + QK-Norm</td><td>Hybrid SWA（39:9）</td><td>M1: 7:1 Lightning 混合；M2: GQA</td></tr>
+                  <tr><th>MoE 专家</th><td>256 + 1 共享，top-8</td><td>384 + 1 共享，top-8</td><td>160 + 共享，top-8</td><td>128，无共享，top-8</td><td>细粒度 MoE + 轻 MTP</td><td>M1: 32 专家 top-2；M2: 极小激活 MoE</td></tr>
+                  <tr><th>负载均衡</th><td>无辅助损失偏置</td><td>无辅助损失思路</td><td>无损失 + sigmoid 门</td><td>全局批次均衡损失</td><td>路由均衡 + R3 重放</td><td>路由均衡</td></tr>
+                  <tr><th>预训练量</th><td class="num">14.8T</td><td class="num">15.5T</td><td class="num">23T（两段）</td><td class="num">36T（三段）</td><td class="num">27T</td><td>未公开确切量</td></tr>
+                  <tr><th>优化器</th><td>AdamW</td><td><strong>MuonClip</strong></td><td><strong>Muon</strong></td><td>AdamW</td><td>AdamW</td><td>AdamW</td></tr>
+                  <tr><th>后训练主线</th><td>GRPO + 四段自举 + 蒸馏</td><td>沙箱 Agent 合成 + RL</td><td>专家迭代 + 自蒸馏融合</td><td>四段 + 思考预算 + 强弱蒸馏</td><td>MOPD 多教师在策略蒸馏</td><td><strong>CISPO</strong> + Forge Agent RL</td></tr>
+                  <tr><th>推理模式</th><td>分模型（V3 / R1）</td><td>分模型（Instruct / Thinking）</td><td>单模型双模式</td><td>单模型双模式 + 预算</td><td>思考/快答统一</td><td>M1 40K/80K 思考预算</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>表二：2026 年最新一代旗舰站位（截至 2026 年 11 月）</h3>
+            <h3>表二：2026 年最新一代旗舰站位（截至 2026 年 12 月）</h3>
             <div class="tblwrap">
               <table>
-                <thead><tr><th>维度</th><th>DeepSeek V4.1-Flash</th><th>Kimi K3.1 Pro</th><th>GLM-5.3 / 5.3-Flash</th><th>Qwen4-Max</th><th>MiMo-V2.5-Pro / V2.6</th></tr></thead>
+                <thead><tr><th>维度</th><th>DeepSeek V4.1-Flash</th><th>Kimi K3.1 Pro</th><th>GLM-5.3 / 5.3-Flash</th><th>Qwen4-Max</th><th>MiMo-V2.5-Pro / V2.6</th><th>MiniMax-M4</th></tr></thead>
                 <tbody>
-                  <tr><th>发布时间</th><td class="num">2026 年 9 月</td><td class="num">2026 年 10 月</td><td class="num">2026 年 8 月（5.4 于 11 月）</td><td class="num">2026 年 11 月</td><td class="num">2026 年 4 / 9 月</td></tr>
-                  <tr><th>总参 / 激活</th><td>552B 主干 + 196B Engram；Prefill 8B / Decode 16B</td><td class="num">2.8T / 104B</td><td class="num">5.3: 744B/40B；Flash: 320B/18B</td><td>2.4T / 71B + 328B N-gram</td><td class="num">1.02T / 42B</td></tr>
-                  <tr><th>主干骨架</th><td><strong>CED</strong>：20 因果编码 + 20 解码</td><td>93 层 Decoder-only</td><td>5.3: 78 层（5.4 循环至 106）；Flash: 45 层</td><td>Decoder-only，3+1 层组</td><td>70 层 Decoder-only</td></tr>
-                  <tr><th>注意力</th><td>CSA2 跨层共享 + HSI + FP4 + SWA 128</td><td>69 KDA + 24 门控 DSA（top-2048）</td><td>5.3: DSA + IndexShare；Flash: 34 KDA + 11 KPool-DSA</td><td>3 GDN + 1 QSA（4-token 块稀疏）</td><td>60 SWA（128 窗）+ 10 全注意力</td></tr>
-                  <tr><th>残差 / 记忆</th><td>Single-Pass mHC；196B Engram 主机内存</td><td>AttnRes 跨层回看</td><td>Flash: 四路 mHC；5.4: 中段 Loop</td><td>四路门控残差 GR；328B N-gram 主机内存</td><td>标准残差 + R3 / 冻结路由 RL</td></tr>
-                  <tr><th>上下文</th><td class="num">1M（原生多模态）</td><td class="num">1M（原生多模态）</td><td class="num">1M（Flash 原生多模态）</td><td class="num">1M（原生多模态，Max 闭源）</td><td class="num">1M（原生全模态）</td></tr>
-                  <tr><th>本代主变量</th><td>缓存与记忆体系重做</td><td>全局层稀疏化 + 后训练放大</td><td>5.3 纯后训练；Flash/5.4 架构</td><td>三处架构同换 + Muon</td><td>极端滑窗 + V2.6 纯 RL 放大</td></tr>
+                  <tr><th>发布时间</th><td class="num">2026 年 9 月</td><td class="num">2026 年 10 月</td><td class="num">2026 年 8 月（5.4 于 11 月）</td><td class="num">2026 年 11 月</td><td class="num">2026 年 4 / 9 月</td><td class="num">2026 年 12 月</td></tr>
+                  <tr><th>总参 / 激活</th><td>552B 主干 + 196B Engram；Prefill 8B / Decode 16B</td><td class="num">2.8T / 104B</td><td class="num">5.3: 744B/40B；Flash: 320B/18B</td><td>2.4T / 71B + 328B N-gram</td><td class="num">1.02T / 42B</td><td class="num">2.74T / 66B</td></tr>
+                  <tr><th>主干骨架</th><td><strong>CED</strong>：20 因果编码 + 20 解码</td><td>93 层 Decoder-only</td><td>5.3: 78 层（5.4 循环至 106）；Flash: 45 层</td><td>Decoder-only，3+1 层组</td><td>70 层 Decoder-only</td><td>68 层（4 稠密 + 64 MoE，384 选 4）</td></tr>
+                  <tr><th>注意力</th><td>CSA2 跨层共享 + HSI + FP4 + SWA 128</td><td>69 KDA + 24 门控 DSA（top-2048）</td><td>5.3: DSA + IndexShare；Flash: 34 KDA + 11 KPool-DSA</td><td>3 GDN + 1 QSA（4-token 块稀疏）</td><td>60 SWA（128 窗）+ 10 全注意力</td><td>全层 <strong>MSA2</strong>（128:1 共享 KV + 16-tok 块 + Lookahead）</td></tr>
+                  <tr><th>残差 / 记忆</th><td>Single-Pass mHC；196B Engram 主机内存</td><td>AttnRes 跨层回看</td><td>Flash: 四路 mHC；5.4: 中段 Loop</td><td>四路门控残差 GR；328B N-gram 主机内存</td><td>标准残差 + R3 / 冻结路由 RL</td><td>模态分离 MoE + <strong>MFlashKV</strong>（4 KiB SSD 卸载）</td></tr>
+                  <tr><th>上下文</th><td class="num">1M（原生多模态）</td><td class="num">1M（原生多模态）</td><td class="num">1M（Flash 原生多模态）</td><td class="num">1M（原生多模态，Max 闭源）</td><td class="num">1M（原生全模态）</td><td class="num">1M（原生多模态，拟开放权重）</td></tr>
+                  <tr><th>本代主变量</th><td>缓存与记忆体系重做</td><td>全局层稀疏化 + 后训练放大</td><td>5.3 纯后训练；Flash/5.4 架构</td><td>三处架构同换 + Muon</td><td>极端滑窗 + V2.6 纯 RL 放大</td><td>软硬协同 + SSD 卸载 + 28 专家 MOPD</td></tr>
                 </tbody>
               </table>
             </div>
             <p class="note">
-              <strong>总览洞察：</strong>五家在 2026 年不约而同拆掉了「全层全量 KV 缓存」。MLA 的历史使命基本告一段落——下一棒交给了「跨层只存一份」「线性状态不存 KV」「滑窗封顶」以及「把静态记忆搬出显存」四条新路。
+              <strong>总览洞察：</strong>六家在 2026 年不约而同拆掉了「全层全量 KV 缓存」。MLA 的历史使命基本告一段落——下一棒交给了「跨层只存一份」「线性状态不存 KV」「滑窗封顶」「把静态记忆搬出显存」以及「按 SSD 页对齐把动态 KV 异步卸载到外存」五条新路。
             </p>
           </section>
 
-          <!-- ============ 第八章：2026 下半年架构深讲 ============ -->
+          <!-- ============ 第九章：2026 下半年架构深讲 ============ -->
           <section id="latest">
             <div class="sec-head">
-              <div class="no">Chapter 08</div>
+              <div class="no">Chapter 09</div>
               <h2>2026 下半年架构深讲：战场打到了「状态」上</h2>
-              <p class="sub">参数规模不再是唯一主角，五家最新旗舰的共同命题是<strong>重新设计「状态」</strong>——KV 缓存怎么少存、稀疏索引怎么降本、残差流怎么分路、静态记忆怎么搬出显存。</p>
+              <p class="sub">参数规模不再是唯一主角，六家最新旗舰的共同命题是<strong>重新设计「状态」</strong>——KV 缓存怎么少存、稀疏索引怎么降本、残差流怎么分路、动态/静态记忆怎么搬出显存。</p>
             </div>
 
-            <h3 id="latest-matrix">五家注意力站位矩阵</h3>
+            <h3 id="latest-matrix">六家注意力站位矩阵</h3>
             <p>
-              面对百万上下文，全看太贵、全存不下。五家给出了三种基本答法——<strong>「少看」</strong>（稀疏注意力：留 KV，但每步只读 Top-k 位置）、<strong>「不存」</strong>（线性注意力：压缩成定长循环状态，零 KV）、<strong>「只看近处」</strong>（滑动窗口：只留极短近邻窗，靠少数全局层中转）。没有一家押注纯路线，格局全部是混合编排：
+              面对百万上下文，全看太贵、全存不下。六家给出了三种基本答法——<strong>「少看」</strong>（稀疏注意力：留 KV，但每步只读 Top-k 位置）、<strong>「不存」</strong>（线性注意力：压缩成定长循环状态，零 KV）、<strong>「只看近处」</strong>（滑动窗口：只留极短近邻窗，靠少数全局层中转）。除了 MiniMax-M4 借 128:1 共享 KV 与 SSD 卸载敢把块稀疏铺满全 68 层外，其余各家全部走混合编排：
             </p>
             <div class="tblwrap">
               <table>
-                <thead><tr><th>家族 · 代表作</th><th>线性注意力（不存）</th><th>稀疏全局层（少看）</th><th>滑动窗口（只看近处）</th><th>跨层共享</th><th>KV 账本要点</th></tr></thead>
+                <thead><tr><th>家族 · 代表作</th><th>线性注意力（不存）</th><th>稀疏全局层（少看）</th><th>滑动窗口（只看近处）</th><th>跨层共享 / 卸载</th><th>KV 账本要点</th></tr></thead>
                 <tbody>
-                  <tr><th>DeepSeek V4.1-Flash</th><td>无</td><td>CSA2：压缩条目 Top-512</td><td>每层 SWA 128（有界重放）</td><td><strong>最激进</strong>：CED 全局共享 + CSA2 三模式</td><td class="num">全局 KV 890 B/token</td></tr>
+                  <tr><th>DeepSeek V4.1-Flash</th><td>无</td><td>CSA2：压缩条目 Top-512</td><td>每层 SWA 128（有界重放）</td><td><strong>最激进跨层</strong>：CED + CSA2 三模式</td><td class="num">全局 KV 890 B/token</td></tr>
                   <tr><th>Kimi K3.1 Pro</th><td><strong>KDA × 69 层</strong>（3:1 主力）</td><td>门控 DSA × 24 层（Top-2048）</td><td>无独立滑窗（KDA 自带衰减）</td><td>无（每层自挑）</td><td>KDA 状态 + MLA 潜向量 + 索引键三态并存</td></tr>
                   <tr><th>GLM-5.3 / 5.3-Flash</th><td>5.3 无；Flash KDA × 34 层</td><td>DSA + IndexShare；Flash 为 KPool-DSA</td><td>无（Flash 的 DSA 用 NoPE）</td><td>IndexShare 仅共享选择结果</td><td>MLA 576 数/层 + 索引计算省 73%</td></tr>
                   <tr><th>Qwen4-Max</th><td><strong>GDN，3:1 主力</strong></td><td>QSA：4-token 微块，Top-512 块</td><td>无（GDN 固定状态替代）</td><td>无（每层独立块索引）</td><td>仅 1/4 层产 KV，且按块稀疏读</td></tr>
                   <tr><th>MiMo-V2.5-Pro</th><td>无</td><td>无学习型稀疏（全局层全读）</td><td><strong>SWA × 60/70 层</strong>（窗宽 128）</td><td>无</td><td>多数层 KV 封顶，与总长度无关</td></tr>
+                  <tr><th>MiniMax-M4</th><td>无（已由 01/M1 转向全稀疏）</td><td><strong>全 68 层 MSA2</strong>（16-tok 块，Top-128）</td><td>固定保留首块与局部块</td><td><strong>SSD 异步卸载</strong>（提前 2 层 Lookahead）</td><td>128:1 共享 KV；每块恰 4 KiB 对齐 SSD 页</td></tr>
                 </tbody>
               </table>
             </div>
             <p>
-              这张矩阵藏着两条清晰趋势：第一，纯线性注意力至今无一旗舰敢独用，Kimi 与 Qwen 均保留 1/4 全局层兜底精确长程检索；第二，稀疏派的优化重心已经从主注意力转移到<strong>索引器本身</strong>——谁能把「挑位置」这笔账再打下来，谁就握有百万长度的解码吞吐优势。先看稀疏派的共同原型（算法 22），再逐家拆解变体。
+              这张矩阵藏着两条清晰趋势：第一，纯线性注意力至今无一旗舰敢独用，Kimi 与 Qwen 保留 1/4 全局层兜底，曾经最早落地 7:1 线性混合的 MiniMax 甚至主动绕回了全层硬件对齐块稀疏；第二，稀疏派的优化重心已经从主注意力转移到<strong>索引器本身与存储介质协同</strong>——谁能把「挑位置」和「搬数据」两笔账同时打下来，谁就握有百万长度的解码吞吐优势。先看稀疏派的共同原型（算法 25），再逐家拆解变体。
             </p>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 22</span><span class="pseudo-title">DSA 稀疏注意力原型（CSA2 / QSA / IndexShare 的共同前身）</span><span class="pseudo-tag">稀疏注意力 · 原型</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 25</span><span class="pseudo-title">DSA 稀疏注意力原型（CSA2 / QSA / IndexShare 的共同前身）</span><span class="pseudo-tag">稀疏注意力 · 原型</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 当前查询 <span class="tex" data-tex="q_t">q<sub>t</sub></span>、历史 token 隐状态 <span class="tex" data-tex="x_s">x<sub>s</sub></span></span>
                 <span><strong>输出</strong> 仅读 Top-2048 关键位置的稀疏注意力输出</span>
@@ -2807,7 +3065,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
                 <text x="155" y="249" text-anchor="middle" font-size="12" fill="var(--muted)">尾部仅重放末尾 ≤128 token 建 SWA 窗</text>
                 <text x="360" y="298" text-anchor="middle" font-size="13" fill="var(--muted)">历史 Prefill 工作量由 L(Nₑ + N_d) 降至约 L·Nₑ + 128·N_d，解码才跑满 40 层</text>
               </svg>
-              <figcaption>图 9 · CED 的读写分离结构：因果编码器专职「写记忆」，解码器专职「读记忆」，从根源造就 8B / 16B 的不对称激活优势。</figcaption>
+              <figcaption>图 10 · CED 的读写分离结构：因果编码器专职「写记忆」，解码器专职「读记忆」，从根源造就 8B / 16B 的不对称激活优势。</figcaption>
             </figure>
 
             <h4 id="latest-yoco">原型溯源：从 YoCo（2024）到 CED（2026）</h4>
@@ -2830,7 +3088,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
               </table>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 23</span><span class="pseudo-title">YoCo：自解码器建唯一缓存，交叉解码器共读</span><span class="pseudo-tag">Microsoft × 清华 2024 · 原型</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 26</span><span class="pseudo-title">YoCo：自解码器建唯一缓存，交叉解码器共读</span><span class="pseudo-tag">Microsoft × 清华 2024 · 原型</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 序列隐状态 <span class="tex" data-tex="X">X</span>、总层数 <span class="tex" data-tex="L">L</span>（前 <span class="tex" data-tex="L/2">L/2</span> 自解码，后 <span class="tex" data-tex="L/2">L/2</span> 交叉解码）</span>
                 <span><strong>输出</strong> 末层隐状态 <span class="tex" data-tex="H_{L+1}">H<sub>L+1</sub></span> 及全网唯一共享缓存 <span class="tex" data-tex="(\hat{K}, \hat{V})">(K̂, V̂)</span></span>
@@ -2858,7 +3116,7 @@ M = X
               </div>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 24</span><span class="pseudo-title">CED 预填充与尾部 SWA 有界重放</span><span class="pseudo-tag">DeepSeek V4.1 · 编码器—解码器</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 27</span><span class="pseudo-title">CED 预填充与尾部 SWA 有界重放</span><span class="pseudo-tag">DeepSeek V4.1 · 编码器—解码器</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 提示词序列 <span class="tex" data-tex="X">X</span>（最长 1M token）</span>
                 <span><strong>存储分级</strong> 全局 KV 持久化落盘；尾部 128 窗 SWA 仅驻内存短 TTL</span>
@@ -2907,10 +3165,10 @@ M = X
               </table>
             </div>
             <p>
-              40 层主干里真正生成主 KV 的只有个位数层。同时，为解决索引器自身 <span class="tex" data-tex="O(N)">O(N)</span> 打分在 1M 长度下变慢的新瓶颈，Full 层顺手运行<strong>分层稀疏索引器（HSI）</strong>：把历史按每 8 位置分块取峰值，挑出 Top-2,048 块拼成一个固定大小（16,384 位置）的<strong>共享候选池</strong>，后续 Reindex 层只在固定池内精挑 Top-512，把索引成本也锁成常数（图 10）。最后，主 KV 缓存再叠一层 <strong>OCP MXFP4</strong> 量化（E2M1 数值 + 每 16 通道一个 E4M3 缩放因子），并纳入量化感知训练（QAT）；量化在 <strong>RoPE 之后</strong>执行、算注意力前反量化回浮点，不依赖硬件原生 FP4 矩阵乘（对精度敏感的 SWA 窗口则保 FP8）。
+              40 层主干里真正生成主 KV 的只有个位数层。同时，为解决索引器自身 <span class="tex" data-tex="O(N)">O(N)</span> 打分在 1M 长度下变慢的新瓶颈，Full 层顺手运行<strong>分层稀疏索引器（HSI）</strong>：把历史按每 8 位置分块取峰值，挑出 Top-2,048 块拼成一个固定大小（16,384 位置）的<strong>共享候选池</strong>，后续 Reindex 层只在固定池内精挑 Top-512，把索引成本也锁成常数（图 11）。最后，主 KV 缓存再叠一层 <strong>OCP MXFP4</strong> 量化（E2M1 数值 + 每 16 通道一个 E4M3 缩放因子），并纳入量化感知训练（QAT）；量化在 <strong>RoPE 之后</strong>执行、算注意力前反量化回浮点，不依赖硬件原生 FP4 矩阵乘（对精度敏感的 SWA 窗口则保 FP8）。
             </p>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 25</span><span class="pseudo-title">CSA2：Full / Reindex / Reuse 三模式跨层复用</span><span class="pseudo-tag">DeepSeek V4.1 · 跨层复用</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 28</span><span class="pseudo-title">CSA2：Full / Reindex / Reuse 三模式跨层复用</span><span class="pseudo-tag">DeepSeek V4.1 · 跨层复用</span></div>
               <div class="pseudo-io">
                 <span><strong>静态配置</strong> 每层模式 <span class="tex" data-tex="\mathrm{mode}[l] \in \{\mathrm{Full}, \mathrm{Reindex}, \mathrm{Reuse}\}">mode[l]</span></span>
                 <span><strong>共享状态</strong> <code>shared = {C, Ik, pool, sel}</code> 跨层向下传递</span>
@@ -2920,7 +3178,7 @@ M = X
     <span class="k">if</span> mode[l] == Full:
         C = <span class="f">gen_KV</span>(H) <span class="c"># 仅个位数 Full 层重新生成压缩主 KV 内容</span>
         Ik = <span class="f">proj_IK</span>(H) <span class="c"># 同步生成全历史索引键</span>
-        pool = <span class="f">HSI_coarse</span>(<span class="tex" data-tex="q_l^{I}">q<sub>l</sub><sup>I</sup></span>, Ik) <span class="sh">固定 16,384</span> <span class="c"># 粗筛出大小恒定的共享候选池（见算法 26）</span>
+        pool = <span class="f">HSI_coarse</span>(<span class="tex" data-tex="q_l^{I}">q<sub>l</sub><sup>I</sup></span>, Ik) <span class="sh">固定 16,384</span> <span class="c"># 粗筛出大小恒定的共享候选池（见算法 29）</span>
         <span class="tex" data-tex="\mathrm{sel}_l">sel<sub>l</sub></span> = <span class="f">TopK</span>(<span class="f">score</span>(<span class="tex" data-tex="q_l^{I}">q<sub>l</sub><sup>I</sup></span>, Ik), 512) <span class="sh">Top-512</span> <span class="c"># 精挑本层最终读取的 512 条压缩条目</span>
         shared = {C, Ik, pool, <span class="tex" data-tex="\mathrm{sel}_l">sel<sub>l</sub></span>} <span class="c"># 刷新共享包，供后续组内层复用</span>
     <span class="k">elif</span> mode[l] == Reindex:
@@ -2962,10 +3220,10 @@ M = X
                 <text x="637" y="120" text-anchor="middle" font-size="11.8" fill="var(--muted)">选出私有 Top-512</text>
                 <foreignObject x="10" y="156" width="700" height="34" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="figlab" style="font-size:13.2px; color:var(--muted);">把原本 <span class="tex" data-tex="O(N)">O(N)</span> 的跨层重索引成本封顶为常数；Reuse 层更进一步，连池内打分一并省去</div></foreignObject>
               </svg>
-              <figcaption>图 10 · CSA2 分层稀疏索引器（HSI）。先粗筛固定候选池、再按层精挑，防止索引计算在 1M 长度下反客为主。</figcaption>
+              <figcaption>图 11 · CSA2 分层稀疏索引器（HSI）。先粗筛固定候选池、再按层精挑，防止索引计算在 1M 长度下反客为主。</figcaption>
             </figure>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 26</span><span class="pseudo-title">HSI 分层索引与 MXFP4 KV 存储</span><span class="pseudo-tag">DeepSeek V4.1 · 索引 / 精度</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 29</span><span class="pseudo-title">HSI 分层索引与 MXFP4 KV 存储</span><span class="pseudo-tag">DeepSeek V4.1 · 索引 / 精度</span></div>
               <div class="pseudo-io">
                 <span><strong>模块 1</strong> HSI 粗筛把全历史锁进 16,384 固定池</span>
                 <span><strong>模块 2</strong> OCP MXFP4 细粒度块量化（每 16 通道共用 1 个 E4M3 缩放因子）</span>
@@ -3010,7 +3268,7 @@ M = X
                   <text x="190" y="176" fill="var(--muted)">CED + CSA2 跨层共享 + MXFP4 · 约为 V1 的 1/437（1M 仅约 0.89 GB）</text>
                 </g>
               </svg>
-              <figcaption>图 11 · DeepSeek 全局 KV 演进（对数标尺）。当 1M 上下文单请求全局 KV 压进不到 1 GB，长程 Agent 状态才真正具备大规模常驻与持久化可能。</figcaption>
+              <figcaption>图 12 · DeepSeek 全局 KV 演进（对数标尺）。当 1M 上下文单请求全局 KV 压进不到 1 GB，长程 Agent 状态才真正具备大规模常驻与持久化可能。</figcaption>
             </figure>
 
             <h4 id="latest-swa">3. SWA 有界重放：近处逐字、不落盘、用时重投影</h4>
@@ -3048,7 +3306,7 @@ M = X
               </table>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 27</span><span class="pseudo-title">SWA 有界重放：训练模拟与推理增量 / 冷启动重建</span><span class="pseudo-tag">DeepSeek V4.1 · 有界重放</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 30</span><span class="pseudo-title">SWA 有界重放：训练模拟与推理增量 / 冷启动重建</span><span class="pseudo-tag">DeepSeek V4.1 · 有界重放</span></div>
               <div class="pseudo-io">
                 <span><strong>原料</strong> 编码器写好的共享潜变量 <code>shared.C</code></span>
                 <span><strong>成本</strong> 持久存储 <span class="tex" data-tex="0">0</span>；稳态 <span class="tex" data-tex="O(L_d)">O(L<sub>d</sub>)</span> / 步，冷启动上限 <span class="tex" data-tex="O(128 \cdot L_d)">O(128·L<sub>d</sub>)</span></span>
@@ -3090,7 +3348,7 @@ M = X
               <strong>Engram</strong>（DeepSeek × 北京大学，2026 年 1 月，arXiv:2601.07372）瞄准了标准 Transformer 一个长期被忽视的结构性短板：<strong>缺少原生的静态查表原语</strong>。人类语言与代码中充斥着大量高度定型的静态模式——专有名词（如 <em>“Diana, Princess of Wales”</em>）、成语搭配、API 模板与固定公式。因为没有查表机制，标准模型每遇到一次多 token 专名，都不得不耗费前几层昂贵的注意力与 FFN 动态「拼出」这个概念——相当于用神经网络最稀缺的推理深度，一遍遍现场背诵词典。
             </p>
             <p>
-              MoE 开辟的是<strong>条件计算（Conditional Computation）</strong>的稀疏轴——按需唤醒少量算力；Engram 开辟的是与之正交的第二条稀疏轴——<strong>条件记忆（Conditional Memory）</strong>：把静态知识装进巨型嵌入表，用 <span class="tex" data-tex="O(1)">O(1)</span> 查表直接接管，将宝贵的层深度解放给真正需要逻辑推演的计算。整套机制由四步串联，我们以输入片段 <code>"… Princess of Wales"</code> 为例走通全程（图 12）：
+              MoE 开辟的是<strong>条件计算（Conditional Computation）</strong>的稀疏轴——按需唤醒少量算力；Engram 开辟的是与之正交的第二条稀疏轴——<strong>条件记忆（Conditional Memory）</strong>：把静态知识装进巨型嵌入表，用 <span class="tex" data-tex="O(1)">O(1)</span> 查表直接接管，将宝贵的层深度解放给真正需要逻辑推演的计算。整套机制由四步串联，我们以输入片段 <code>"… Princess of Wales"</code> 为例走通全程（图 13）：
             </p>
             <ol>
               <li><strong>词表规范化压缩（Tokenizer Compression）</strong>：子词分词器常因大小写或前导空格，把语义完全相同的词切进不同 ID（如 <code>" Wales"</code>、<code>"wales"</code>、<code>"WALES"</code>），导致词表知识碎片化。Engram 先经过一个固定的满射投影 <span class="tex" data-tex="P: V \to V'">P: V→V′</span>（执行 NFKC 规范化、转小写与空白折叠），把等价写法折叠为同一规范 ID。这一步直接把 128K 词表的有效规模压缩约 <strong>23%</strong>，大幅提升后续哈希表的语义密度。</li>
@@ -3172,7 +3430,7 @@ M = X
                 <text x="645" y="262" text-anchor="middle" font-size="13.2" font-weight="640" fill="var(--ink)">残差写回</text>
                 <foreignObject x="594" y="270" width="102" height="28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="figlab" style="font-size:12.4px; color:var(--ds);"><span class="tex" data-tex="\mathbf{h}_t \leftarrow \mathbf{h}_t + \mathbf{y}_t">h<sub>t</sub> += y<sub>t</sub></span></div></foreignObject>
               </svg>
-              <figcaption>图 12 · Engram 条件记忆四步流水线。上方虚线框内寻址完全确定、不依赖任何前层隐状态，因此 196B 静态表可安全卸载至主机内存并提前异步预取；下方 GPU 融合区用上下文感知门控自动屏蔽多义歧义与哈希碰撞噪声。</figcaption>
+              <figcaption>图 13 · Engram 条件记忆四步流水线。上方虚线框内寻址完全确定、不依赖任何前层隐状态，因此 196B 静态表可安全卸载至主机内存并提前异步预取；下方 GPU 融合区用上下文感知门控自动屏蔽多义歧义与哈希碰撞噪声。</figcaption>
             </figure>
             <div class="formula">
               <span class="tex texd" data-tex="\begin{aligned}
@@ -3188,7 +3446,7 @@ M = X
               落到系统侧，Engram 更是解耦总参量与显存的利器：V4.1-Flash 在第 1、14 层各挂一张表，合计 <strong>196B 参数（每表约 3.84 亿行）</strong>。由于寻址只依赖原始输入 token、与网络计算完全无关，输入一进门即可把全部地址算清并从便宜的主机内存（DRAM）异步预取——论文实测 100B 级表卸载至主机内存，端到端吞吐损失不到 <strong>3%</strong>。
             </p>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 28</span><span class="pseudo-title">Engram：规范化多头哈希预取 → 上下文门控 → 卷积写回</span><span class="pseudo-tag">DeepSeek × 北大 · 条件记忆</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 31</span><span class="pseudo-title">Engram：规范化多头哈希预取 → 上下文门控 → 卷积写回</span><span class="pseudo-tag">DeepSeek × 北大 · 条件记忆</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 原始输入序列 <span class="tex" data-tex="x_{1..T}">x<sub>1..T</sub></span>、目标层主干隐状态 <span class="tex" data-tex="\mathbf{h}_t \in \mathbb{R}^{d}">h<sub>t</sub></span></span>
                 <span><strong>表规模</strong> V4.1 挂在第 1、14 层，合计 196B 驻留主机 DRAM</span>
@@ -3232,7 +3490,7 @@ M = X
               <span class="fn">式中 <span class="tex" data-tex="\mathbb{E}[\tau(m)] = 1 + \sum_{k=1}^{m} S_k">E[τ(m)] = 1 + Σ S<sub>k</sub></span> 为验证 <span class="tex" data-tex="m">m</span> 位草稿时的期望单轮产出 token 数（含目标模型末尾附赠 1 位），<span class="tex" data-tex="\mathrm{SPS}(B(m))">SPS(B(m))</span> 为总验证负载 <span class="tex" data-tex="B(m)">B(m)</span> 下引擎的每秒步数。线上实测极具说服力：在 DeepSeek-V4 生产环境替换 MTP-1，<strong>总吞吐持平口径下，单用户生成速度提升 60%–85%</strong>（V4-Pro 口径 57%–78%），并在高交互 tok/s 档位显著外推了吞吐—延迟帕累托前沿。</span>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 29</span><span class="pseudo-title">DSpark：半自回归起草、动态置信度调度与无损验证</span><span class="pseudo-tag">DeepSeek 2026 · 投机解码</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 32</span><span class="pseudo-title">DSpark：半自回归起草、动态置信度调度与无损验证</span><span class="pseudo-tag">DeepSeek 2026 · 投机解码</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 上一已接受锚点 token <code>anchor</code>、上下文 <code>ctx</code>、起草上限 <span class="tex" data-tex="\gamma = 5">γ = 5</span></span>
                 <span><strong>输出</strong> 目标模型并行验证后接受的 <span class="tex" data-tex="1 \sim (m^* + 1)">1 ~ (m*+1)</span> 个无损 token</span>
@@ -3277,7 +3535,7 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
 
             <h3 id="latest-qwen">Qwen4-Max：GDN 记大概、QSA 按微块找原文、GR 与 N-gram 三换代</h3>
             <p>
-              Qwen4 架构先由开源预告版 Qwen3.8-Flash-Next（2026 年 8 月，48 层 = 36 GDN + 12 QSA，125B 主干 + 51B N-gram、激活 6B）完整公开，11 月量产至 <strong>Qwen4-Max</strong>（<strong>2.4T 主干 / 71B 激活 + 328B N-gram</strong>、1M 上下文、原生图文视频），总参持平 Qwen3.8-Max 而激活降约 25%，一次性替换了全局注意力、残差流与词嵌入三大组件（图 13）：
+              Qwen4 架构先由开源预告版 Qwen3.8-Flash-Next（2026 年 8 月，48 层 = 36 GDN + 12 QSA，125B 主干 + 51B N-gram、激活 6B）完整公开，11 月量产至 <strong>Qwen4-Max</strong>（<strong>2.4T 主干 / 71B 激活 + 328B N-gram</strong>、1M 上下文、原生图文视频），总参持平 Qwen3.8-Max 而激活降约 25%，一次性替换了全局注意力、残差流与词嵌入三大组件（图 14）：
             </p>
             <ul>
               <li><strong>3 GDN + 1 QSA 混合注意力</strong>：3/4 的层为 GDN 线性注意力（零 KV 缓存，见第三章算法 13），剩余 1/4 全局层由全注意力换为 <strong>QSA（Qwen Sparse Attention）</strong>。为降低索引器开销，QSA 先将历史按 <strong>4 个 token 一个微块</strong>做均值聚合（归一化并配块首 RoPE），索引器（4 头 × 128 维）只对块打分——索引成本直降 4 倍，再选 Top-512 块展开为 2,048 个 token 交给稀疏 GQA 精算。官方测得 1M 长度下 QSA 内核 Prefill 提速最高 7.6×、Decode 4.9×（厂商数据）。因相邻 QSA 层间被三层 GDN 隔开、注意力模式跨层相关性弱，QSA 刻意选择<strong>每层独立索引</strong>而不跨层共享。</li>
@@ -3289,7 +3547,7 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
               <span class="fn">微块挑选的本质是用轻微的读取冗余（块内只要 1 个 token 相关，整块 4 个一并读入）换取索引阶段 4 倍的算力与带宽削减。</span>
             </div>
             <div class="pseudo f-qwen">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 30</span><span class="pseudo-title">Qwen4（3 GDN + 1 QSA）层组调度与微块稀疏检索</span><span class="pseudo-tag">Qwen4 · 混合与稀疏注意力</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 33</span><span class="pseudo-title">Qwen4（3 GDN + 1 QSA）层组调度与微块稀疏检索</span><span class="pseudo-tag">Qwen4 · 混合与稀疏注意力</span></div>
               <div class="pseudo-io">
                 <span><strong>层组配比</strong> 每 4 层 = 3 层 GDN（零 KV 定长状态）+ 1 层 QSA（微块稀疏精查）</span>
                 <span><strong>索引粒度</strong> 每 4 个 token 封 1 块，挑 Top-512 块 = 2,048 token</span>
@@ -3354,10 +3612,10 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
                 <text x="434" y="278" font-size="12.2" fill="var(--muted)">不占 GPU 显存与单 token 矩阵乘预算</text>
                 <text x="360" y="310" text-anchor="middle" font-size="12.5" fill="var(--muted)">与 DeepSeek Engram 殊途同归：静态模式用查表买，推理算力留给主干</text>
               </svg>
-              <figcaption>图 13 · Qwen4 三项架构换代同框：3 GDN + 1 QSA 混合注意力、四路门控残差 GR 与第 2 层 N-gram 主机内存查表。</figcaption>
+              <figcaption>图 14 · Qwen4 三项架构换代同框：3 GDN + 1 QSA 混合注意力、四路门控残差 GR 与第 2 层 N-gram 主机内存查表。</figcaption>
             </figure>
             <div class="pseudo f-qwen">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 31</span><span class="pseudo-title">多路残差对比（GR vs mHC）与 N-gram 注入</span><span class="pseudo-tag">Qwen4 / DeepSeek · 残差与查表</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 34</span><span class="pseudo-title">多路残差对比（GR vs mHC）与 N-gram 注入</span><span class="pseudo-tag">Qwen4 / DeepSeek · 残差与查表</span></div>
               <div class="pseudo-io">
                 <span><strong>残差状态</strong> 四路并行流 <span class="tex" data-tex="H = [H_1, H_2, H_3, H_4] \in \mathbb{R}^{4 \times d}">H ∈ ℝ<sup>4×d</sup></span>（可存 FP8 省显存带宽）</span>
                 <span><strong>静态表</strong> Qwen4-Max 第 2 层一次性注入 328B 主机内存 N-gram 表</span>
@@ -3397,7 +3655,7 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
               <strong>GLM-5.2 / 5.3</strong> 则推出保守而高效的 <strong>IndexShare</strong>：利用相邻层稀疏选择高度重合的实测规律，78 层中仅 <strong>21 层计算层</strong>（第 1、2、3、7、11、…、75 层）真正跑索引器，其余 <strong>57 层共享层</strong>直接复用最近计算层的 Top-2048 地址（主 KV 仍各自生成），跳过约 <strong>73%</strong> 索引计算。同日发布的全新基座 <strong>GLM-5.3-Flash</strong>（320B / 18B，45 层原生多模态）则集齐了 2026 年三大收敛共识：<strong>34 层 KDA + 11 层 KPool-DSA</strong>（每 4 token 池化键 + NoPE）与<strong>四路 mHC 残差</strong>。
             </p>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 32</span><span class="pseudo-title">稀疏索引三变体：门控 DSA / IndexShare / KPool-DSA</span><span class="pseudo-tag">Kimi / GLM · 稀疏索引</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 35</span><span class="pseudo-title">稀疏索引三变体：门控 DSA / IndexShare / KPool-DSA</span><span class="pseudo-tag">Kimi / GLM · 稀疏索引</span></div>
               <div class="pseudo-io">
                 <span><strong>共同目标</strong> 把稀疏注意力的「挑位置」索引成本再压低一个台阶</span>
                 <span><strong>三种抓手</strong> 索引头门控（Kimi K3.1）· 跨层共享地址（GLM-5.3）· 4-token 池化键（GLM-5.3-Flash）</span>
@@ -3424,16 +3682,20 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
                 </div>
               </div>
             </div>
+            <h3 id="latest-mm">MiniMax-M4：全层块稀疏与 4 KiB SSD 页卸载的软硬协同</h3>
+            <p>
+              把 2026 年末六家的状态架构并排放在一起，12 月发布的 <strong>MiniMax-M4</strong> 恰恰代表了与 DeepSeek V4.1 互补的另一条极端路径：DeepSeek 选择把全局 KV 压缩与跨层共享推到极限（890 B/token），以「极致瘦身」把全量历史塞进显存或快速落盘；MiniMax-M4 则反过来做<strong>全层 128:1 共享 KV MQA + 4 KiB 块页对齐 + 提前两层 Lookahead</strong>——干脆接受 1M 动态 KV 超过 HBM 容量的现实（尤其在国产加速卡上），靠算法提前两层暴露地址、把全量历史卸载到本地/远端 SSD（<strong>MFlashKV</strong>），只把每层命中的 Top-128 块异步拉回 HBM（详见<a href="#mm-msa2">第七章 MSA2 与 MFlashKV</a>）。横向对比可见，M4 的 4× 可学池化索引与 Qwen4 QSA、GLM KPool-DSA 同样盯上了 4-token 索引压缩，而其把块长严对齐 4 KiB SSD 页并用 Lookahead 隐藏外存延迟的做法，则把算法—硬件边界进一步推进到了存储控制器层级。
+            </p>
             <div class="key">
               <div class="kt">本章要点</div>
-              <p>读懂 2026 下半年架构演进只需紧盯一个问题：<strong>每一种状态，究竟是存、是共享、是查表，还是重算？</strong>CED/CSA2 与 IndexShare 在层维共享，GDN/KDA 用定长状态免存 KV，Engram/N-gram 把静态记忆搬进主机内存，SWA 有界重放以恒定算力换零持久化存储——五条路线共同指向「架构与推理系统边界消融」的新阶段。</p>
+              <p>读懂 2026 下半年架构演进只需紧盯一个问题：<strong>每一种状态，究竟是存、是共享、是查表、是卸载，还是重算？</strong>CED/CSA2 与 IndexShare 在层维共享，GDN/KDA 用定长状态免存 KV，Engram/N-gram 把静态记忆搬进主机内存，MFlashKV 借 Lookahead 把动态 KV 搬进 SSD，SWA 有界重放以恒定算力换零持久化存储——六条路线共同指向「架构、推理系统与存储硬件边界全面消融」的新阶段。</p>
             </div>
           </section>
 
-          <!-- ============ 第九章：缓存复用原理全谱系 ============ -->
+          <!-- ============ 第十章：缓存复用原理全谱系 ============ -->
           <section id="cache">
             <div class="sec-head">
-              <div class="no">Chapter 09</div>
+              <div class="no">Chapter 10</div>
               <h2>缓存复用全谱系：从单次解码到跨轮持久化</h2>
               <p class="sub">「复用缓存」在不同语境里对应五个层级的技术。按复用范围从小到大逐级展开，每一级省哪笔账、何时失效、是否精确，一次理清。</p>
             </div>
@@ -3455,7 +3717,7 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
                   <tr><th>L1 请求内</th><td>本请求已生成 token 的 KV，解码每步仅算新 token</td><td>Decode 由 <span class="tex" data-tex="O(N^2)">O(N²)</span> 降至每步 <span class="tex" data-tex="O(N)">O(N)</span></td><td>所有推理引擎 KV Cache；PagedAttention 分页防碎片</td><td>随上下文线性膨胀，催生以下四级</td></tr>
                   <tr><th>L2 层间（架构内）</th><td>相邻层共享主 KV、索引键或 Top-K 地址</td><td>每 token 字节数 + 索引计算</td><td>CSA2 三模式、GLM IndexShare、CED 共享全局 KV</td><td>依赖层间模式相似，带近似误差，需训练适配</td></tr>
                   <tr><th>L3 请求间 · 前缀</th><td>共享前缀（系统提示、多轮历史、少样本）整段 KV</td><td>重复 Prefill 计算，命中近乎免费</td><td>vLLM 自动前缀缓存、SGLang RadixAttention、API Context Caching</td><td>严格逐位匹配，中段一改后缀全废</td></tr>
-                  <tr><th>L4 跨轮 · 持久化</th><td>KV 分级卸载至主机内存 / SSD，供 Agent 暂停恢复</td><td>长程 Agent 多轮重读历史的 Prefill</td><td>V4.1 全局 KV 落 SSD + SWA 仅驻内存短 TTL；引擎卸载层</td><td>受存储带宽约束，须按状态寿命分级介质</td></tr>
+                  <tr><th>L4 跨轮 · 持久化</th><td>KV 分级卸载至主机内存 / SSD，供 Agent 暂停恢复或运行时扩展</td><td>长程 Agent 重复 Prefill 与 HBM 容量上限</td><td>V4.1 全局 KV 落 SSD + SWA 内存短 TTL；MiniMax-M4 MFlashKV（4 KiB 页对齐 SSD 异步预取）</td><td>受存储带宽约束，须按状态寿命与页粒度协同设计</td></tr>
                   <tr><th>L5 非前缀 · 块复用</th><td>位置与顺序可变的独立文档块 KV（RAG 场景）</td><td>多文档动态拼接的重复 Prefill</td><td>CacheBlend（拼块 + 选择性重算高偏差 token 缝合）</td><td>块间交叉注意力缺失与位置错位，属近似复用</td></tr>
                 </tbody>
               </table>
@@ -3492,10 +3754,10 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
                 <text x="360" y="176" text-anchor="middle" font-size="13" fill="var(--muted)">SGLang RadixAttention 用基数树统一管理所有请求前缀，新请求沿树做最长前缀匹配</text>
                 <text x="360" y="202" text-anchor="middle" font-size="12.5" fill="var(--muted)">未改写历史的 Agent 轨迹天然逐轮追加，真实前缀命中率可达 98%–99%</text>
               </svg>
-              <figcaption>图 14 · L3 前缀缓存机制。各家 API「缓存命中输入大幅打折」以及长上下文基准常见的「90% 前缀命中」设定，底层皆源于此。</figcaption>
+              <figcaption>图 15 · L3 前缀缓存机制。各家 API「缓存命中输入大幅打折」以及长上下文基准常见的「90% 前缀命中」设定，底层皆源于此。</figcaption>
             </figure>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 33</span><span class="pseudo-title">L3 前缀缓存：链式块哈希与基数树匹配</span><span class="pseudo-tag">推理引擎 · 精确复用</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 36</span><span class="pseudo-title">L3 前缀缓存：链式块哈希与基数树匹配</span><span class="pseudo-tag">推理引擎 · 精确复用</span></div>
               <div class="pseudo-io">
                 <span><strong>数据结构</strong> 链式哈希键 <span class="tex" data-tex="h_b">h<sub>b</sub></span>（16 token/块）+ 基数树 <code>Tree</code></span>
                 <span><strong>精度保证</strong> 严格逐位等价于重算，零精度损失</span>
@@ -3521,7 +3783,7 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
               </div>
             </div>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 34</span><span class="pseudo-title">L5 CacheBlend：非前缀文档块复用与选择性缝合重算</span><span class="pseudo-tag">研究前沿 · 近似复用</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 37</span><span class="pseudo-title">L5 CacheBlend：非前缀文档块复用与选择性缝合重算</span><span class="pseudo-tag">研究前沿 · 近似复用</span></div>
               <div class="pseudo-io">
                 <span><strong>场景</strong> RAG 多文档块每次拼接顺序与组合不同，严格前缀缓存（L3）完全失配</span>
                 <span><strong>折中</strong> 直接拼接孤立缓存 + 仅重算偏差最大的 10%–20% token 缝合跨块注意力</span>
@@ -3568,11 +3830,12 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
                   <tr><th>CSA2</th><td>DeepSeek V4.1</td><td>压缩条目</td><td class="num">Top-512</td><td><strong>是</strong>（三模式）</td><td>HSI 固定候选池（16,384 封顶）</td></tr>
                   <tr><th>IndexShare</th><td>GLM-5.2 / 5.3</td><td>单 token</td><td class="num">Top-2048</td><td><strong>只共享地址</strong></td><td>57/78 层跳过索引，省 73%</td></tr>
                   <tr><th>QSA / KPool</th><td>Qwen4 / GLM-5.3-Flash</td><td>4-token 块 / 池化键</td><td class="num">512 块 = 2,048 token</td><td>否（每层独立）</td><td>先聚合后打分，索引先降 4 倍</td></tr>
+                  <tr><th>MSA2</th><td>MiniMax-M4</td><td>16-token 块（4 KiB 页）</td><td class="num">128 块 = 2,048 token</td><td>否（128 Q 共享 1 KV）</td><td>4× 可学池化键 + 零 exp + 提前 2 层 Lookahead</td></tr>
                 </tbody>
               </table>
             </div>
             <p>
-              跳出一层看，MoE（按内容选专家）、稀疏注意力（按内容选历史）与 Engram / N-gram（按局部短语选记忆）共享同一本质：<strong>用一次廉价寻址，取代一次昂贵的全量计算</strong>。寻址又分为<strong>学习型</strong>（路由器、索引器）与<strong>确定型</strong>（哈希查表、前缀块哈希）——2026 年的显著动向正是确定性寻址的回归：唯有地址先于计算确定，主机内存卸载、异步预取与系统级前缀缓存才有了抓手。
+              跳出一层看，MoE（按内容选专家）、稀疏注意力（按内容选历史）与 Engram / N-gram（按局部短语选记忆）共享同一本质：<strong>用一次廉价寻址，取代一次昂贵的全量计算</strong>。寻址又分为<strong>学习型</strong>（路由器、索引器）与<strong>确定型</strong>（哈希查表、前缀块哈希）——2026 年的显著动向正是「<strong>寻址前移</strong>」：确定性寻址（Engram、前缀哈希）让主机内存异步预取成为可能，而学习型寻址里的提前两层 Lookahead（MSA2）则让外存 SSD 预取也能藏进计算间隙。
             </p>
             <div class="calc" id="hitcalc">
               <div class="row"><span class="lab">前缀缓存命中率模拟</span><span class="small muted">示意：初始历史 100 万 token，每轮新增 5,000 token，连续 20 轮 Agent 调用</span></div>
@@ -3587,20 +3850,21 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
             </div>
           </section>
 
-          <!-- ============ 第十章：推理强度四档机制 ============ -->
+          <!-- ============ 第十一章：推理强度多档机制 ============ -->
           <section id="effort">
             <div class="sec-head">
-              <div class="no">Chapter 10</div>
-              <h2>推理强度：同一套权重，如何切出 low / medium / high / xhigh 四档</h2>
+              <div class="no">Chapter 11</div>
+              <h2>推理强度：同一套权重，如何切出 low / medium / high / xhigh / max 多档</h2>
               <p class="sub">第二章讲清了思维链如何被 RL 自发选出来，本章收束最后一块拼图：如何把「思考长度」驯化成随档位听话响应的可控变量。</p>
             </div>
             <p>
-              先定两个前提：第一，<strong>四档共用同一套模型权重</strong>，而非四个独立模型，但单题推理算力开销可相差一个数量级以上；第二，各档对应的具体 token 上限属各家产品策略，但背后的底层机制是通用的——<strong>训练侧把预算做成条件变量，推理侧用预算表施加约束</strong>。两端缺一不可：没训过档位的模型一旦在推理期被硬截断，只会交出残缺半截的推理；只训过却不注入信号，模型不知道当下该深想还是速答。
+              先定两个前提：第一，<strong>多档共用同一套模型权重</strong>，而非多个独立模型，但单题推理算力开销可相差一个数量级以上；第二，各档对应的具体 token 上限属各家产品策略（如四档 low–xhigh、MiniMax-M4 的五档 low–max 或 DeepSeek V4.1 的 1–100 连续旋钮），但背后的底层机制是通用的——<strong>训练侧把预算做成条件变量，推理侧用预算表施加约束</strong>。两端缺一不可：没训过档位的模型一旦在推理期被硬截断，只会交出残缺半截的推理；只训过却不注入信号，模型不知道当下该深想还是速答。
             </p>
             <h3>训练侧：把单一策略练成「预算条件化策略族」</h3>
             <ul>
               <li><strong>多长度 SFT + 控制符</strong>：同一题目准备不同长度的解题链，输入端打入档位控制符（如 <code>/think</code>、模式标记或 effort 标记），让模型习得条件分布 <span class="tex" data-tex="\pi(\cdot \mid x, e)">π(·|x, e)</span>。</li>
-              <li><strong>分档长度代价 RL</strong>：将奖励写成 <span class="tex" data-tex="r = \mathbb{1}[\text{答对}] - \lambda_e \cdot \mathrm{len}(y)">r = 答对 − λ<sub>e</sub>·len(y)</span>。low 档惩罚系数 <span class="tex" data-tex="\lambda_e">λ<sub>e</sub></span> 大，逼迫模型惜字如金；xhigh 档 <span class="tex" data-tex="\lambda_e \to 0">λ<sub>e</sub>→0</span>，只认解题正确率。各档混训防止策略塌缩向极端。</li>
+              <li><strong>分档长度代价 RL</strong>：将奖励写成 <span class="tex" data-tex="r = \mathbb{1}[\text{答对}] - \lambda_e \cdot \mathrm{len}(y)">r = 答对 − λ<sub>e</sub>·len(y)</span>。low 档惩罚系数 <span class="tex" data-tex="\lambda_e">λ<sub>e</sub></span> 大，逼迫模型惜字如金；xhigh / max 档 <span class="tex" data-tex="\lambda_e \to 0">λ<sub>e</sub>→0</span>，只认解题正确率。各档混训防止策略塌缩向极端。</li>
+              <li><strong>长度与交互轮次联合惩罚（Agent 场景进阶）</strong>：MiniMax-M4 实证发现，单罚思考 token 会诱使 Agent 缩短单轮思考、却靠多发碎片化工具调用来找补；因此改用基于组内分位数的<strong>思考 token + 交互轮次联合惩罚</strong>（并设惩罚封顶 <span class="tex" data-tex="C_{\max} &lt; 1">C<sub>max</sub>&lt;1</span> 严格守住「短错不超长对」的排序底线），在 DeepSWE v1.1 上以约 80% 输出长度实现全五档通过率反超。</li>
               <li><strong>long2short 蒸馏</strong>：把长链在难题上的成功解法精炼改写为紧凑短链喂给低档位（Kimi k1.5 的核心研究之一），让 low 档真正拥有高效的短解法，而不是把 high 档粗暴拦腰截断。</li>
             </ul>
             <h3>推理侧：从档位参数到真实算力预算</h3>
@@ -3608,7 +3872,7 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
               <table>
                 <thead><tr><th>控制环节</th><th>实现手段</th><th>作用说明</th></tr></thead>
                 <tbody>
-                  <tr><th>信号注入</th><td>控制 token / 系统提示 / API 参数</td><td>OpenAI 的 reasoning effort、Anthropic 的 thinking budget、Qwen 的思考预算、DeepSeek V4.1 的 1–100 连续旋钮，皆是将条件 <span class="tex" data-tex="e">e</span> 送入分布</td></tr>
+                  <tr><th>信号注入</th><td>控制 token / 系统提示 / API 参数</td><td>OpenAI 的 reasoning effort、Anthropic 的 thinking budget、Qwen 的思考预算、MiniMax-M4 五档（low–max）、DeepSeek V4.1 的 1–100 连续旋钮，皆是将条件 <span class="tex" data-tex="e">e</span> 送入分布</td></tr>
                   <tr><th>上限收束</th><td>思考 token 封顶 + 强制转入答案区</td><td>达到预算仍未结束时注入收尾标记强制作答；经过档位训练的模型能在此优雅落地</td></tr>
                   <tr><th>下限拉升</th><td>预算强制（Budget Forcing）</td><td>思考过早收尾时在解码层追加 “Wait” 等续写词逼其继续检验，无需改权重</td></tr>
                   <tr><th>内部深度</th><td>潜空间循环轮次（Loop）</td><td>GLM-5.4 将同一旋钮搬进架构层——不增加外部 token，而调节中段层循环轮次（逐题自适应仍属前沿课题）</td></tr>
@@ -3616,7 +3880,7 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
               </table>
             </div>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 35</span><span class="pseudo-title">推理强度档位条件化训练与预算约束生成</span><span class="pseudo-tag">跨厂商 · 测试时扩展</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 38</span><span class="pseudo-title">推理强度档位条件化训练与预算约束生成</span><span class="pseudo-tag">跨厂商 · 测试时扩展</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 题目 <span class="tex" data-tex="x">x</span>、目标推理强度档位 <span class="tex" data-tex="e \in \{\mathrm{low}, \mathrm{medium}, \mathrm{high}, \mathrm{xhigh}\}">e</span></span>
                 <span><strong>核心机制</strong> 同一套权重学出条件策略族 <span class="tex" data-tex="\pi(\cdot \mid x, e)">π(·|x,e)</span>，推理期按预算表硬兜底</span>
@@ -3651,34 +3915,34 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
             </div>
           </section>
 
-          <!-- ============ 第十一章：共识与分歧 ============ -->
+          <!-- ============ 第十二章：共识与分歧 ============ -->
           <section id="trends">
             <div class="sec-head">
-              <div class="no">Chapter 11</div>
+              <div class="no">Chapter 12</div>
               <h2>共识与分歧：这场技术长跑的底层逻辑</h2>
             </div>
 
             <h3>已经形成的九条行业共识</h3>
             <ol>
-              <li><strong>超细粒度 MoE 成为旗舰唯一形态</strong>：专家数从 256（V3）一路细化至 384（K2/V4.1）乃至 896（K3），激活比压到 3%–5%，竞争核心从总参转为「单 token 有效算力」。</li>
-              <li><strong>KV 缓存仍是长上下文第一性问题</strong>：从 MLA 到线性混合、跨层共享与极端滑窗，目标始终如一——打破缓存随序列长度的线性死锁。</li>
-              <li><strong>RL 负责探索上限，蒸馏负责能力分发</strong>：R1 拒绝采样回灌、GLM 跨阶段蒸馏、Qwen 强弱分布蒸馏、MiMo MOPD 殊途同归——先用高成本把能力涌现出来，再用低成本固化与下放。</li>
-              <li><strong>数据战从「堆量」转向「精标、合成与环境回灌」</strong>：36T 之后纯爬取边际递减，PDF 知识抽取、专家教科书合成与高并发真实沙箱轨迹成为新增量引擎。</li>
-              <li><strong>后训练进入多阶段防遗忘时代</strong>：从两段细分为四段、五段，如何在叠加推理、Agent 与通用对齐的同时防止前序能力被冲掉，成为各家报告共同重头戏。</li>
-              <li><strong>缓存复用从引擎层下沉进模型架构层</strong>：CED、CSA2、IndexShare 把跨层共享与介质分层直接写进架构，并在训练中把近似误差提前驯化。</li>
+              <li><strong>超细粒度 MoE 成为旗舰唯一形态</strong>：专家数从 256（V3）一路细化至 384（K2/V4.1/M4）乃至 896（K3），激活比压到 2%–5%，竞争核心从总参转为「单 token 有效算力」。</li>
+              <li><strong>KV 缓存仍是长上下文第一性问题</strong>：从 MLA 到线性混合、跨层共享、极端滑窗与 SSD 页对齐异步卸载，目标始终如一——打破显存随序列长度的线性死锁。</li>
+              <li><strong>RL 负责探索上限，蒸馏负责能力分发</strong>：R1 拒绝采样回灌、GLM 跨阶段蒸馏、Qwen 强弱分布蒸馏、MiMo 与 MiniMax-M4（28 领域专家）的 MOPD 殊途同归——先用高成本并行把专精能力涌现出来，再用低成本在线合流固化。</li>
+              <li><strong>数据战从「堆量」转向「精标、合成与环境回灌」</strong>：36T 之后纯爬取边际递减，PDF 知识抽取、专家教科书合成与高并发真实沙箱闭环（如 Kimi 沙箱、MiniMax MSynth/Mill）成为新增量引擎。</li>
+              <li><strong>后训练进入多阶段防遗忘时代</strong>：从两段细分为四段、五段乃至「先扩后收」并行专家合流，如何在叠加推理、Agent 与通用对齐的同时防止前序能力被冲掉，成为各家报告共同重头戏。</li>
+              <li><strong>缓存复用与存储调度全面下沉进模型架构层</strong>：CED、CSA2、IndexShare 把跨层共享写进架构，MSA2 + MFlashKV 更进一步把 4 KiB SSD 页对齐与提前两层 Lookahead 写进注意力定义，再借训练把近似误差提前驯化。</li>
               <li><strong>静态查表确立为第二稀疏轴</strong>：Engram 与 N-gram 嵌入同年量产，把「背下来的静态模式」交由确定性哈希与主机内存异步预取，把稀缺的网络深度还给逻辑推理。</li>
               <li><strong>深度开始与参数量脱钩</strong>：GLM-5.4 验证强基座续训改装 Loop 的可行性，打开了不增参数、不吐额外 token 即可扩展串行深度的新维度。</li>
-              <li><strong>推理强度成为训练期一等公民</strong>：测试时计算预算从采样小旋钮升级为训练阶段即条件化的策略族。</li>
+              <li><strong>推理强度成为训练期一等公民</strong>：测试时计算预算从采样小旋钮升级为训练阶段即条件化的策略族（并正向「token + 交互轮次」联合代价演进）。</li>
             </ol>
 
             <h3>尚未定局的三处分歧</h3>
             <ul>
-              <li><strong>1M+ 上下文的注意力终局</strong>：压缩稀疏共享（DeepSeek / GLM-5.3）、3:1 线性混合 + 稀疏全局（Kimi K3.1 / Qwen4 / GLM-Flash）与极端滑窗（MiMo V2.5）究竟谁在更长上下文的真实复杂负载下综合账本最优，仍有待真实生产验证。</li>
-              <li><strong>矩阵正交化优化器的工程深水区</strong>：Muon 已从 Kimi、GLM 迅速扩散至 Qwen4 与 DeepSeek 新一代训练，但大方向收敛后分歧转入深水区——哪些参数子集适用正交化、配 QK-Clip 还是 QK-Norm、与低精度 FP8/FP4 量化感知训练的耦合稳定性，仍缺跨实验室的统一黄金配方。</li>
-              <li><strong>开源含金量的分层</strong>：五家均参与开源生态，但在权重开放范围（如 Qwen4-Max 首发闭源、预告版开源）、许可证条款以及底层训练/RL 框架（如 slime、DeepSpec）的开放程度上差异渐显。</li>
+              <li><strong>1M+ 上下文的注意力终局</strong>：压缩稀疏共享（DeepSeek / GLM-5.3）、3:1 线性混合 + 稀疏全局（Kimi K3.1 / Qwen4 / GLM-Flash）、全层硬件对齐块稀疏 + SSD 卸载（MiniMax-M4）与极端滑窗（MiMo V2.5）四条路径，究竟谁在更长上下文与异构国产算力的真实复杂负载下综合账本最优，仍有待规模化生产检验。</li>
+              <li><strong>矩阵正交化优化器的工程深水区</strong>：Muon 已从 Kimi、GLM 迅速扩散至 Qwen4、DeepSeek 与 MiniMax-M4 新一代训练，但大方向收敛后分歧转入深水区——哪些参数子集适用正交化、Newton-Schulz 小奇异值调度、在策略 RL/MOPD 下的动量衰减（如 M4 降至 0.80），以及与 FP8/FP4 QAT 的耦合稳定性，仍缺跨实验室的统一黄金配方。</li>
+              <li><strong>开源含金量与硬件生态的分化</strong>：六家均深度参与开源生态，但在权重开放节奏（如 Qwen4-Max 首发闭源、MiniMax-M4 计划在安全评估后分阶段开放权重）、底层 RL/训练框架开源程度（如 slime、DeepSpec），以及对非英伟达国产算力集群的软硬协同深度上，已拉出清晰差异。</li>
             </ul>
             <p>
-              回望全局，五家最初解答的是五个不同命题：DeepSeek 问「如何最省钱」，Kimi 问「如何读得更长、干得更久」，GLM 问「如何建完整体系」，Qwen 问「如何用数据工厂覆盖全谱系」，MiMo 问「有限算力如何排最优优先级」。到了 2026 年末，当百万上下文与长程 Agent 成为统一主战场，这五个问题正汇流为同一个终极考题——<strong>如何让模型在超长程复杂任务里，以可承受的边际成本持续地想、可靠地做</strong>。下一赛段的胜负手，大概率不在参数表里，而在真实环境沙箱规模、状态系统协同与数据回灌速度上。
+              回望全局，六家最初解答的是六个不同命题：DeepSeek 问「如何最省钱」，Kimi 问「如何读得更长、干得更久」，GLM 问「如何建完整体系」，Qwen 问「如何用数据工厂覆盖全谱系」，MiMo 问「有限算力如何排最优优先级」，MiniMax 问「高端算力与 HBM 双受限时如何靠软硬协同突围」。到了 2026 年末，当百万上下文与长程 Agent 成为统一主战场，这六个问题正汇流为同一个终极考题——<strong>如何让模型在超长程复杂任务与受限算力下，以可承受的边际成本持续地想、可靠地做</strong>。下一赛段的胜负手，大概率不在参数表里，而在真实环境沙箱规模、状态—存储系统协同与数据回灌速度上。
             </p>
           </section>
 
@@ -3710,6 +3974,9 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
               <li>Qwen3.8-Flash-Next 与 QSA 拆解 — <a href="https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towards-ultimate-cost-efficiency_603501?do=login" target="_blank" rel="noopener">Alibaba Cloud Community</a>、<a href="https://sebastianraschka.com/llm-architecture-gallery/qwen-sparse-attention/" target="_blank" rel="noopener">Sebastian Raschka: QSA</a></li>
               <li>Qwen4-Max 架构拆解（2.4T / 71B、328B N-gram、BPB）— <a href="https://juejin.cn/post/7708560743416332331" target="_blank" rel="noopener">掘金：Qwen4-Max 架构拆解</a></li>
               <li>MiMo 家族迭代梳理（MiMo-7B → V2.6、Hybrid SWA、MOPD）— <a href="https://juejin.cn/post/7691227873460125734" target="_blank" rel="noopener">掘金：MiMo 模型迭代梳理</a></li>
+              <li>MiniMax-01 与 MiniMax-M1 技术报告（Lightning Attention、CISPO）— <a href="https://arxiv.org/abs/2501.08313" target="_blank" rel="noopener">arXiv:2501.08313</a>、<a href="https://arxiv.org/abs/2506.13585" target="_blank" rel="noopener">arXiv:2506.13585</a></li>
+              <li>MiniMax-M2 系列与 MiniMax-M3 / MSA 论文 — <a href="https://arxiv.org/abs/2605.26494" target="_blank" rel="noopener">arXiv:2605.26494</a>、<a href="https://arxiv.org/abs/2606.13392" target="_blank" rel="noopener">arXiv:2606.13392</a></li>
+              <li>MiniMax-M4 Technical Report（2.74T / 66B、MSA2、MFlashKV、MSynth/Mill、28 专家 MOPD）— <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">MiniMax-AI/MiniMax-M4</a>、<a href="https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf" target="_blank" rel="noopener">78 页技术报告 PDF</a></li>
               <li>前缀缓存与块复用系统原理（块哈希链、CacheBlend）— <a href="https://handbook.modular.com/inference-optimization/prefix-caching/" target="_blank" rel="noopener">LLM Inference Handbook: Prefix Caching</a>、<a href="https://ml-canon.alekseiprikhodko.com/54-prefix-caching-cacheblend.html" target="_blank" rel="noopener">The ML Canon: Prefix Caching → CacheBlend</a></li>
             </ul>
           </section>
@@ -3776,6 +4043,7 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
           var id = el.id || '';
           if (id === 'latest-ds' || id === 'latest-yoco' || id === 'latest-swa' || id === 'latest-engram' || id === 'latest-dspark') return 'var(--ds)';
           if (id === 'latest-qwen') return 'var(--qwen)';
+          if (id === 'latest-mm') return 'var(--mm)';
           var sec = el.closest ? el.closest('section') : null;
           if (sec) {
             if (sec.classList.contains('f-ds')) return 'var(--ds)';
@@ -3783,6 +4051,7 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
             if (sec.classList.contains('f-glm')) return 'var(--glm)';
             if (sec.classList.contains('f-qwen')) return 'var(--qwen)';
             if (sec.classList.contains('f-mimo')) return 'var(--mimo)';
+            if (sec.classList.contains('f-mm')) return 'var(--mm)';
           }
           return 'var(--accent)';
         }
