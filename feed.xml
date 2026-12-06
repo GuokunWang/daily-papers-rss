@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月6日 (1/5) C-GRPO: Conformal Group Relative Policy Optimization</title>
-<link>https://arxiv.org/abs/2611.05591</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.05591</guid>
-<description><![CDATA[**作者**：Arya Fayyazi 等（南加州大学（USC））
-
-**总结**：南加州大学团队用 split-conformal 预测为 GRPO 的每个 prompt 自适应分配采样预算：六个数学/代码/科学基准上训练 rollout 平均省 49–70%，精度持平或略升，跨模型迁移最高省 82%，端到端加速 3.07 倍。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月6日-15共形校准-GRPO-提效-11-06)]]></description>
-<pubDate>Fri, 06 Nov 2026 00:56:30 GMT</pubDate>
-</item>
-<item>
-<title>11月6日 (2/5) GIST: Gibbs-Targeted Hierarchical Data Selection for Offline RLVR</title>
-<link>https://arxiv.org/abs/2611.06395</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.06395</guid>
-<description><![CDATA[**作者**：Xuliang Huang 等（香港科技大学（广州）、香港科技大学）
-
-**总结**：港科大（广州）团队从 KL 正则 RLVR 的 Gibbs 最优策略出发做双层数据选择：只监督「值得训」的回答和 token，监督 token 少 66.6%，三个模型、两个目标的平均精度反而全面提升，优于 7 个选择基线。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月6日-25离线-RLVR-精选数据-11-06)]]></description>
-<pubDate>Fri, 06 Nov 2026 00:56:30 GMT</pubDate>
-</item>
-<item>
-<title>11月6日 (3/5) Reward Budgeting Reduces Premature Convergence in Reinforcement Learning for LLM Reasoning</title>
-<link>https://arxiv.org/abs/2611.05942</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.05942</guid>
-<description><![CDATA[**作者**：Mengni Jia 等（剑桥大学、阿里巴巴 Qwen）
-
-**总结**：剑桥大学与阿里 Qwen 团队提出「奖励预算」：给每个 prompt 固定总奖励预算重构优势函数，缓解 RL 推理训练的过早收敛。Qwen3-8B 上 GRPO 平均分 +6.66，AMC23 最高 +12.50，且收益不是靠提熵实现的。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月6日-35奖励预算治-RL-早熟-11-06)]]></description>
-<pubDate>Fri, 06 Nov 2026 00:56:30 GMT</pubDate>
-</item>
-<item>
-<title>11月6日 (4/5) Rubric Curriculum RL: Exploiting the Generation-Verification Gap in Non-Verifiable Domains</title>
-<link>https://arxiv.org/abs/2611.06244</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.06244</guid>
-<description><![CDATA[**作者**：Sumeet Ramesh Motwani 等（牛津大学、微软研究院）
-
-**总结**：牛津大学与微软研究院团队把 RLVR 扩展到创意写作等无标准答案领域：成对偏好 + 准则课程，不用新数据与更强教师模型。Qwen3-4B 人类评测胜率 70.5%，HealthBench 提升最高 25.4%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月6日-45RLVR-走出可验证域-11-06)]]></description>
-<pubDate>Fri, 06 Nov 2026 00:56:30 GMT</pubDate>
-</item>
-<item>
-<title>11月6日 (5/5) Using Experience Twice: Dynamic Process Rubrics for Privileged Token-Level Credit Assignment</title>
-<link>https://arxiv.org/abs/2611.06543</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.06543</guid>
-<description><![CDATA[**作者**：Shumao Wu 等（中国科学院计算机网络信息中心、浙江大学）
-
-**总结**：中科院计算机网络信息中心与浙江大学团队提出 ORSD：从同组轨迹的成败差异中自蒸馏出过程量规，做 token 级信用分配。ALFWorld 上 Qwen3-1.7B 成功率比 GRPO 高 12.12 个百分点，且不增加环境交互。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月6日-55过程-Rubric-信用分配-11-06)
-
-**今日点评**：今日五篇合起来是一条清晰的主线——RL 训练正在从「堆采样、堆奖励」转向「把每一份采样和每一次奖励用得更精」：C-GRPO 与 GIST 分别从采样预算与监督 token 两头省，奖励预算修的是收敛动力学，RcRL 把 RLVR 的边界推出可验证域，ORSD 则让同一批轨迹产出 token 级监督。五篇里四篇是 11 月 4 日批次，方法都可直接复现或接入现有管线；值得注意的是，C-GRPO 与奖励预算两篇都明确提醒「精度小幅差异在噪声内」，读数时应以「同等效果、更低成本」为准，而非夸大精度收益。]]></description>
-<pubDate>Fri, 06 Nov 2026 00:56:30 GMT</pubDate>
-</item>
-<item>
 <title>11月7日 (1/5) Unpacking the Compute Efficiency of Strong-to-Weak OPD against GRPO</title>
 <link>https://arxiv.org/abs/2611.08453</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.08453</guid>
@@ -1714,6 +1657,63 @@
 
 **今日点评**：今日 5 篇有一个共同主题：让 RL 训练的每一分算力都花在刀刃上。CARAT 按 token 计价重排 GRPO 采样，TMin 用自适应任务池把终端 agent RL 的门槛打到 4 张工作站显卡，DStreamer 把投机解码做进在线 RLVR 的 rollout 环节，三篇都是“提效”的不同切面；VeilGRPO 与 NoteTaker 则分别补上了多轮 agent 的两块短板——部署时观测会缺失、经验需要被学会记录。五篇里最值得立即动手的是 VeilGRPO 与 TMin：改动小、代码开源、收益可直接复现；CARAT 的 token 计价思想则适合已经跑起 RLVR 管线的团队做中长期改造。]]></description>
 <pubDate>Sat, 05 Dec 2026 00:54:13 GMT</pubDate>
+</item>
+<item>
+<title>12月6日 (1/5) See, Plan, Act: Aligning Task Progress and Action Execution in GUI Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.05569</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.05569</guid>
+<description><![CDATA[**作者**：Run Liu 等（中国科学技术大学、香港科技大学、蚂蚁集团等）
+
+**总结**：针对长程 GUI 任务中 outcome-GRPO 信用分配太粗的问题，SPACE 提出无需额外评估模型的两级信用分配：跨步按任务进度分配信用，步内用视觉执行反馈校准动作更新。9B 模型在 4 个移动端基准上全面领先开源基线，AndroidWorld Pass@1 达 78.16%；4B 模型则避免了 GRPO 在第 20 次更新后的训练崩溃，中止率从 44.5% 降到 3.1% 以下。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月6日-15GUI-智能体信用分配-12-06)]]></description>
+<pubDate>Sun, 06 Dec 2026 00:53:58 GMT</pubDate>
+</item>
+<item>
+<title>12月6日 (2/5) E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries</title>
+<link>https://arxiv.org/abs/2612.05645</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.05645</guid>
+<description><![CDATA[**作者**：Haoyue Zhang 等（香港科技大学、香港理工大学）
+
+**总结**：E2Mem 把 agent 记忆单元从固定切块改为按语义边界切分，再用多轮 GRPO 端到端优化记忆的生成与更新。在 LongMemEval 上准确率 78.2%，上下文压缩约 2.7 倍；相对细粒度基线 A-Mem，总 I/O token 与 agent 调用减少 10–20 倍，RL 优化后记忆 token 再降 60% 以上。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月6日-25智能体记忆高效演化-12-06)]]></description>
+<pubDate>Sun, 06 Dec 2026 00:53:58 GMT</pubDate>
+</item>
+<item>
+<title>12月6日 (3/5) ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice</title>
+<link>https://arxiv.org/abs/2612.05720</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.05720</guid>
+<description><![CDATA[**作者**：Junyu Lu 等（Dobot Robotics、浙江大学、大阪大学）
+
+**总结**：冻结 VLA 做在线 RL 时，公开的 RLInf 实现常常直接训崩（Critic hacking、能力继承失败）。ARISE 系统定位失效模式并给出五招训练配方：Letter Ensemble 上 560 个在线回合达 78% 成功率，RLInf-RLT 需 1200 回合；真机 USB 插入任务最后 50 次 47/50（94%），而 RLT 平均仅 15.8%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月6日-35VLA-在线强化学习提效-12-06)]]></description>
+<pubDate>Sun, 06 Dec 2026 00:53:58 GMT</pubDate>
+</item>
+<item>
+<title>12月6日 (4/5) Fast-RUA: Post-Training a Real-Time Robot-Use Agent</title>
+<link>https://arxiv.org/abs/2612.06021</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.06021</guid>
+<description><![CDATA[**作者**：RobotEra RUA Team（RobotEra）
+
+**总结**：用 3D 感知工具加简洁推理的 SFT 再接在线 RL，把开源 Qwen 模型训成实时机器人操作智能体。LIBERO 上 30 次 RL 更新、约 10 小时达 88.76% 成功率，超过 GPT-6 Astra 的 80.6%，GPU 小时比 PEAR 少 30 倍；工具调用延迟小于 1 秒，真机 Franka 任务总体成功率 70%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月6日-45实时机器人智能体训练-12-06)]]></description>
+<pubDate>Sun, 06 Dec 2026 00:53:58 GMT</pubDate>
+</item>
+<item>
+<title>12月6日 (5/5) NetHack+: A Configurable Environment for Long-Horizon Agent Research</title>
+<link>https://arxiv.org/abs/2612.06161</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.06161</guid>
+<description><![CDATA[**作者**：Jonathan Liu 等（普林斯顿大学、Prime Intellect、麻省理工学院）
+
+**总结**：NetHack+ 把经典长程决策基准重构成可配置、可存档、2.1 倍吞吐的现代 agent 研究环境，并给出利用存档点搜索的 Prime-Agent-Explore 算法：30 次尝试下 BAL_min 达 11.38，相对单命基线提升 8.6 倍；雾战下 6.0%，高于 BALROG 最强单命 GPT-6 Astra 的 4.0%。
+
+**今日点评**：今日五篇的共同点：都在给 agent 的 RL 训练“省成本”——SPACE 省信用分配的模型开销、E2Mem 省记忆 token、ARISE 省在线回合、Fast-RUA 省 GPU 小时与推理延迟、NetHack+ 省环境与搜索成本；方法上从“训更大”转向“把训练过程本身做精”。对做高效 RL 训练的人来说，这一批的复现价值高于概念价值。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月6日-55长程智能体环境加速-12-06)]]></description>
+<pubDate>Sun, 06 Dec 2026 00:53:58 GMT</pubDate>
 </item>
 </channel>
 </rss>
