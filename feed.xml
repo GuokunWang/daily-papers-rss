@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月7日 (1/5) Unpacking the Compute Efficiency of Strong-to-Weak OPD against GRPO</title>
-<link>https://arxiv.org/abs/2611.08453</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.08453</guid>
-<description><![CDATA[**作者**：Zeyu Leo Liu 等（Salesforce AI Research）
-
-**总结**：Salesforce AI Research 系统比较 OPD 与 GRPO 的算力效率：外来教师蒸馏打不过 GRPO，但用学生自己的 GRPO checkpoint 当教师时，OPD 以少 50 倍的蒸馏 FLOPs 恢复同等数学精度；多教师 OPD 整合多领域专家时，总 FLOPs 比联合 GRPO 少 42.0%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月7日-15OPD-与-GRPO-算力账-11-07-2)]]></description>
-<pubDate>Sat, 07 Nov 2026 00:55:52 +0000</pubDate>
-</item>
-<item>
-<title>11月7日 (2/5) Resource-Efficient Reinforcement Learning Post-Training through Elastic Expert Parallelism</title>
-<link>https://arxiv.org/abs/2611.06984</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.06984</guid>
-<description><![CDATA[**作者**：Jia Wei 等（清华大学）
-
-**总结**：清华大学提出 FlexFloor，用弹性专家并行解决 MoE 模型 RL 后训练 rollout 生成中的长尾占用浪费：单位占用算力产出的 response token 多 65.40%、生成吞吐高 52.74%，5 轮更新后 held-out 精度基本不变。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月7日-25弹性专家并行提效-11-07-2)]]></description>
-<pubDate>Sat, 07 Nov 2026 00:55:52 +0000</pubDate>
-</item>
-<item>
-<title>11月7日 (3/5) AttnSR: Attention Step Reward for Long-Horizon Agentic RL</title>
-<link>https://arxiv.org/abs/2611.07932</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.07932</guid>
-<description><![CDATA[**作者**：Mengsong Wu 等（华东师范大学、Hithink Research、香港科技大学）
-
-**总结**：华东师范大学等提出 AttnSR，从策略自身的注意力回溯每一步对最终答案的贡献，为长程智能体 RL 补上步级奖励，无需额外奖励模型或多采 rollout：ALFWorld 成功率从 91.2% 提到 97.1%，ScienceWorld 环境交互少 29.9%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月7日-35注意力步级奖励-11-07)]]></description>
-<pubDate>Sat, 07 Nov 2026 00:55:52 +0000</pubDate>
-</item>
-<item>
-<title>11月7日 (4/5) Agent-R²: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis</title>
-<link>https://arxiv.org/abs/2611.08219</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.08219</guid>
-<description><![CDATA[**作者**：Teng Pan 等（浙江大学、百度）
-
-**总结**：浙江大学与百度用真实来源数据合成 4k 个带细粒度 rubric 的办公任务，SFT + rubric RL 训出 4B 模型 Agent-R²：GDPval 以 51.0% 超过 Qwen3-235B-A22B-Thinking 的 48.0%，OfficeQA 从 2.2% 提到 14.8%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月7日-45真实数据训办公智能体-11-07)]]></description>
-<pubDate>Sat, 07 Nov 2026 00:55:52 +0000</pubDate>
-</item>
-<item>
-<title>11月7日 (5/5) Octopus: One Brain, Many Branches for Latent-KV Multi-Agent Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.06956</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.06956</guid>
-<description><![CDATA[**作者**：Tianming Sha（石溪大学）
-
-**总结**：石溪大学的 Octopus 把多智能体探索改成共享 backbone、在 GPU 上用 KV 的 DAG 协作，配上 Packed DAG-GRPO 训练：Qwen3.5-4B 在 BrowseComp-Plus 上拿到 49.6%，训练吞吐高 3.3 倍、峰值 KV 显存少 2.8 倍。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月7日-55一脑多分支多智能体-11-07)
-
-**今日点评**：今日五篇凑成了一条清晰的主线：RL 训练的效率账要分开算——OPD 的账关键在教师、FlexFloor 的账在 rollout 调度、AttnSR 与 Agent-R² 的账在奖励信号与数据、Octopus 的账在 KV 复用。共同点是：省算力的办法不在堆参数，而在把训练管线里被浪费的那部分找出来。]]></description>
-<pubDate>Sat, 07 Nov 2026 00:55:52 +0000</pubDate>
-</item>
-<item>
 <title>11月8日 (1/5) Measuring the Marginal Value of Verifier-Based RL Beyond Supervised Fine-Tuning</title>
 <link>https://arxiv.org/abs/2611.07639</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.07639</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月6日-55长程智能体环境加速-12-06)]]></description>
 <pubDate>Sun, 06 Dec 2026 00:53:58 GMT</pubDate>
+</item>
+<item>
+<title>12月7日 (1/5) RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably</title>
+<link>https://arxiv.org/abs/2612.06002</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.06002</guid>
+<description><![CDATA[**作者**：Wenhao Lu 等（汉堡大学）
+
+**总结**：RLVR 把智能体任务成功率大幅推高，ALFWorld 从 8.6% 升到 85.2%，但推理链的可信度并未同步变好。在 5 个 Qwen2.5 智能体上贯穿训练全程的追踪显示，固定检查点内高表现轨迹的推理链并不更可靠，可靠性还随交互轮次衰减，失败动作后模型常把过时或无支撑的状态信念带入后续推理。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月7日-15RLVR推理可信度存疑-12-07)]]></description>
+<pubDate>Mon, 07 Dec 2026 01:00:22 GMT</pubDate>
+</item>
+<item>
+<title>12月7日 (2/5) What Standard Evaluation Misses in Small-Model RLVR: Evidence from 30 Countdown Training Runs</title>
+<link>https://arxiv.org/abs/2612.04560</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.04560</guid>
+<description><![CDATA[**作者**：Yongsheng Lian（路易斯维尔大学）
+
+**总结**：30 次 Countdown 训练（Qwen2.5-1.5B，PPO/GRPO/DAPO 各 10 个种子）显示，同方法不同种子的准确率相差最高 52 个百分点，远大于方法间差异；GSM8K 的严格分提升 20–30 分多半是格式收益，22/30 的检查点在 64 次采样下的 MATH-500 覆盖面反而不如基座模型。作者呼吁评测同时报告种子间方差、训练提示词分数与 pass@k 覆盖面。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月7日-25小模型RLVR评估盲区-12-07-4)]]></description>
+<pubDate>Mon, 07 Dec 2026 01:00:22 GMT</pubDate>
+</item>
+<item>
+<title>12月7日 (3/5) LOCAL: Local-Curvature Advantage Logit Regression for Scalable Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.04462</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.04462</guid>
+<description><![CDATA[**作者**：Yingxiao Huo 等（曼彻斯特大学、代尔夫特理工大学）
+
+**总结**：NPG 与 PMD 在表格型策略上等价，但等价只确定到一个状态依赖偏移量（SDO）；在函数近似下固定 SDO 会扭曲局部 Fisher 几何。LOCAL 把 SDO 解析地 profile 掉、只回归相对 logit 变化，Atari 人类归一化分数 IQM/均值/中位数分别比最强基线高 44.0%/90.6%/52.1%，Procgen IQM 从 26.00 提到 42.48，LLM 的 RLHF/RLVR 上与 PPO/GRPO 相当。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月7日-35策略优化的曲率修正-12-07)]]></description>
+<pubDate>Mon, 07 Dec 2026 01:00:22 GMT</pubDate>
+</item>
+<item>
+<title>12月7日 (4/5) GEAR: Bridging the Planner-Actor Gap via Gradient-Aligned Policy Extraction</title>
+<link>https://arxiv.org/abs/2612.04799</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.04799</guid>
+<description><![CDATA[**作者**：Yao-Hui Li 等（北京理工大学、深圳先进技术研究院、Heriot-Watt 大学）
+
+**总结**：混合 MBRL 里规划器与 actor 各干各的，执行的行为与被优化的策略对不上。GEAR 从连续时间 HJB 方程导出一阶几何对齐度量、作为绝对调制权重嵌进策略提取，把发散的 forward KL 变成聚焦的 mode-seeking 目标，在 HumanoidBench 11 个高维运动任务中 8 个拿到最高最终回报，相对基底 TD-MPC2 平均提升 +581.3%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月7日-45GEAR弥合规划执行鸿沟-12-07-2)]]></description>
+<pubDate>Mon, 07 Dec 2026 01:00:22 GMT</pubDate>
+</item>
+<item>
+<title>12月7日 (5/5) From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training</title>
+<link>https://arxiv.org/abs/2612.05163</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.05163</guid>
+<description><![CDATA[**作者**：Zhe Hu 等（香港理工大学、小鹏机器人）
+
+**总结**：EviPilot 用统一的代码执行框架 + 冷启动 SFT + 可验证答案奖励的 agentic RL，只在静态视觉问答上训练就迁移到闭环具身执行：VIGIL 总分 50.5%（基座同框架下 39.5%），EmbodiedBench EB-ALF 70.7%、EB-HAB 63.7%，12 个离线视觉基准平均分最高。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月7日-55具身智能证据驱动训练-12-07)
+
+**今日点评**：今日五篇有个共同指向：RL 训练的评测与优化正在从“只看分数”转向“看清机制”——06002 追问 RLVR 赢了之后推理链还可不可信，04560 用 30 次重复训练戳破单次运行的运气成分，LOCAL 与 GEAR 则分别在策略优化的几何结构与规划-执行对齐上动刀子，EviPilot 证明便宜的静态问答数据也能练出可迁移的具身证据使用能力。最值得跟进的是 04560 与 LOCAL：一个改评测习惯，一个改 actor 目标，都是能直接落到自己训练管线里的东西。]]></description>
+<pubDate>Mon, 07 Dec 2026 01:00:22 GMT</pubDate>
 </item>
 </channel>
 </rss>
