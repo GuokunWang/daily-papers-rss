@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月8日 (1/5) Measuring the Marginal Value of Verifier-Based RL Beyond Supervised Fine-Tuning</title>
-<link>https://arxiv.org/abs/2611.07639</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.07639</guid>
-<description><![CDATA[**作者**：Amit Sagtani、Saloni Garg
-
-**总结**：作者在自建的 GPU 训练故障诊断基准上做预注册对照实验，度量验证式 RL 在 SFT 之上的边际贡献。1,200 条金标演示的 SFT 在 hard split 上达 0.785，60 步 GRPO 分布内仅 +0.22 个百分点（95% CI 跨过零），分布外 +0.33 个百分点。结论：演示吃掉了大部分收益，RL 的增量主要体现在分布外泛化。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月8日-15验证式RL边际价值-11-08)]]></description>
-<pubDate>Sun, 08 Nov 2026 00:52:25 GMT</pubDate>
-</item>
-<item>
-<title>11月8日 (2/5) Enhancing Repository-Level Code Completion with Reinforcement Learning in Real-World Scenarios</title>
-<link>https://arxiv.org/abs/2611.07510</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.07510</guid>
-<description><![CDATA[**作者**：Zhenlong Dai 等（浙江大学）
-
-**总结**：浙大团队提出 IntentCoder，用标识符驱动意图识别、奖励驱动补全学习与选择性探索做仓库级代码补全 RL。7B 的 Qwen2.5-Coder 在 RepoBench 上代码精确匹配达 Java 42.47%、Python 35.93%，超过 32B 模型 6 个百分点以上；跨文件导致的失败从 130 例降至 41 例。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月8日-25仓库级代码补全RL-11-08)]]></description>
-<pubDate>Sun, 08 Nov 2026 00:52:25 GMT</pubDate>
-</item>
-<item>
-<title>11月8日 (3/5) What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?</title>
-<link>https://arxiv.org/abs/2611.06483</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.06483</guid>
-<description><![CDATA[**作者**：Kejian Zhu 等（中国科学院自动化研究所、清华大学）
-
-**总结**：团队用 Pass@(K,T) 框架拆解多轮 agent RL 的收益来源：它并不能稳定提升单步决策质量，真正的优势在错误恢复与长程韧性，从错误状态出发的成功率 51.3% vs 38.6%。新提出的 BudgetMix RL 在 25% 交互预算下比标准 RL 平均高 7.5 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月8日-35多轮RL到底提升了什么-11-08)]]></description>
-<pubDate>Sun, 08 Nov 2026 00:52:25 GMT</pubDate>
-</item>
-<item>
-<title>11月8日 (4/5) Energy-Efficient Reinforcement Learning for Large Language Models</title>
-<link>https://arxiv.org/abs/2611.05748</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.05748</guid>
-<description><![CDATA[**作者**：Rahul Sharma 等（NVIDIA）
-
-**总结**：NVIDIA 的 EE-RL 在线控制器为 RL 训练的生成与训练阶段分别调 GPU 频率：固定频率扫描最多省 28.2% 的单位有效 token 能耗，在线版在分离式同步部署上省 16.9%、吞吐仅降 1.4%，异步排空执行锁定后约省 20%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月8日-45RL训练节能169-11-08)]]></description>
-<pubDate>Sun, 08 Nov 2026 00:52:25 GMT</pubDate>
-</item>
-<item>
-<title>11月8日 (5/5) Aligning Training and Rollout Policies for End-to-End FP4 RL on Mixture-of-Experts LLMs</title>
-<link>https://arxiv.org/abs/2611.04376</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.04376</guid>
-<description><![CDATA[**作者**：Hei Yi Mak 等（华为）
-
-**总结**：华为团队发现稠密模型的 FP4 恢复配方搬到 MoE 上失效，根因是非对称残差修正被路由器放大成路由分歧；新配方 MoeResQ 要求训练与推理两侧对称修正，在 Qwen3-30B-A3B 上把与 BF16 的差距从 AIME24 的 24.27% 收窄到 3.75%，仅量化专家层时进一步收到 1.25%。
-
-**今日点评**：今日五篇有个共同主题：RL 训练的“效率”正在从堆算力转向抠细节——验证式 RL 的边际收益要先算账再投入，多轮 RL 的收益要看预算与纠错能力，能耗与低精度则靠执行层与对齐原则抠出两位数收益。最值得细读的是第一篇的“反共识”结论与第三篇的机制拆解：它们提醒我们，RL 后训练的很多默认假设（RL 总比 SFT 强、每步都在变好）经不起对照实验的检验；而第四、五篇则给出可直接落地的工程解法。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月8日-55MoE-FP4对称恢复-11-08)]]></description>
-<pubDate>Sun, 08 Nov 2026 00:52:25 GMT</pubDate>
-</item>
-<item>
 <title>11月9日 (1/5) FewStepRL: Fine-tuning Few-step Diffusion Models with Reinforcement Learning</title>
 <link>https://arxiv.org/abs/2611.08240</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.08240</guid>
@@ -1714,6 +1657,63 @@
 
 **今日点评**：今日五篇有个共同指向：RL 训练的评测与优化正在从“只看分数”转向“看清机制”——06002 追问 RLVR 赢了之后推理链还可不可信，04560 用 30 次重复训练戳破单次运行的运气成分，LOCAL 与 GEAR 则分别在策略优化的几何结构与规划-执行对齐上动刀子，EviPilot 证明便宜的静态问答数据也能练出可迁移的具身证据使用能力。最值得跟进的是 04560 与 LOCAL：一个改评测习惯，一个改 actor 目标，都是能直接落到自己训练管线里的东西。]]></description>
 <pubDate>Mon, 07 Dec 2026 01:00:22 GMT</pubDate>
+</item>
+<item>
+<title>12月8日 (1/5) Critical Batch Size for LLM Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.07110</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.07110</guid>
+<description><![CDATA[**作者**：Rachit Bansal 等（哈佛大学 Kempner 研究所）
+
+**总结**：哈佛 Kempner 团队测出 on-policy GRPO 的临界批量：prompt 维约 3.6k、rollout 维约 60 条生成。低于临界值时批量翻倍、步数近乎减半，扩 prompt 比扩生成更划算，最大学习率随 prompt 数约按 √B 增长。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月8日-15策略优化临界批量-12-08)]]></description>
+<pubDate>Tue, 08 Dec 2026 00:52:50 GMT</pubDate>
+</item>
+<item>
+<title>12月8日 (2/5) Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks</title>
+<link>https://arxiv.org/abs/2612.07814</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.07814</guid>
+<description><![CDATA[**作者**：Xiangyi Li 等（BenchFlow、加州大学伯克利分校、斯坦福大学）
+
+**总结**：BenchFlow 团队只用物理学家手写的 202 道研究级物理任务做 GRPO 式 RL，Feynman-0 Flash 在全部 5 个基准上超越 GLM-5.3-Flash，Terminal-Bench-Science 从 4.8% 涨到 10.0%。6 道新攻克的任务中有 5 道在物理之外，说明单学科科学 RL 可以跨域迁移。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月8日-25科学任务-RL-跨域迁移-12-08)]]></description>
+<pubDate>Tue, 08 Dec 2026 00:52:50 GMT</pubDate>
+</item>
+<item>
+<title>12月8日 (3/5) Seeing is Not Necessary: Rethinking the Limitation of Visual Grounding in Multimodal Reinforcement Learning with Verifiable Rewards</title>
+<link>https://arxiv.org/abs/2612.06700</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.06700</guid>
+<description><![CDATA[**作者**：Quanlin Chen 等（中山大学、Shenzhen Loop Area Institute、牛津大学）
+
+**总结**：中山大学团队发现多模态 RLVR 训练时去掉图像、评测时恢复，仍能在视觉必需任务上大幅涨点，有时追平标准 RL。收益主要来自 LLM 侧优化而非视觉编码器，提醒评测要把“看得见”和“真看图”分开。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月8日-35盲训-RLVR-也能涨点-12-08)]]></description>
+<pubDate>Tue, 08 Dec 2026 00:52:50 GMT</pubDate>
+</item>
+<item>
+<title>12月8日 (4/5) Nacra: Toward Large-Scale, Open-Source Infrastructure for Agent Evaluation and RL Environments</title>
+<link>https://arxiv.org/abs/2612.06559</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.06559</guid>
+<description><![CDATA[**作者**：Yuan Gao 等（华盛顿大学、Impossible AI、MIT CSAIL）
+
+**总结**：华盛顿大学等团队开源 Nacra 控制面，把智能体评测与 RL 环境执行从 GPU 推理/训练解耦。单进程每分钟提交 344 次试验，rollout 存储压缩 5.6 倍，授权审计 2,144 次调用零不匹配。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月8日-45RL-环境大规模控制面-12-08)]]></description>
+<pubDate>Tue, 08 Dec 2026 00:52:50 GMT</pubDate>
+</item>
+<item>
+<title>12月8日 (5/5) Break the Loop with Good Attention: Visual-Attention-Based Probes in GRPO Rewards to Mitigate Repetition Collapse</title>
+<link>https://arxiv.org/abs/2612.06666</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.06666</guid>
+<description><![CDATA[**作者**：Isabella Shapland 等（加州大学圣克鲁兹分校）
+
+**总结**：UC Santa Cruz 团队用冻结注意力探针只在 GRPO 奖励打平时介入排序，Qwen3-VL-8B-Thinking 域内准确率 69.3%→72.7%、OOD 均值 47.5%→49.9%，截断与 4-gram 复读各降约三分之一。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月8日-55注意力探针治-GRPO-复读-12-08)
+
+**今日点评**：今日五篇合起来是“把 RL 训练的账算清楚”：临界批量告诉你批量该扩多大、扩哪个维度；Blind RL 提醒你多模态 RLVR 的涨点未必来自看图；Feynman-0 证明单学科科学 RL 可以跨域；Nacra 与 FT-GRPO 则分别从 infra 与奖励设计上抠效率与稳定性。最值得跟进的是临界批量（配批量与学习率的直接依据）与 Blind RL（每个做视觉 RL 的团队都该跑的对照）。另注：MiniMax 同日发布 MSA2（MiniMax-M4 全层部署的硬件协同稀疏注意力，单层每 token KV 缓存较 M3 降 4 倍，FP8 prefill 与解码稀疏注意力 TFLOP/s 分别为 MSA 的 4.48 倍与 8.00 倍），属架构效率而非 RL 训练，未入选；备选 CASE（能力边界课程 + GRPO，Qwen-3.5-9B OOD pass@1 平均 +7.69 个百分点）与 Twinkle（多租户后训练服务，284B 模型共享省 65.9% 显存）亦值得一读。]]></description>
+<pubDate>Tue, 08 Dec 2026 00:52:50 GMT</pubDate>
 </item>
 </channel>
 </rss>
