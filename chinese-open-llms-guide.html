@@ -6,28 +6,35 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>DeepSeek、Kimi、GLM、Qwen、MiMo、MiniMax：国产开源大模型六强技术路线深度讲解</title>
-    <!-- 正文与界面：Inter + Noto Sans SC（思源黑体）；数学与算法体：KaTeX_Main + Noto Serif SC（思源宋体）；行内代码：IBM Plex Mono -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/500.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/600.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" />
-    <!-- KaTeX：公式、伪代码与图表数学符号渲染；加载失败时自动回退至内联 HTML -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <!-- 正文与界面：Inter + Noto Sans SC（思源黑体）；数学与算法体：KaTeX_Main + Noto Serif SC（思源宋体）；行内代码：IBM Plex Mono（谷歌中国大陆备案节点直连） -->
+    <link rel="preconnect" href="https://fonts.googleapis.cn" />
+    <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('llm-guide-theme');
           if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
         } catch (e) {}
+        var katexCssMirrors = [
+          'https://cdn.jsdmirror.com/npm/katex@0.16.11/dist/katex.min.css',
+          'https://fastly.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'
+        ];
+        window.__fallbackKatexCss = function (el) {
+          var next = katexCssMirrors.shift();
+          if (!next || !el || !el.parentNode) return;
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = next;
+          link.integrity = el.integrity;
+          link.crossOrigin = 'anonymous';
+          link.onerror = function () { window.__fallbackKatexCss(link); };
+          el.parentNode.replaceChild(link, el);
+        };
       })();
     </script>
+    <!-- KaTeX：公式、伪代码与图表数学符号渲染；三级国内友好源 + SRI 校验，离线自动回退至内联 HTML -->
+    <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" onerror="window.__fallbackKatexCss &amp;&amp; window.__fallbackKatexCss(this)" />
     <style>
       :root {
         color-scheme: light dark;
@@ -1018,13 +1025,13 @@
         <div class="hero-stats">
           <span>6 大开源家族</span>
           <span>12 章体系拆解</span>
-          <span>15 张架构图</span>
-          <span>38 个带符号注记算法</span>
+          <span>17 张架构图</span>
+          <span>39 个带符号注记算法</span>
           <span>数据截至 2026 年 12 月</span>
         </div>
         <h1>DeepSeek、Kimi、GLM、Qwen、MiMo、MiniMax：<br />六条技术路线，一次讲透</h1>
         <p class="lede">
-          中国开源大模型的六支主力，呈现出六种清晰的技术性格：DeepSeek 把<strong>效率</strong>推到极致，Kimi 围绕<strong>长上下文与 Agent</strong> 倒推架构，GLM 坚持<strong>深而窄</strong>的学院派体系，Qwen 以<strong>数据工厂与全谱系</strong>立身，MiMo 以<strong>工程务实</strong>走出后来者路线，MiniMax 则围绕<strong>算力约束下的软硬协同</strong>，从全球最早大规模落地混合线性注意力一路演化至 SSD 级 KV 卸载与 28 专家 RL 合流。
+          中国开源大模型的六支主力，呈现出六种清晰的技术性格：DeepSeek 把<strong>效率</strong>推到极致，Kimi 围绕<strong>长上下文与 Agent</strong> 倒推架构，GLM 坚持<strong>深而窄</strong>的学院派体系，Qwen 以<strong>数据工厂与全谱系</strong>立身，MiMo 以<strong>工程务实</strong>走出后来者路线（并借 <strong>HySparse2</strong> 与 700B 专家绑定循环 <strong>MiMiMo</strong> 探路深度自正则化），MiniMax 则围绕<strong>算力约束下的软硬协同</strong>，从全球最早大规模落地混合线性注意力一路演化至 SSD 级 KV 卸载与 28 专家 RL 合流。
           下文按「共同底座 → 六家分述 → 横向对齐 → 2026 下半年状态架构与缓存谱系 → 推理强度与终局判断」的脉络展开，面向具备基本 Transformer 认知的读者，讲清每一项核心设计<strong>改了什么、算的是哪笔账、代价又在哪里</strong>。文中数据均取自公开技术报告与模型卡，厂商自报评测会特别标注。
         </p>
         <div class="famchips">
@@ -1054,6 +1061,7 @@
           <a href="#glm-loop" class="sub">GLM-5.4 Loop Transformer</a>
           <a href="#qwen">五、Qwen</a>
           <a href="#mimo">六、MiMo</a>
+          <a href="#mimo-mimimo" class="sub">MiMiMo：HySparse2 与专家绑定循环</a>
           <a href="#minimax">七、MiniMax</a>
           <a href="#mm-msa2" class="sub">MSA2 稀疏注意力</a>
           <a href="#mm-mflashkv" class="sub">MFlashKV 与异构算力</a>
@@ -1067,6 +1075,7 @@
           <a href="#latest-dspark" class="sub">DSpark 投机解码</a>
           <a href="#latest-qwen" class="sub">Qwen4：GDN / QSA / GR</a>
           <a href="#latest-kimi-glm" class="sub">K3.1 Pro 与 GLM-5.3</a>
+          <a href="#latest-mimo" class="sub">MiMiMo：HySparse2 与循环深度</a>
           <a href="#latest-mm" class="sub">M4：MSA2 与 SSD 协同</a>
           <a href="#cache">十、缓存复用全谱系</a>
           <a href="#effort">十一、推理强度多档机制</a>
@@ -2571,11 +2580,11 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
           <section id="mimo" class="f-mimo">
             <div class="sec-head fam-head">
               <div class="org">MIMO · 小米 XIAOMI</div>
-              <h2>MiMo：后来者的效率路线——滑窗扛长度，多教师蒸馏扛后训练</h2>
-              <p class="motto">技术性格：<strong>小步快跑、工程务实</strong>。2025 年以 7B 推理小模型入场，两年跃迁至万亿参数；每个架构与训练决策都直指「有限算力下性价比最优」。</p>
+              <h2>MiMo：后来者的效率路线——从极端滑窗与 MOPD 到 HySparse2 专家绑定循环</h2>
+              <p class="motto">技术性格：<strong>小步快跑、工程务实</strong>。2025 年以 7B 推理小模型入场，两年跃迁至万亿参数，并在 2026 年末借 <strong>HySparse2 两级 KV 共享</strong>与 700B 级专家绑定循环（<strong>MiMiMo</strong>）率先给出大规模循环语言模型的受控实证；每个架构与训练决策都直指「有限算力与稀缺数据下性价比最优」。</p>
             </div>
 
-            <h3>演进路径：从 7B 入场券到万亿旗舰</h3>
+            <h3>演进路径：从 7B 入场券到万亿旗舰与 700B 循环架构</h3>
             <ul class="tl">
               <li>
                 <span class="when">2025 年 4 月</span><span class="what">MiMo-7B：小尺寸打穿推理</span>
@@ -2590,14 +2599,18 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
                 <p>旗舰迈入万亿：V2.5-Pro 为 1.02T / 42B 激活、70 层（60 层滑窗 + 10 层全注意力）、原生全模态与 1M 上下文，滑窗占比进一步推高至 6:1。</p>
               </li>
               <li>
-                <span class="when">2026 年 9 月</span><span class="what">MiMo-V2.6：「只做 RL」与 V3 预告</span>
-                <p>骨架不动，主升 RL 范式（You Only RL Once）：引入分组 Agent 自动评分（Groupwise Agentic Grading），并在 RL 期间冻结 MoE 路由器以稳住专家分布，第三方 Artificial Analysis 智能指数跻身开源权重前列。团队同步预告 V3 将换装学习型稀疏架构 HySparse2。</p>
+                <span class="when">2026 年 9 月</span><span class="what">MiMo-V2.6 与 HySparse2：纯 RL 放大 + 两级 KV 共享</span>
+                <p>V2.6 沿用 V2.5 骨架主升 RL 范式（You Only RL Once）：引入分组 Agent 自动评分（Groupwise Agentic Grading），并在 RL 期间冻结 MoE 路由器以稳住专家分布，第三方 Artificial Analysis 智能指数跻身开源权重前列。同月团队发表 <strong>HySparse2</strong>（arXiv:2609.26368），为下一代 V3 铺定「YOCO 式自/跨解码器 + 两级 KV 共享」稀疏架构。</p>
+              </li>
+              <li>
+                <span class="when">2026 年 12 月</span><span class="what">MiMiMo：首个 700B 级循环语言模型受控实证</span>
+                <p>基于 <strong>708.9B / 24B 激活、47 层 HySparse2</strong> 预训练基座（配四路 mHC 残差与 139B 哈希 N-gram 嵌入），小米 LLM-Core 联合上海交大发布 <strong>MiMiMo</strong>（arXiv:2612.13385）：将自解码器第 2–23 层整体跑两遍（等效 69 层）且两程<strong>仅绑定占块参 98% 的 384 个路由专家</strong>，仅增 <strong>+0.74%（5.26B）</strong>参数即在长程 Agent SFT 上追平 +38.2%（271B）的深度升级，同时带来显著自正则化与 11%–36% 的输出 token 节省。详解见<a href="#mimo-mimimo">本章末尾</a>。</p>
               </li>
             </ul>
 
             <h3>架构与工程：极端滑窗、轻量 MTP 与 R3 路由重放</h3>
             <p>
-              面对长上下文，MiMo 既不追 MLA，也不用线性注意力或学习型索引器，而是把<strong>滑动窗口注意力（Hybrid SWA）推向极致</strong>：V2-Flash 为 39:9，V2.5-Pro 进一步拉到 <strong>60:10</strong>——绝大多数层只看最近 128 个 token（KV 缓存天然封顶、与总长度无关），仅每隔几层保留 1 层全注意力做全局信息中转。这一方案实现最简单、显存最可控；代价是远距信息必须经少数全注意力层中转，精确长程检索上限略逊于按需全局稀疏方案——这也解释了 V3 预告向 HySparse2 靠拢的动因。
+              面对长上下文，MiMo V2 系列既不追 MLA，也不用线性注意力或学习型索引器，而是把<strong>滑动窗口注意力（Hybrid SWA）推向极致</strong>：V2-Flash 为 39:9，V2.5-Pro 进一步拉到 <strong>60:10</strong>——绝大多数层只看最近 128 个 token（KV 缓存天然封顶、与总长度无关），仅每隔几层保留 1 层全注意力做全局信息中转。这一方案实现最简单、显存最可控；代价是远距信息必须经少数全注意力层中转，精确长程检索上限略逊于按需全局稀疏方案——这也直接催生了后续的 HySparse2 与 MiMiMo。
             </p>
             <p>
               工程落地同样务实：MTP 模块压至每块仅约 0.33B 的轻量稠密 FFN + SWA，投机解码可获约 3 倍生成提速并直接反哺 RL rollout 吞吐。针对 MoE 在 RL 中极隐蔽的<strong>训推路由不一致</strong>问题——推理引擎与训练引擎因 FP8 量化、批大小或算子差异，路由器 logits 哪怕只偏 <span class="tex" data-tex="10^{-4}">10⁻⁴</span>，也会让 Top-K 边界 token 切入完全不同的专家，造成策略分布系统性偏移——MiMo 引入 <strong>R3（Rollout Routing Replay）</strong>，记录 rollout 阶段实际选中的专家路由并在训练前向原样重放，彻底堵住这一漏洞。
@@ -2630,9 +2643,499 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
                 </div>
               </div>
             </div>
+
+            <h3 id="mimo-mimimo">前沿架构跃迁：MiMiMo——HySparse2 两级 KV 共享与 700B 专家绑定循环</h3>
+            <p>
+              2026 年 12 月发布的 <strong>MiMiMo</strong>（<em>Scaling Looped Language Models: Regularization and Efficiency in Depth</em>，arXiv:2612.13385）一次性把 MiMo 的下一代基座拼图与 700B 级循环语言模型（Looped LLM）的受控答案同时摊开。过往循环 Transformer 的受控研究大多止步于百亿级且以从零预训练为主；小米团队首次将循环扩展至 <strong>708.9B 总参 / 约 24B 激活</strong>的旗舰 MoE 尺度，在严格控制训练数据（87B token 长程 Agent SFT，均长约 84K token、覆盖 158 个来源、每源重复 1–8 轮）与优化器（矩阵用 <strong>Muon</strong>、其余用 AdamW）的条件下，回答了两个长期悬而未决的问题：<strong>超大 MoE 应该怎么循环？循环在这个尺度上到底值不值？</strong>
+            </p>
+            <p>
+              先看 MiMiMo 所依托的 <strong>700B HySparse2 底座</strong>（47 层，编号 0–46，隐藏维 4,096；第 0 层稠密 MLP，第 1–46 层为 384 路由专家 top-8 + 1 共享专家；四路 <strong>mHC 超连接</strong>残差；含约 <strong>139B 哈希 2-gram / 3-gram 嵌入表</strong>分别注入输入端与第 11、23 层，以及轻量视听编码器）。为突破 V2.5 极端滑窗的长程检索天花板，HySparse2（arXiv:2609.26368）采用与 DeepSeek V4.1 CED 同宗的 <strong>YoCo 式自解码器—跨解码器</strong>骨架，并叠出<strong>两级 KV 共享</strong>：
+            </p>
+            <ul>
+              <li><strong>前半程 · 自解码器（Self-Decoder，层 0–23）</strong>：保留 MiMo 擅长的轻量滑窗路线——22 层为 <strong>512 窗滑窗注意力（SWA 512）</strong>，仅在第 <strong>11、23</strong> 两层设全局全注意力。</li>
+              <li><strong>外级共享 · KV 桥接（KV Bridging）</strong>：后半程<strong>跨解码器（Cross-Decoder，层 24–46）</strong>完全不从自身隐状态算 K、V；其 3 个全局层（<strong>第 29、35、41 层</strong>）直接从自解码器全局层的输入投影生成 K、V（第 23 层输入桥接至第 29 层；第 11 层输入桥接至第 35、41 层）。因全部跨解码器 KV 均由前半程隐状态决定，<strong>Prefill 可在自解码器结束时提前退出</strong>。</li>
+              <li><strong>内级共享 · KV 复用（KV Reuse）</strong>：跨解码器中的 4 组、每组 5 层稀疏注意力（24–28、30–34、36–40、42–46）直接复用紧邻下方全局层（23、29、35、41）的 K、V 与 token 级稀疏选中下标（强制并入近邻滑窗，不再单挂独立 SWA 分支）。</li>
+            </ul>
+            <p>
+              在这套 47 层 HySparse2 预训练基座（256K 上下文检查点）之上，研究团队把自解码器核心 22 层（<strong>第 2–23 层</strong>）再跑一遍，将单 token 有效执行深度从 47 层推升至 <strong>69 层</strong>，并系统对照了三种循环与深度升级（Depth Upcycling）共五条路线：结果两项设计规律极其清晰——第一，<strong>重复顺序上，整块循环（Cycle：2..23 → 2..23）全面碾压逐层原地重复（Sequence：2, 2, 3, 3, …）</strong>，后者算力相同但验证损失降幅腰斩、DeepSWE 暴跌 16.2 个百分点；第二，<strong>共享粒度上，预训练大模型改装应「只绑占块参 98% 的路由专家，解绑其余小件」</strong>——这就是 <strong>专家绑定循环（Expert-Tied Loop）</strong>，即 <strong>MiMiMo</strong>：两程共享同一套 384 个路由专家（265.8B 参数），而注意力、路由器、共享专家、专家潜空间投影、归一化与四路残差混合参数各持一份从预训练权重初始化的独立副本，合计仅增 <strong>5.26B（+0.74%）</strong>参数；两程各自计算本程 KV，而跨解码器仅桥接与复用<strong>第二程（Pass 2）</strong>的隐状态与全局 KV（图 8、图 9）。
+            </p>
+            <div class="formula">
+              <span class="tex texd" data-tex="\begin{aligned}
+              h^{(1)} &amp;= \mathcal{B}_{2\to 23}\!\big(h_{0\to 1};\; \Theta_{\mathrm{exp}},\, \Phi^{(1)}\big), \qquad
+              h^{(2)} = \mathcal{B}_{2\to 23}\!\big(h^{(1)};\; \Theta_{\mathrm{exp}},\, \Phi^{(2)}\big) \\[4pt]
+              (K_{l}, V_{l}) &amp;= \mathrm{Bridge}_{l}\!\big(u_{s(l)}^{(2)}\big)\;\; \big(l \in \{29, 35, 41\},\; s(29)=23,\; s(35)=s(41)=11\big)
+              \end{aligned}">MiMiMo 专家绑定双程循环与跨解码器 KV 桥接公式</span>
+              <span class="fn">符号对照：块内参数被劈成两份——<span class="tex" data-tex="\Theta_{\mathrm{exp}}">Θ<sub>exp</sub></span>（22 层的 384 路由专家，265.8B，占块参 <strong>98%</strong>）两程严格共享；<span class="tex" data-tex="\Phi^{(1)}, \Phi^{(2)}">Φ<sup>(1)</sup>, Φ<sup>(2)</sup></span>（注意力、路由器、共享专家、专家潜空间投影、归一化与残差混合参数，单份仅 <strong>5.26B / +0.74%</strong>）同从预训练权重初始化后分道演化，使两程既能用不同路由与注意力分工，又被路由专家强绑定锁住防过拟合。若把 <span class="tex" data-tex="\Phi^{(2)} = \Phi^{(1)}">Φ<sup>(2)</sup>=Φ<sup>(1)</sup></span> 即退化为 Model Loop（+0%）；若把 <span class="tex" data-tex="\Theta_{\mathrm{exp}}">Θ<sub>exp</sub></span> 也复制一份独立训练即成为 Depth Upcycling（+271B / +38.2%）。</span>
+            </div>
+
+            <figure class="fig">
+              <svg viewBox="0 0 720 404" role="img" aria-label="MiMiMo 展开架构与专家绑定循环示意图：前半程 HySparse2 自解码器第 2-23 层循环两程并共享 384 路由专家，后半程跨解码器仅读第二程实现 KV Bridging 与 KV Reuse">
+                <defs>
+                  <marker id="arw-mimo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" height="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path>
+                  </marker>
+                  <marker id="arw-mimo-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" height="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--mimo)"></path>
+                  </marker>
+                  <marker id="arw-mimo-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" height="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--ds)"></path>
+                  </marker>
+                  <marker id="arw-mimo-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" height="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--glm)"></path>
+                  </marker>
+                </defs>
+
+                <!-- Panel (a) 标题 -->
+                <text x="14" y="21" font-size="12.6" font-weight="660" fill="var(--ink)">(a) MiMiMo 展开前向（HySparse2 47 物理层 → 69 次执行；跨解码器仅读 Pass 2）</text>
+
+                <!-- 阶段 0: Embeddings + L0-1 -->
+                <rect x="14" y="54" width="76" height="44" rx="7" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="52" y="73" text-anchor="middle" font-size="11.8" font-weight="600" fill="var(--ink)">词嵌入</text>
+                <text x="52" y="89" text-anchor="middle" font-size="10.2" fill="var(--muted)">+139B N-gram</text>
+                <line x1="52" y1="98" x2="52" y2="118" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arw-mimo)"></line>
+                <rect x="14" y="122" width="76" height="54" rx="7" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="52" y="143" text-anchor="middle" font-size="11.8" font-weight="600" fill="var(--ink)">L0–L1</text>
+                <text x="52" y="159" text-anchor="middle" font-size="10.4" fill="var(--muted)">SWA 512 ×2</text>
+                <text x="52" y="171" text-anchor="middle" font-size="9.6" fill="var(--muted)">L0 稠密 MLP</text>
+                <polyline points="90,149 100,149 100,68 108,68" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arw-mimo)"></polyline>
+
+                <!-- 阶段 1: Self-Decoder Pass 1 -->
+                <rect x="110" y="34" width="152" height="154" rx="9" fill="var(--mimo)" opacity="0.06"></rect>
+                <rect x="110" y="34" width="152" height="154" rx="9" fill="none" stroke="var(--mimo)" stroke-width="1.4" stroke-dasharray="4 3"></rect>
+                <text x="186" y="50" text-anchor="middle" font-size="11.4" font-weight="660" fill="var(--mimo)">Self-Decoder · Pass 1</text>
+
+                <rect x="120" y="58" width="132" height="24" rx="5" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="186" y="74" text-anchor="middle" font-size="11.2" fill="var(--ink)">L2–10 · SWA 512 ×9</text>
+                <rect x="120" y="88" width="132" height="24" rx="5" fill="var(--kimi)" opacity="0.16"></rect>
+                <rect x="120" y="88" width="132" height="24" rx="5" fill="none" stroke="var(--kimi)" stroke-width="1.2"></rect>
+                <text x="186" y="104" text-anchor="middle" font-size="11.2" font-weight="600" fill="var(--ink)">L11 · 全局全注意力</text>
+                <rect x="120" y="118" width="132" height="24" rx="5" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="186" y="134" text-anchor="middle" font-size="11.2" fill="var(--ink)">L12–22 · SWA 512 ×11</text>
+                <rect x="120" y="148" width="132" height="24" rx="5" fill="var(--kimi)" opacity="0.16"></rect>
+                <rect x="120" y="148" width="132" height="24" rx="5" fill="none" stroke="var(--kimi)" stroke-width="1.2"></rect>
+                <text x="186" y="164" text-anchor="middle" font-size="11.2" font-weight="600" fill="var(--ink)">L23 · 全局全注意力</text>
+
+                <!-- Pass 1 L23 输出 → Pass 2 L2-10 输入 -->
+                <polyline points="252,160 272,160 272,70 284,70" fill="none" stroke="var(--mimo)" stroke-width="1.8" marker-end="url(#arw-mimo-hi)"></polyline>
+
+                <!-- 阶段 2: Self-Decoder Pass 2 -->
+                <rect x="286" y="34" width="152" height="154" rx="9" fill="var(--mimo)" opacity="0.13"></rect>
+                <rect x="286" y="34" width="152" height="154" rx="9" fill="none" stroke="var(--mimo)" stroke-width="1.8"></rect>
+                <text x="362" y="50" text-anchor="middle" font-size="11.4" font-weight="680" fill="var(--mimo)">Self-Decoder · Pass 2</text>
+
+                <rect x="296" y="58" width="132" height="24" rx="5" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="362" y="74" text-anchor="middle" font-size="11.2" fill="var(--ink)">L2–10 · SWA 512 ×9</text>
+                <rect x="296" y="88" width="132" height="24" rx="5" fill="var(--kimi)" opacity="0.22"></rect>
+                <rect x="296" y="88" width="132" height="24" rx="5" fill="none" stroke="var(--kimi)" stroke-width="1.3"></rect>
+                <text x="362" y="104" text-anchor="middle" font-size="11.2" font-weight="620" fill="var(--ink)">L11 · 全局（输入桥接）</text>
+                <rect x="296" y="118" width="132" height="24" rx="5" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="362" y="134" text-anchor="middle" font-size="11.2" fill="var(--ink)">L12–22 · SWA 512 ×11</text>
+                <rect x="296" y="148" width="132" height="24" rx="5" fill="var(--kimi)" opacity="0.22"></rect>
+                <rect x="296" y="148" width="132" height="24" rx="5" fill="none" stroke="var(--kimi)" stroke-width="1.3"></rect>
+                <text x="362" y="164" text-anchor="middle" font-size="11" font-weight="620" fill="var(--ink)">L23 · 全局（桥接+复用）</text>
+
+                <!-- 阶段 3: Cross-Decoder (L24-46) -->
+                <rect x="494" y="34" width="212" height="154" rx="9" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"></rect>
+                <text x="600" y="50" text-anchor="middle" font-size="11.4" font-weight="660" fill="var(--ink)">Cross-Decoder（不自算 KV）</text>
+
+                <!-- Row 1: L24-28 Sparse x5 -->
+                <rect x="506" y="58" width="188" height="24" rx="5" fill="var(--glm)" opacity="0.14"></rect>
+                <rect x="506" y="58" width="188" height="24" rx="5" fill="none" stroke="var(--glm)" stroke-width="1.2"></rect>
+                <text x="600" y="74" text-anchor="middle" font-size="11.2" fill="var(--ink)">L24–28 · 稀疏×5（复用 L23）</text>
+
+                <!-- Row 2: L29 Global + L30-34 Sparse -->
+                <rect x="506" y="88" width="66" height="24" rx="5" fill="var(--kimi)" opacity="0.20"></rect>
+                <rect x="506" y="88" width="66" height="24" rx="5" fill="none" stroke="var(--kimi)" stroke-width="1.2"></rect>
+                <text x="539" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">L29 全局</text>
+                <line x1="572" y1="100" x2="585" y2="100" stroke="var(--glm)" stroke-width="1.5" marker-end="url(#arw-mimo-green)"></line>
+                <rect x="588" y="88" width="106" height="24" rx="5" fill="var(--glm)" opacity="0.14"></rect>
+                <rect x="588" y="88" width="106" height="24" rx="5" fill="none" stroke="var(--glm)" stroke-width="1.2"></rect>
+                <text x="641" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">L30–34 稀疏×5</text>
+
+                <!-- Row 3: L35 Global + L36-40 Sparse -->
+                <rect x="506" y="118" width="66" height="24" rx="5" fill="var(--kimi)" opacity="0.20"></rect>
+                <rect x="506" y="118" width="66" height="24" rx="5" fill="none" stroke="var(--kimi)" stroke-width="1.2"></rect>
+                <text x="539" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">L35 全局</text>
+                <line x1="572" y1="130" x2="585" y2="130" stroke="var(--glm)" stroke-width="1.5" marker-end="url(#arw-mimo-green)"></line>
+                <rect x="588" y="118" width="106" height="24" rx="5" fill="var(--glm)" opacity="0.14"></rect>
+                <rect x="588" y="118" width="106" height="24" rx="5" fill="none" stroke="var(--glm)" stroke-width="1.2"></rect>
+                <text x="641" y="134" text-anchor="middle" font-size="11" fill="var(--ink)">L36–40 稀疏×5</text>
+
+                <!-- Row 4: L41 Global + L42-46 Sparse -->
+                <rect x="506" y="148" width="66" height="24" rx="5" fill="var(--kimi)" opacity="0.20"></rect>
+                <rect x="506" y="148" width="66" height="24" rx="5" fill="none" stroke="var(--kimi)" stroke-width="1.2"></rect>
+                <text x="539" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">L41 全局</text>
+                <line x1="572" y1="160" x2="585" y2="160" stroke="var(--glm)" stroke-width="1.5" marker-end="url(#arw-mimo-green)"></line>
+                <rect x="588" y="148" width="106" height="24" rx="5" fill="var(--glm)" opacity="0.14"></rect>
+                <rect x="588" y="148" width="106" height="24" rx="5" fill="none" stroke="var(--glm)" stroke-width="1.2"></rect>
+                <text x="641" y="164" text-anchor="middle" font-size="11" fill="var(--ink)">L42–46 稀疏×5</text>
+
+                <!-- Pass 2 → Cross-Decoder 走线（三道隔离通道 x=452, 466, 480） -->
+                <!-- 绿线 KV Reuse + 隐状态：Pass 2 L23 (y=164) → L24-28 (y=70) -->
+                <polyline points="428,164 452,164 452,70 502,70" fill="none" stroke="var(--glm)" stroke-width="1.6" marker-end="url(#arw-mimo-green)"></polyline>
+                <!-- 蓝线 KV Bridging 1：Pass 2 L23 输入 (y=152) → L29 (y=100) -->
+                <circle cx="428" cy="152" r="2.8" fill="var(--ds)"></circle>
+                <polyline points="428,152 466,152 466,100 502,100" fill="none" stroke="var(--ds)" stroke-width="1.6" marker-end="url(#arw-mimo-blue)"></polyline>
+                <!-- 蓝线 KV Bridging 2：Pass 2 L11 输入 (y=94) → L35 (y=130) & L41 (y=160) -->
+                <circle cx="428" cy="94" r="2.8" fill="var(--ds)"></circle>
+                <polyline points="428,94 480,94 480,160 502,160" fill="none" stroke="var(--ds)" stroke-width="1.6" marker-end="url(#arw-mimo-blue)"></polyline>
+                <circle cx="480" cy="130" r="2.6" fill="var(--ds)"></circle>
+                <line x1="480" y1="130" x2="502" y2="130" stroke="var(--ds)" stroke-width="1.6" marker-end="url(#arw-mimo-blue)"></line>
+
+                <!-- 图例条（Panel a 底部） -->
+                <line x1="14" y1="205" x2="36" y2="205" stroke="var(--ds)" stroke-width="1.8" marker-end="url(#arw-mimo-blue)"></line>
+                <text x="42" y="209" font-size="11.2" fill="var(--muted)"><tspan font-weight="620" fill="var(--ds)">外级 KV 桥接</tspan>（Pass 2 L11/23 输入 → 全局层 L29/35/41）</text>
+                <line x1="396" y1="205" x2="418" y2="205" stroke="var(--glm)" stroke-width="1.8" marker-end="url(#arw-mimo-green)"></line>
+                <text x="424" y="209" font-size="11.2" fill="var(--muted)"><tspan font-weight="620" fill="var(--glm)">内级 KV 复用</tspan>（每组 5 层复用下方全局 KV 与索引）</text>
+
+                <!-- 分隔虚线 -->
+                <line x1="14" y1="226" x2="706" y2="226" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"></line>
+
+                <!-- Panel (b) 单层放大：专家绑定循环 -->
+                <text x="14" y="248" font-size="12.6" font-weight="660" fill="var(--ink)">(b) 第 2–23 层单层解剖：384 路由专家双程严格绑定（占块参 98%），其余小件每程独立副本</text>
+
+                <!-- 左侧 Pass 1 独立副本 -->
+                <rect x="14" y="262" width="204" height="104" rx="8" fill="var(--mimo)" opacity="0.06"></rect>
+                <rect x="14" y="262" width="204" height="104" rx="8" fill="none" stroke="var(--mimo)" stroke-width="1.3"></rect>
+                <text x="116" y="280" text-anchor="middle" font-size="11.6" font-weight="640" fill="var(--mimo)">Pass 1 私有副本 Φ⁽¹⁾</text>
+                <rect x="24" y="289" width="184" height="28" rx="5" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="116" y="307" text-anchor="middle" font-size="11.2" fill="var(--ink)">Attention₁ + Norm₁ + mHC₁</text>
+                <rect x="24" y="325" width="184" height="28" rx="5" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+                <text x="116" y="343" text-anchor="middle" font-size="11.2" fill="var(--ink)">Router₁ + 共享专家₁（top-8）</text>
+
+                <!-- 中央共享 384 路由专家 -->
+                <rect x="248" y="262" width="224" height="104" rx="9" fill="var(--mimo)" opacity="0.14"></rect>
+                <rect x="248" y="262" width="224" height="104" rx="9" fill="none" stroke="var(--mimo)" stroke-width="2"></rect>
+                <text x="360" y="284" text-anchor="middle" font-size="12.2" font-weight="680" fill="var(--ink)">384 个路由专家（单套共享）</text>
+                <text x="360" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="var(--mimo)">265.8B · 占第 2–23 层参数 98%</text>
+                <!-- 专家格阵示意 -->
+                <g transform="translate(263,314)">
+                  <rect x="0" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)" opacity="0.28"></rect>
+                  <rect x="18" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)"></rect>
+                  <rect x="36" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)" opacity="0.28"></rect>
+                  <rect x="54" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)"></rect>
+                  <rect x="72" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)" opacity="0.28"></rect>
+                  <rect x="90" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)"></rect>
+                  <rect x="108" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)" opacity="0.28"></rect>
+                  <rect x="126" y="0" width="14" height="14" rx="2.5" fill="var(--qwen)"></rect>
+                  <rect x="144" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)" opacity="0.28"></rect>
+                  <rect x="162" y="0" width="14" height="14" rx="2.5" fill="var(--qwen)"></rect>
+                  <rect x="180" y="0" width="14" height="14" rx="2.5" fill="var(--mimo)" opacity="0.28"></rect>
+                </g>
+                <text x="360" y="352" text-anchor="middle" font-size="10.6" fill="var(--muted)">两程可路由至不同专家子集，但权重严格同一份</text>
+
+                <!-- 右侧 Pass 2 独立副本 -->
+                <rect x="502" y="262" width="204" height="104" rx="8" fill="var(--qwen)" opacity="0.09"></rect>
+                <rect x="502" y="262" width="204" height="104" rx="8" fill="none" stroke="var(--qwen)" stroke-width="1.5"></rect>
+                <text x="604" y="280" text-anchor="middle" font-size="11.6" font-weight="640" fill="var(--qwen)">Pass 2 独立副本 Φ⁽²⁾</text>
+                <rect x="512" y="289" width="184" height="28" rx="5" fill="var(--surface)" stroke="var(--qwen)" stroke-opacity="0.6"></rect>
+                <text x="604" y="307" text-anchor="middle" font-size="11.2" fill="var(--ink)">Attention₂ + Norm₂ + mHC₂</text>
+                <rect x="512" y="325" width="184" height="28" rx="5" fill="var(--surface)" stroke="var(--qwen)" stroke-opacity="0.6"></rect>
+                <text x="604" y="343" text-anchor="middle" font-size="11.2" fill="var(--ink)">Router₂ + 共享专家₂（top-8）</text>
+
+                <!-- 左右路由接入中央专家的箭头 -->
+                <line x1="218" y1="339" x2="244" y2="339" stroke="var(--mimo)" stroke-width="1.7" marker-end="url(#arw-mimo-hi)"></line>
+                <line x1="502" y1="339" x2="476" y2="339" stroke="var(--qwen)" stroke-width="1.7" marker-end="url(#arw-mimo)"></line>
+
+                <text x="360" y="390" text-anchor="middle" font-size="12" fill="var(--muted)">22 层非专家额外副本合计仅 +5.26B（+0.74% 总参）；Prefill 跑完两程自解码器即可提前退出，跳过全部跨解码器层</text>
+              </svg>
+              <figcaption>图 8 · MiMiMo 展开架构与专家绑定循环。(a) HySparse2 两级 KV 共享：跨解码器不自算 KV，仅桥接并复用自解码器第二程的第 11、23 层；(b) 循环块单层解剖：占块参 98% 的 384 个路由专家严格绑定，注意力、路由器、共享专家与归一化每程各持一份预训练初始化副本。</figcaption>
+            </figure>
+
+            <figure class="fig">
+              <svg viewBox="0 0 720 326" role="img" aria-label="五种深度扩展方案执行顺序与权重绑定对照图：Vanilla、Layer Loop、Model Loop、Expert-Tied Loop MiMiMo 与 Depth Upcycling">
+                <!-- 行 1: Vanilla -->
+                <text x="14" y="28" font-size="12.6" font-weight="640" fill="var(--ink)">Vanilla（无循环）</text>
+                <text x="14" y="45" font-size="11.2" fill="var(--muted)">47 层执行 · +0% 参数</text>
+                <g transform="translate(192,12)">
+                  <rect x="0" y="6" width="44" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="22" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L0–1</text>
+                  <!-- L2, L3, ..., L23 -->
+                  <g transform="translate(52,6)">
+                    <rect x="0" y="0" width="38" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="38" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="38" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="19" y="25" text-anchor="middle" font-size="10.6" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <g transform="translate(95,6)">
+                    <rect x="0" y="0" width="38" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="38" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="38" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="19" y="25" text-anchor="middle" font-size="10.6" font-weight="600" fill="var(--ink)">L3</text>
+                  </g>
+                  <text x="148" y="27" text-anchor="middle" font-size="13" fill="var(--muted)">…</text>
+                  <g transform="translate(162,6)">
+                    <rect x="0" y="0" width="38" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="38" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="38" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="19" y="25" text-anchor="middle" font-size="10.6" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <rect x="208" y="6" width="58" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="237" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L24–46</text>
+                </g>
+                <text x="706" y="34" text-anchor="end" font-size="11.4" fill="var(--muted)">DeepSWE 23.0%</text>
+
+                <!-- 行 2: Layer Loop -->
+                <text x="14" y="82" font-size="12.6" font-weight="640" fill="var(--ink)">Layer Loop（逐层原地）</text>
+                <text x="14" y="99" font-size="11.2" fill="var(--muted)">69 层执行 · +0% · Sequence</text>
+                <g transform="translate(192,66)">
+                  <rect x="0" y="6" width="44" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="22" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L0–1</text>
+                  <!-- L2 L2 | L3 L3 ... L23 L23 -->
+                  <g transform="translate(52,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <g transform="translate(89,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <g transform="translate(132,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L3</text>
+                  </g>
+                  <g transform="translate(169,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L3</text>
+                  </g>
+                  <text x="219" y="27" text-anchor="middle" font-size="13" fill="var(--muted)">…</text>
+                  <g transform="translate(234,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <g transform="translate(271,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <rect x="313" y="6" width="58" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="342" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L24–46</text>
+                </g>
+                <text x="706" y="88" text-anchor="end" font-size="11.4" fill="var(--muted)">22.7%（67B 停训）</text>
+
+                <!-- 行 3: Model Loop -->
+                <text x="14" y="136" font-size="12.6" font-weight="640" fill="var(--ink)">Model Loop（整块全绑）</text>
+                <text x="14" y="153" font-size="11.2" fill="var(--muted)">69 层执行 · +0% · Cycle</text>
+                <g transform="translate(192,120)">
+                  <rect x="0" y="6" width="44" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="22" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L0–1</text>
+                  <!-- Pass 1 -->
+                  <g transform="translate(52,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <text x="98" y="27" text-anchor="middle" font-size="12.5" fill="var(--muted)">…</text>
+                  <g transform="translate(109,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <text x="155" y="26" text-anchor="middle" font-size="11" fill="var(--muted)">→</text>
+                  <!-- Pass 2: all orange -->
+                  <g transform="translate(167,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <text x="213" y="27" text-anchor="middle" font-size="12.5" fill="var(--muted)">…</text>
+                  <g transform="translate(224,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <rect x="266" y="6" width="58" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="295" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L24–46</text>
+                </g>
+                <text x="706" y="142" text-anchor="end" font-size="11.4" fill="var(--muted)">DeepSWE 37.2%</text>
+
+                <!-- 行 4: Expert-Tied Loop (MiMiMo) 高亮框 -->
+                <rect x="8" y="168" width="704" height="50" rx="8" fill="var(--mimo)" opacity="0.08"></rect>
+                <rect x="8" y="168" width="704" height="50" rx="8" fill="none" stroke="var(--mimo)" stroke-width="1.6"></rect>
+                <text x="16" y="189" font-size="12.6" font-weight="700" fill="var(--mimo)">Expert-Tied · MiMiMo</text>
+                <text x="16" y="206" font-size="11.2" font-weight="580" fill="var(--ink)">69 层 · +0.74%（仅绑专家）</text>
+                <g transform="translate(192,171)">
+                  <rect x="0" y="6" width="44" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="22" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L0–1</text>
+                  <!-- Pass 1: orange top + orange bottom -->
+                  <g transform="translate(52,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <text x="98" y="27" text-anchor="middle" font-size="12.5" fill="var(--muted)">…</text>
+                  <g transform="translate(109,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <text x="155" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mimo)">→</text>
+                  <!-- Pass 2: PURPLE top (independent non-expert) + ORANGE bottom (shared experts!) -->
+                  <g transform="translate(167,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--qwen)" opacity="0.62"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <line x1="0" y1="10" x2="34" y2="10" stroke="var(--qwen)" stroke-width="0.9"></line>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)" stroke-width="1.3"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="640" fill="var(--ink)">L2</text>
+                  </g>
+                  <text x="213" y="27" text-anchor="middle" font-size="12.5" fill="var(--muted)">…</text>
+                  <g transform="translate(224,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--qwen)" opacity="0.62"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <line x1="0" y1="10" x2="34" y2="10" stroke="var(--qwen)" stroke-width="0.9"></line>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)" stroke-width="1.3"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="640" fill="var(--ink)">L23</text>
+                  </g>
+                  <rect x="266" y="6" width="58" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="295" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L24–46</text>
+                </g>
+                <text x="704" y="191" text-anchor="end" font-size="11.6" font-weight="700" fill="var(--mimo)">44.0% · 最低 Loss</text>
+                <text x="704" y="207" text-anchor="end" font-size="10.4" fill="var(--ink)">Token 省 11%–36%</text>
+
+                <!-- 行 5: Depth Upcycling -->
+                <text x="14" y="242" font-size="12.6" font-weight="640" fill="var(--ink)">Depth Upcycling</text>
+                <text x="14" y="259" font-size="11.2" fill="var(--muted)">69 层 · +38.2%（全独立）</text>
+                <g transform="translate(192,226)">
+                  <rect x="0" y="6" width="44" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="22" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L0–1</text>
+                  <!-- Pass 1 -->
+                  <g transform="translate(52,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <text x="98" y="27" text-anchor="middle" font-size="12.5" fill="var(--muted)">…</text>
+                  <g transform="translate(109,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--mimo)" opacity="0.45"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--mimo)" opacity="0.22"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--mimo)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <text x="155" y="26" text-anchor="middle" font-size="11" fill="var(--muted)">→</text>
+                  <!-- Pass 2: all purple -->
+                  <g transform="translate(167,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--qwen)" opacity="0.62"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--qwen)" opacity="0.26"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--qwen)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--ink)">L2</text>
+                  </g>
+                  <text x="213" y="27" text-anchor="middle" font-size="12.5" fill="var(--muted)">…</text>
+                  <g transform="translate(224,6)">
+                    <rect x="0" y="0" width="34" height="10" fill="var(--qwen)" opacity="0.62"></rect>
+                    <rect x="0" y="10" width="34" height="22" fill="var(--qwen)" opacity="0.26"></rect>
+                    <rect x="0" y="0" width="34" height="32" rx="2" fill="none" stroke="var(--qwen)"></rect>
+                    <text x="17" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">L23</text>
+                  </g>
+                  <rect x="266" y="6" width="58" height="32" rx="5" fill="var(--surface2)" stroke="var(--line-strong)"></rect>
+                  <text x="295" y="26" text-anchor="middle" font-size="10.8" fill="var(--muted)">L24–46</text>
+                </g>
+                <text x="706" y="246" text-anchor="end" font-size="11.4" fill="var(--muted)">45.1%（+271B · 重训过拟合）</text>
+
+                <!-- 底部双色块图例 -->
+                <line x1="14" y1="278" x2="706" y2="278" stroke="var(--line)" stroke-width="1"></line>
+                <g transform="translate(14,289)">
+                  <rect x="0" y="0" width="24" height="8" fill="var(--mimo)" opacity="0.45"></rect>
+                  <rect x="0" y="8" width="24" height="16" fill="var(--mimo)" opacity="0.22"></rect>
+                  <rect x="0" y="0" width="24" height="24" rx="3" fill="none" stroke="var(--mimo)"></rect>
+                  <text x="32" y="10" font-size="10.8" fill="var(--muted)">上条 = 注意力 / 路由器 / Norm（2%）</text>
+                  <text x="32" y="23" font-size="10.8" fill="var(--muted)">下块 = 384 路由专家（占块参 98%）</text>
+
+                  <rect x="274" y="5" width="16" height="14" rx="3" fill="var(--mimo)" opacity="0.32" stroke="var(--mimo)"></rect>
+                  <text x="296" y="16" font-size="11.2" fill="var(--ink)">同一套绑定权重（Tied）</text>
+
+                  <rect x="462" y="5" width="16" height="14" rx="3" fill="var(--qwen)" opacity="0.38" stroke="var(--qwen)"></rect>
+                  <text x="484" y="16" font-size="11.2" fill="var(--ink)">第二程独立副本（Untied）</text>
+                </g>
+              </svg>
+              <figcaption>图 9 · 五种深度扩展方案对照。将每层拆成「2% 非专家小件（上条）+ 98% 路由专家（下块）」后，MiMiMo 的取舍一目了然：整块循环（Cycle）胜过原地重复（Sequence），只绑定路由专家则以 Depth Upcycling 1/50 的新增参数同时锁定泛化收益与结构自正则化。</figcaption>
+            </figure>
+
+            <div class="pseudo f-mimo">
+              <div class="pseudo-head"><span class="pseudo-badge">算法 22</span><span class="pseudo-title">MiMiMo 前向：HySparse2 两级 KV 共享与专家绑定双程循环</span><span class="pseudo-tag">MiMiMo · 循环与稀疏架构</span></div>
+              <div class="pseudo-io">
+                <span><strong>底座</strong> 47 层 HySparse2（708.9B / ~24B 激活，384 选 8 + 1 共享，4 路 mHC，139B N-gram）</span>
+                <span><strong>循环区</strong> 自解码器第 2–23 层 × 2 程（等效 69 层，+5.26B / +0.74% 参数）</span>
+              </div>
+              <pre><code><span class="c"># ① 入口层 0–1：词嵌入 + 哈希 N-gram 注入，跑 2 层 512 窗滑窗</span>
+h = <span class="f">Embed</span>(tokens) + <span class="f">HashNGram</span>(tokens) <span class="sh">2/3-gram</span> <span class="c"># 139B 哈希 N-gram 表，并在第 11、23 层再次注入</span>
+h = <span class="f">SWA_Block</span>(h, l=0..1, win=512) <span class="c"># 第 0 层稠密 MLP，第 1 层起为 MoE（384 选 8）</span>
+
+<span class="c"># ② 自解码器双程循环（第 2–23 层）：共享 384 路由专家 Θ_exp，解绑非专家副本 Φ⁽ᵖ⁾</span>
+<span class="k">for</span> p <span class="k">in</span> [1, 2]: <span class="c"># 两程共享 265.8B 路由专家（98%）；Attention/Router/Norm 每程独立</span>
+    <span class="k">for</span> l <span class="k">in</span> 2..23:
+        <span class="k">if</span> p == 2 <span class="k">and</span> l ∈ {11, 23}:
+            <span class="tex" data-tex="u_l^{(2)} = h">u<sub>l</sub><sup>(2)</sup> = h</span> <span class="c"># ▸ 记录 Pass 2 第 11、23 层输入，供跨解码器外级 KV 桥接</span>
+        attn = <span class="f">GlobalAttn</span>(h, <span class="tex" data-tex="\Phi_l^{(p)}">Φ<sub>l</sub><sup>(p)</sup></span>) <span class="k">if</span> l ∈ {11, 23} <span class="k">else</span> <span class="f">SWA_512</span>(h, <span class="tex" data-tex="\Phi_l^{(p)}">Φ<sub>l</sub><sup>(p)</sup></span>) <span class="c"># 每程各自算 KV；20/22 层为 512 滑窗，显存封顶</span>
+        h = <span class="f">mHC_Mix</span>(h, attn, <span class="tex" data-tex="\Phi_l^{(p)}">Φ<sub>l</sub><sup>(p)</sup></span>) <span class="c"># 四路超连接残差聚合</span>
+        idx = <span class="f">TopK_Router</span>(h, <span class="tex" data-tex="\Phi_l^{(p)}">Φ<sub>l</sub><sup>(p)</sup></span>, k=8) <span class="c"># ▸ Pass 1 / Pass 2 独立路由，可动态挑不同专家子集</span>
+        h = h + <span class="f">RoutedMoE</span>(h, <span class="tex" data-tex="\Theta_{\mathrm{exp},l}[\mathrm{idx}]">Θ<sub>exp,l</sub>[idx]</span>) + <span class="f">SharedFFN</span>(h, <span class="tex" data-tex="\Phi_l^{(p)}">Φ<sub>l</sub><sup>(p)</sup></span>) <span class="c"># ▸ 强制回流同一套绑定专家权重，形成结构自正则化</span>
+<span class="k">if</span> prefill_only: <span class="k">return</span> <span class="f">CacheFrom</span>(<span class="tex" data-tex="u_{11}^{(2)},\, u_{23}^{(2)}">u<sub>11</sub><sup>(2)</sup>, u<sub>23</sub><sup>(2)</sup></span>) <span class="c"># ▸ Prefill 提前退出：跨解码器 KV 原料已齐，跳过第 24–46 层</span>
+
+<span class="c"># ③ 跨解码器（第 24–46 层）：零自算 KV，仅读 Pass 2，叠「KV 桥接 + KV 复用」</span>
+<span class="tex" data-tex="\mathrm{KV}_{\mathrm{cur}},\, \mathrm{sel}_{\mathrm{cur}}">KV<sub>cur</sub>, sel<sub>cur</sub></span> = Pass 2 第 23 层全局 KV 与稀疏选中索引
+<span class="k">for</span> l <span class="k">in</span> 24..46:
+    <span class="k">if</span> l ∈ {29, 35, 41}:
+        src = <span class="tex" data-tex="u_{23}^{(2)}">u<sub>23</sub><sup>(2)</sup></span> <span class="k">if</span> l == 29 <span class="k">else</span> <span class="tex" data-tex="u_{11}^{(2)}">u<sub>11</sub><sup>(2)</sup></span> <span class="c"># 外级 KV 桥接：L29 桥接 L23 输入，L35/41 桥接 L11 输入</span>
+        <span class="tex" data-tex="\mathrm{KV}_{\mathrm{cur}},\, \mathrm{sel}_{\mathrm{cur}}">KV<sub>cur</sub>, sel<sub>cur</sub></span> = <span class="f">BridgeProj_and_Select</span>(src, l) <span class="c"># 由 Pass 2 原料投影全局 KV 并产出 token 级稀疏地址</span>
+        h = <span class="f">GlobalAttn_Bridge</span>(h, <span class="tex" data-tex="\mathrm{KV}_{\mathrm{cur}}">KV<sub>cur</sub></span>) + <span class="f">MoE</span>(l)
+    <span class="k">else</span>:
+        h = <span class="f">SparseAttn_Reuse</span>(h, <span class="tex" data-tex="\mathrm{KV}_{\mathrm{cur}}[\mathrm{sel}_{\mathrm{cur}}]">KV<sub>cur</sub>[sel<sub>cur</sub>]</span>) + <span class="f">MoE</span>(l) <span class="c"># ▸ 内级 KV 复用：每组 5 稀疏层直接复用下方全局层 KV 与选定 token</span></code></pre>
+              <div class="pseudo-vars">
+                <div class="pv-head">符号速查</div>
+                <div class="pv-grid">
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\Theta_{\mathrm{exp},l}">Θ<sub>exp,l</sub></span></span><span class="pv-desc">第 <span class="tex" data-tex="l">l</span> 层 384 个路由专家权重，两程严格共享（22 层合计 265.8B，占块参 98%）</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\Phi_l^{(p)}">Φ<sub>l</sub><sup>(p)</sup></span></span><span class="pv-desc">第 <span class="tex" data-tex="p \in \{1,2\}">p∈{1,2}</span> 程的独立非专家参数（Attention、Router、共享专家、潜空间投影、Norm、mHC，增 +5.26B / +0.74%）</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="u_{11}^{(2)},\, u_{23}^{(2)}">u<sub>11</sub><sup>(2)</sup>, u<sub>23</sub><sup>(2)</sup></span></span><span class="pv-desc">自解码器第二程第 11、23 层的输入隐状态，跨解码器 3 个全局层仅据此做 KV 桥接</span></div>
+                  <div class="pv-item"><span class="pv-sym"><span class="tex" data-tex="\mathrm{KV}_{\mathrm{cur}},\, \mathrm{sel}_{\mathrm{cur}}">KV<sub>cur</sub>, sel<sub>cur</sub></span></span><span class="pv-desc">最近下方全局层产出的 KV 与 token 级稀疏选中下标（强制并入近邻滑窗），供上方 5 层直接复用</span></div>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              在 700B 长程 Agent SFT（87B token）与 12 层 24.1B 重度重复训练（162B token，85% 来自重复阅读 6.9 轮的高质语料）两套受控实验下，论文提炼出循环深度在旗舰尺度上的<strong>三笔硬收益</strong>（以下均为原论文受控实验数据）：
+            </p>
+            <ul>
+              <li><strong>参数效率（1/50 新增参数追平深度升级）</strong>：87B SFT 后，MiMiMo（+0.74% / 5.26B）在全部五组模型中取得<strong>最低验证损失（0.571）与最低分布外留出损失（1.699）</strong>，微幅胜过参数暴增 50 倍的 Depth Upcycling（+38.2% / 271B，0.573 / 1.702），并在三大 Agent 基准上全面打平后者（DeepSWE 44.0% vs 45.1%、AutomationBench 44.3% vs 44.8%、内部特性需求基准 49.7% vs 47.2%）。需要留意边界条件：在<strong>从零随机初始化</strong>（24.1B 模型）时，因两程独立非专家权重缺乏对齐起点，全共享的 Model Loop 反而比 Expert-Tied 略优（重复源验证损失低 0.016）——「只绑专家、解绑小件」特化于<strong>预训练基座续训改装</strong>。</li>
+              <li><strong>结构自正则化（靠权重绑定，而非单纯堆深）</strong>：稀缺 Agent 轨迹常需训练高达 8 轮（50B token 后批内 92% 为重复样本）。46B token 后，MiMiMo 的训练损失反超并最终<strong>高于 Vanilla +0.014</strong>（0.347 vs 0.333），验证损失却<strong>低 0.072（−11%）</strong>、留出损失低 0.057（−3.2%），且增益随重复次数单调扩大（8 轮来源验证降幅 0.105，1 轮来源仅 0.030；而在无重复 1 轮 SFT 对照中，循环的训练损失全程低于 Vanilla）。重度训练实验进一步把「深度」与「共享」拆开验证：24.1B 续训中 Depth Upcycling（+53% 参数）把训练损失压低 0.092，验证损失却严重过拟合<strong>反超 Vanilla +0.020</strong>，而 MiMiMo 稳守 <strong>−0.060</strong>；从零 18 层模型更是过拟合至 <strong>+0.106</strong>，三组循环仍全线低于 Vanilla 0.020–0.053。测量 Upcycling 两份路由专家的相对权重漂移 <span class="tex" data-tex="\|W_1 - W_2\|_F / \|W_2\|_F">‖W₁−W₂‖/‖W₂‖</span> 给出直接机理解释：87B SFT 结束时漂移仅 <strong>5.2%</strong>（两份权重仍近乎绑定），而 162B 重度续训漂移飙至 <strong>79%</strong> 时过拟合立刻爆发——真正起到结构正则化作用的是跨程权重绑定本身。</li>
+              <li><strong>Token 效率（潜空间深度直接替代外部冗长尝试）</strong>：相比 Vanilla，MiMiMo 在三项 Agent 基准上通过率暴涨 <strong>+8.5 至 +20.9 个百分点</strong>，同时单次 rollout 生成 token 数（含推理链）反降 <strong>11%–36%</strong>——DeepSWE 从 122K 压至 <strong>83K（−32%）</strong>、模型请求轮次从 185 降至 <strong>123（少约 1/3）</strong>；AutomationBench 从 8.8K 降至 <strong>7.8K（−11%）</strong>；内部代码基准从 77K 压至 <strong>49K（−36%）</strong>、请求轮次从 103 降至 <strong>66</strong>。即便严格限定在<strong>两模型均成功解出的同一批题目</strong>上（DeepSWE 47 题 / AutomationBench 170 题 / 内部 98 题），MiMiMo 的通过轨迹依然少生成 <strong>32% / 14% / 38%</strong> 的 token，说明循环深度实打实转化成了更果断的步内决策，而非「少陷入死循环」的统计假象。</li>
+            </ul>
+            <div class="tblwrap">
+              <table>
+                <thead><tr><th>700B SFT 受控模型（87B token）</th><th>层执行</th><th>新增参数</th><th>训练 / 验证 / 留出 Loss</th><th>DeepSWE</th><th>AutomationBench</th><th>内部基准</th><th>DeepSWE 均耗（Tok / 轮次）</th></tr></thead>
+                <tbody>
+                  <tr><th>Vanilla（HySparse2 基线）</th><td class="num">47</td><td class="num">+0%</td><td class="num">0.333 / 0.643 / 1.756</td><td class="num">23.0%</td><td class="num">35.8%</td><td class="num">40.5%</td><td class="num">122K / 185 轮</td></tr>
+                  <tr><th>Layer Loop（逐层原地，67B 停）</th><td class="num">69</td><td class="num">+0%</td><td class="num">0.377 / 0.587 / 1.738</td><td class="num">22.7%</td><td class="num">38.0%</td><td class="num">43.0%</td><td class="num">—</td></tr>
+                  <tr><th>Model Loop（整块全共享）</th><td class="num">69</td><td class="num">+0%</td><td class="num">0.350 / 0.582 / 1.710</td><td class="num">37.2%</td><td class="num">40.5%</td><td class="num">48.2%</td><td class="num">—</td></tr>
+                  <tr><th><strong>MiMiMo（Expert-Tied Loop）</strong></th><td class="num"><strong>69</strong></td><td class="num"><strong>+0.74% (5.26B)</strong></td><td class="num"><strong>0.347 / 0.571 / 1.699</strong></td><td class="num"><strong>44.0%</strong></td><td class="num"><strong>44.3%</strong></td><td class="num"><strong>49.7%</strong></td><td class="num"><strong>83K（−32%）/ 123 轮</strong></td></tr>
+                  <tr><th>Depth Upcycling（深度升级）</th><td class="num">69</td><td class="num">+38.2% (271B)</td><td class="num">0.330 / 0.573 / 1.702</td><td class="num">45.1%</td><td class="num">44.8%</td><td class="num">47.2%</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">
+              <strong>横向对照 GLM-5.4 Loop 与算力代价账本：</strong>2026 年 11–12 月，智谱 <a href="#glm-loop">GLM-5.4</a> 与小米 MiMiMo 先后在 700B+ 尺度交出循环方案，但落刀迥异——GLM-5.4 在传统 Decoder-only 中段 28 层做<strong>全共享 + Damp Gate</strong>，次轮复用首轮全局稀疏 KV 控显存；MiMiMo 则把循环押在 <strong>HySparse2 自解码器 22 层</strong>（其中 20 层本就是 512 窗滑窗，两程独立算 KV 显存依然封顶），并发现<strong>解绑 2% 非专家小件 + 绑定 98% 路由专家</strong>在预训练改装上比全共享高出 6.8 个百分点（DeepSWE 44.0% vs 37.2%）。代价同样直观：单步前向层执行增至 69/47 ≈ <strong>1.5×</strong>（同卡训练单步实测约 <strong>1.7×</strong>）；但因为长程 Agent 单次 rollout 节省 11%–36% 生成 token 与约 1/3 交互轮次，任务级端到端推理账本反而具备打平乃至反超的空间。
+            </p>
+
             <div class="key">
               <div class="kt">本章要点</div>
-              <p>MiMo 是极具参考价值的务实样本：滑窗扛长度、R3 保 MoE 训推一致、MOPD 在策略合并多科教师，不赌单点炫技，只算全链路性价比。其 V3 预告转向学习型稀疏注意力，也标志着滑窗派正开始向「按需全局」收敛。</p>
+              <p>MiMo 是极具参考价值的务实样本：早期以极端滑窗扛长度、R3 保 MoE 训推一致、MOPD 在策略合并多科教师，不赌单点炫技、只算全链路性价比；2026 年末的 <strong>HySparse2 + MiMiMo</strong> 则进一步交出了 700B 级循环语言模型的硬核对照证据——用 +0.74% 非专家参数撬动整块双程深度，把稀缺 Agent 数据的抗过拟合能力与输出 token 压缩同时写进架构结构。</p>
             </div>
           </section>
 
@@ -2687,7 +3190,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
               <span class="fn">训练期索引分支与主干解耦（detach），用 KL 散度把每个索引头对齐到其对应 8 个主查询头的平均注意力分布；1M 扩展采用 YaRN 频率重标，因每步读取预算恒定为 2,048 token 而刻意省略 YaRN 注意力温度缩放。</span>
             </div>
             <div class="pseudo f-mm">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 22</span><span class="pseudo-title">MSA2：128:1 共享 KV、4× 压缩索引与提前两层 Lookahead</span><span class="pseudo-tag">MiniMax-M4 · 稀疏注意力</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 23</span><span class="pseudo-title">MSA2：128:1 共享 KV、4× 压缩索引与提前两层 Lookahead</span><span class="pseudo-tag">MiniMax-M4 · 稀疏注意力</span></div>
               <div class="pseudo-io">
                 <span><strong>构型</strong> 全 68 层 MSA2：<span class="tex" data-tex="H_q = 128,\; H_{kv} = 1,\; d_h = 256">128:1 MQA</span>；块长 <span class="tex" data-tex="B_k = 16">16</span>，选 <span class="tex" data-tex="k = 128">128</span> 块（2,048 tok）</span>
                 <span><strong>硬件对齐</strong> 单块 FP8 共享 KV 恰好 4 KiB（1 SSD 页）；推理索引零 <code>exp</code></span>
@@ -2722,7 +3225,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
 
             <h3 id="mm-mflashkv">核心创新二：MFlashKV 与国产异构算力协同——把 1M 历史搬进 SSD、推至功耗墙</h3>
             <p>
-              当 2.74T 权重本身吃掉大量显存，再叠加国产加速卡偏紧的 HBM 规格（据 M4 报告：华为昇腾 950DT HBM 容量 144 GB、带宽 4 TB/s，约为 GB300 的 0.50×；FP4 峰值 2 PF，约为 GB300 的 0.13×），多并发 1M 长程 Agent 请求根本塞不进 HBM。<strong>MFlashKV</strong> 给出了软硬件一体的解法：<strong>全量历史 KV 直接驻留本地或远端 SSD，HBM 只留极小的压缩索引键、固定首/局部块与热块缓存</strong>；凭借 MSA2 提前两层的 Lookahead 窗口和 4 KiB 块页对齐，GPU 驱动的异步 I/O 引擎无需 CPU 逐条介入即可把缺失块提前拉进 HBM（图 8）。
+              当 2.74T 权重本身吃掉大量显存，再叠加国产加速卡偏紧的 HBM 规格（据 M4 报告：华为昇腾 950DT HBM 容量 144 GB、带宽 4 TB/s，约为 GB300 的 0.50×；FP4 峰值 2 PF，约为 GB300 的 0.13×），多并发 1M 长程 Agent 请求根本塞不进 HBM。<strong>MFlashKV</strong> 给出了软硬件一体的解法：<strong>全量历史 KV 直接驻留本地或远端 SSD，HBM 只留极小的压缩索引键、固定首/局部块与热块缓存</strong>；凭借 MSA2 提前两层的 Lookahead 窗口和 4 KiB 块页对齐，GPU 驱动的异步 I/O 引擎无需 CPU 逐条介入即可把缺失块提前拉进 HBM（图 10）。
             </p>
             <figure class="fig">
               <svg viewBox="0 0 720 286" role="img" aria-label="MSA2 提前两层 Lookahead 与 MFlashKV 4 KiB SSD 异步预取流水线：第 n-2 层提前选块并提交异步 SSD 读取，与中间计算完全重叠，第 n 层零等待消费">
@@ -2790,10 +3293,10 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
 
                 <text x="360" y="270" text-anchor="middle" font-size="12.6" fill="var(--muted)">靠算法层提前两层暴露地址，把 SSD 百微秒级访存隐藏进两个 MoE 块与一个注意力块的计算间隙</text>
               </svg>
-              <figcaption>图 8 · MiniMax-M4 的 MSA2 提前两层 Lookahead 与 MFlashKV 异步卸载流水线。通过把逻辑块尺寸精确钉在 4 KiB SSD 页、把选块前移两层，外存 I/O 被彻底移出解码关键路径。</figcaption>
+              <figcaption>图 10 · MiniMax-M4 的 MSA2 提前两层 Lookahead 与 MFlashKV 异步卸载流水线。通过把逻辑块尺寸精确钉在 4 KiB SSD 页、把选块前移两层，外存 I/O 被彻底移出解码关键路径。</figcaption>
             </figure>
             <div class="pseudo f-mm">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 23</span><span class="pseudo-title">MFlashKV：提前两层异步预取与 4 KiB 页对齐 SSD 卸载</span><span class="pseudo-tag">MiniMax-M4 · 存储协同</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 24</span><span class="pseudo-title">MFlashKV：提前两层异步预取与 4 KiB 页对齐 SSD 卸载</span><span class="pseudo-tag">MiniMax-M4 · 存储协同</span></div>
               <div class="pseudo-io">
                 <span><strong>介质分工</strong> 全量历史 KV 存本地/远端 SSD；HBM 仅驻压缩索引 + 固定首/局部块 + 热块槽</span>
                 <span><strong>页粒度</strong> 每 16-token FP8 共享 KV 块恰好 4 KiB，零读放大</span>
@@ -2845,7 +3348,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
               <span class="fn">将 CISPO 中的任务优势 <span class="tex" data-tex="\hat{A}_{i,t}">Â<sub>i,t</sub></span> 直接替换为经双向裁剪的领域专家—学生逐 token 对数概率差 <span class="tex" data-tex="A_t^{(d)}">A<sub>t</sub><sup>(d)</sup></span>，即得 M4 的 MOPD 蒸馏目标——同一套 Forge 引擎无缝贯通 28 专家 RL 与合流蒸馏。</span>
             </div>
             <div class="pseudo f-mm">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 24</span><span class="pseudo-title">CISPO 策略优化与 28 专家分阶段视界扩展 MOPD</span><span class="pseudo-tag">MiniMax-M4 · 后训练</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 25</span><span class="pseudo-title">CISPO 策略优化与 28 专家分阶段视界扩展 MOPD</span><span class="pseudo-tag">MiniMax-M4 · 后训练</span></div>
               <div class="pseudo-io">
                 <span><strong>规模</strong> 28 个领域专精 RL 专家（7+ 垂直领域）合流为单一 2.74T 学生 <span class="tex" data-tex="\pi_{\theta}">π<sub>θ</sub></span></span>
                 <span><strong>引擎</strong> Forge 异步 RL 框架（Tree-MSA 前缀树训练 + DSpark 加速 rollout）</span>
@@ -2919,7 +3422,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
                   <text x="192" y="298" fill="var(--muted)">14.8T · 每万亿 token 仅 18 万 H800 小时</text>
                 </g>
               </svg>
-              <figcaption>图 9 · 公开披露预训练 token 量的代表作对照。Qwen 胜在工业化数据工厂；DeepSeek-V3 用量最低却给出了最低的单位训练账单（后续 V4.1-Flash 多模态预训练已升至 45T；MiniMax 各代报告未披露确切预训练总 token 数，故未列入条形图）。</figcaption>
+              <figcaption>图 11 · 公开披露预训练 token 量的代表作对照。Qwen 胜在工业化数据工厂；DeepSeek-V3 用量最低却给出了最低的单位训练账单（后续 V4.1-Flash 多模态预训练已升至 45T；MiniMax 各代报告未披露确切预训练总 token 数，故未列入条形图）。</figcaption>
             </figure>
 
             <h3>表一：代表作一代对照（2024 年末 – 2025 年）</h3>
@@ -2942,15 +3445,15 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
             <h3>表二：2026 年最新一代旗舰站位（截至 2026 年 12 月）</h3>
             <div class="tblwrap">
               <table>
-                <thead><tr><th>维度</th><th>DeepSeek V4.1-Flash</th><th>Kimi K3.1 Pro</th><th>GLM-5.3 / 5.3-Flash</th><th>Qwen4-Max</th><th>MiMo-V2.5-Pro / V2.6</th><th>MiniMax-M4</th></tr></thead>
+                <thead><tr><th>维度</th><th>DeepSeek V4.1-Flash</th><th>Kimi K3.1 Pro</th><th>GLM-5.3 / 5.3-Flash</th><th>Qwen4-Max</th><th>MiMo-V2.5-Pro / MiMiMo</th><th>MiniMax-M4</th></tr></thead>
                 <tbody>
-                  <tr><th>发布时间</th><td class="num">2026 年 9 月</td><td class="num">2026 年 10 月</td><td class="num">2026 年 8 月（5.4 于 11 月）</td><td class="num">2026 年 11 月</td><td class="num">2026 年 4 / 9 月</td><td class="num">2026 年 12 月</td></tr>
-                  <tr><th>总参 / 激活</th><td>552B 主干 + 196B Engram；Prefill 8B / Decode 16B</td><td class="num">2.8T / 104B</td><td class="num">5.3: 744B/40B；Flash: 320B/18B</td><td>2.4T / 71B + 328B N-gram</td><td class="num">1.02T / 42B</td><td class="num">2.74T / 66B</td></tr>
-                  <tr><th>主干骨架</th><td><strong>CED</strong>：20 因果编码 + 20 解码</td><td>93 层 Decoder-only</td><td>5.3: 78 层（5.4 循环至 106）；Flash: 45 层</td><td>Decoder-only，3+1 层组</td><td>70 层 Decoder-only</td><td>68 层（4 稠密 + 64 MoE，384 选 4）</td></tr>
-                  <tr><th>注意力</th><td>CSA2 跨层共享 + HSI + FP4 + SWA 128</td><td>69 KDA + 24 门控 DSA（top-2048）</td><td>5.3: DSA + IndexShare；Flash: 34 KDA + 11 KPool-DSA</td><td>3 GDN + 1 QSA（4-token 块稀疏）</td><td>60 SWA（128 窗）+ 10 全注意力</td><td>全层 <strong>MSA2</strong>（128:1 共享 KV + 16-tok 块 + Lookahead）</td></tr>
-                  <tr><th>残差 / 记忆</th><td>Single-Pass mHC；196B Engram 主机内存</td><td>AttnRes 跨层回看</td><td>Flash: 四路 mHC；5.4: 中段 Loop</td><td>四路门控残差 GR；328B N-gram 主机内存</td><td>标准残差 + R3 / 冻结路由 RL</td><td>模态分离 MoE + <strong>MFlashKV</strong>（4 KiB SSD 卸载）</td></tr>
-                  <tr><th>上下文</th><td class="num">1M（原生多模态）</td><td class="num">1M（原生多模态）</td><td class="num">1M（Flash 原生多模态）</td><td class="num">1M（原生多模态，Max 闭源）</td><td class="num">1M（原生全模态）</td><td class="num">1M（原生多模态，拟开放权重）</td></tr>
-                  <tr><th>本代主变量</th><td>缓存与记忆体系重做</td><td>全局层稀疏化 + 后训练放大</td><td>5.3 纯后训练；Flash/5.4 架构</td><td>三处架构同换 + Muon</td><td>极端滑窗 + V2.6 纯 RL 放大</td><td>软硬协同 + SSD 卸载 + 28 专家 MOPD</td></tr>
+                  <tr><th>发布时间</th><td class="num">2026 年 9 月</td><td class="num">2026 年 10 月</td><td class="num">2026 年 8 月（5.4 于 11 月）</td><td class="num">2026 年 11 月</td><td class="num">V2.5/2.6: 4/9 月；MiMiMo: 12 月</td><td class="num">2026 年 12 月</td></tr>
+                  <tr><th>总参 / 激活</th><td>552B 主干 + 196B Engram；Prefill 8B / Decode 16B</td><td class="num">2.8T / 104B</td><td class="num">5.3: 744B/40B；Flash: 320B/18B</td><td>2.4T / 71B + 328B N-gram</td><td>V2.5: 1.02T/42B；MiMiMo: 708.9B/24B（含 139B N-gram）</td><td class="num">2.74T / 66B</td></tr>
+                  <tr><th>主干骨架</th><td><strong>CED</strong>：20 因果编码 + 20 解码</td><td>93 层 Decoder-only</td><td>5.3: 78 层（5.4 循环至 106）；Flash: 45 层</td><td>Decoder-only，3+1 层组</td><td>V2.5: 70 层；MiMiMo: <strong>HySparse2</strong> 47 层（自解码 2–23 循环至 69）</td><td>68 层（4 稠密 + 64 MoE，384 选 4）</td></tr>
+                  <tr><th>注意力</th><td>CSA2 跨层共享 + HSI + FP4 + SWA 128</td><td>69 KDA + 24 门控 DSA（top-2048）</td><td>5.3: DSA + IndexShare；Flash: 34 KDA + 11 KPool-DSA</td><td>3 GDN + 1 QSA（4-token 块稀疏）</td><td>V2.5: 60 SWA(128)+10 全；MiMiMo: <strong>HySparse2 两级 KV 共享</strong></td><td>全层 <strong>MSA2</strong>（128:1 共享 KV + 16-tok 块 + Lookahead）</td></tr>
+                  <tr><th>残差 / 记忆</th><td>Single-Pass mHC；196B Engram 主机内存</td><td>AttnRes 跨层回看</td><td>Flash: 四路 mHC；5.4: 中段 Loop</td><td>四路门控残差 GR；328B N-gram 主机内存</td><td>V2.5: R3/冻结路由 RL；MiMiMo: <strong>四路 mHC + 139B N-gram + 专家绑定循环</strong></td><td>模态分离 MoE + <strong>MFlashKV</strong>（4 KiB SSD 卸载）</td></tr>
+                  <tr><th>上下文</th><td class="num">1M（原生多模态）</td><td class="num">1M（原生多模态）</td><td class="num">1M（Flash 原生多模态）</td><td class="num">1M（原生多模态，Max 闭源）</td><td class="num">V2.5: 1M 全模态；MiMiMo: 256K 预训 / 512K 评测</td><td class="num">1M（原生多模态，拟开放权重）</td></tr>
+                  <tr><th>本代主变量</th><td>缓存与记忆体系重做</td><td>全局层稀疏化 + 后训练放大</td><td>5.3 纯后训练；Flash/5.4 架构</td><td>三处架构同换 + Muon</td><td>V2.6 纯 RL 放大；MiMiMo 验证 700B 专家绑定循环</td><td>软硬协同 + SSD 卸载 + 28 专家 MOPD</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2979,16 +3482,16 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
                   <tr><th>Kimi K3.1 Pro</th><td><strong>KDA × 69 层</strong>（3:1 主力）</td><td>门控 DSA × 24 层（Top-2048）</td><td>无独立滑窗（KDA 自带衰减）</td><td>无（每层自挑）</td><td>KDA 状态 + MLA 潜向量 + 索引键三态并存</td></tr>
                   <tr><th>GLM-5.3 / 5.3-Flash</th><td>5.3 无；Flash KDA × 34 层</td><td>DSA + IndexShare；Flash 为 KPool-DSA</td><td>无（Flash 的 DSA 用 NoPE）</td><td>IndexShare 仅共享选择结果</td><td>MLA 576 数/层 + 索引计算省 73%</td></tr>
                   <tr><th>Qwen4-Max</th><td><strong>GDN，3:1 主力</strong></td><td>QSA：4-token 微块，Top-512 块</td><td>无（GDN 固定状态替代）</td><td>无（每层独立块索引）</td><td>仅 1/4 层产 KV，且按块稀疏读</td></tr>
-                  <tr><th>MiMo-V2.5-Pro</th><td>无</td><td>无学习型稀疏（全局层全读）</td><td><strong>SWA × 60/70 层</strong>（窗宽 128）</td><td>无</td><td>多数层 KV 封顶，与总长度无关</td></tr>
+                  <tr><th>MiMo-V2.5 / MiMiMo</th><td>无</td><td>V2.5 无；<strong>MiMiMo 跨解码 20 稀疏层</strong>（token 级）</td><td>V2.5 SWA 128×60；MiMiMo 自解码 SWA 512×22</td><td><strong>HySparse2 两级共享</strong>（外级 KV 桥接 + 内级 KV 复用）</td><td>自解码滑窗封顶 + 跨解码零自算 KV（Prefill 提前退出）</td></tr>
                   <tr><th>MiniMax-M4</th><td>无（已由 01/M1 转向全稀疏）</td><td><strong>全 68 层 MSA2</strong>（16-tok 块，Top-128）</td><td>固定保留首块与局部块</td><td><strong>SSD 异步卸载</strong>（提前 2 层 Lookahead）</td><td>128:1 共享 KV；每块恰 4 KiB 对齐 SSD 页</td></tr>
                 </tbody>
               </table>
             </div>
             <p>
-              这张矩阵藏着两条清晰趋势：第一，纯线性注意力至今无一旗舰敢独用，Kimi 与 Qwen 保留 1/4 全局层兜底，曾经最早落地 7:1 线性混合的 MiniMax 甚至主动绕回了全层硬件对齐块稀疏；第二，稀疏派的优化重心已经从主注意力转移到<strong>索引器本身与存储介质协同</strong>——谁能把「挑位置」和「搬数据」两笔账同时打下来，谁就握有百万长度的解码吞吐优势。先看稀疏派的共同原型（算法 25），再逐家拆解变体。
+              这张矩阵藏着两条清晰趋势：第一，纯线性注意力至今无一旗舰敢独用，Kimi 与 Qwen 保留 1/4 全局层兜底，曾经最早落地 7:1 线性混合的 MiniMax 甚至主动绕回了全层硬件对齐块稀疏；第二，稀疏派的优化重心已经从主注意力转移到<strong>索引器本身与存储介质协同</strong>——谁能把「挑位置」和「搬数据」两笔账同时打下来，谁就握有百万长度的解码吞吐优势。先看稀疏派的共同原型（算法 26），再逐家拆解变体。
             </p>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 25</span><span class="pseudo-title">DSA 稀疏注意力原型（CSA2 / QSA / IndexShare 的共同前身）</span><span class="pseudo-tag">稀疏注意力 · 原型</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 26</span><span class="pseudo-title">DSA 稀疏注意力原型（CSA2 / QSA / IndexShare 的共同前身）</span><span class="pseudo-tag">稀疏注意力 · 原型</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 当前查询 <span class="tex" data-tex="q_t">q<sub>t</sub></span>、历史 token 隐状态 <span class="tex" data-tex="x_s">x<sub>s</sub></span></span>
                 <span><strong>输出</strong> 仅读 Top-2048 关键位置的稀疏注意力输出</span>
@@ -3065,7 +3568,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
                 <text x="155" y="249" text-anchor="middle" font-size="12" fill="var(--muted)">尾部仅重放末尾 ≤128 token 建 SWA 窗</text>
                 <text x="360" y="298" text-anchor="middle" font-size="13" fill="var(--muted)">历史 Prefill 工作量由 L(Nₑ + N_d) 降至约 L·Nₑ + 128·N_d，解码才跑满 40 层</text>
               </svg>
-              <figcaption>图 10 · CED 的读写分离结构：因果编码器专职「写记忆」，解码器专职「读记忆」，从根源造就 8B / 16B 的不对称激活优势。</figcaption>
+              <figcaption>图 12 · CED 的读写分离结构：因果编码器专职「写记忆」，解码器专职「读记忆」，从根源造就 8B / 16B 的不对称激活优势。</figcaption>
             </figure>
 
             <h4 id="latest-yoco">原型溯源：从 YoCo（2024）到 CED（2026）</h4>
@@ -3088,7 +3591,7 @@ Unified = <span class="f">SFT</span>(Base, <span class="tex" data-tex="D_{\mathr
               </table>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 26</span><span class="pseudo-title">YoCo：自解码器建唯一缓存，交叉解码器共读</span><span class="pseudo-tag">Microsoft × 清华 2024 · 原型</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 27</span><span class="pseudo-title">YoCo：自解码器建唯一缓存，交叉解码器共读</span><span class="pseudo-tag">Microsoft × 清华 2024 · 原型</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 序列隐状态 <span class="tex" data-tex="X">X</span>、总层数 <span class="tex" data-tex="L">L</span>（前 <span class="tex" data-tex="L/2">L/2</span> 自解码，后 <span class="tex" data-tex="L/2">L/2</span> 交叉解码）</span>
                 <span><strong>输出</strong> 末层隐状态 <span class="tex" data-tex="H_{L+1}">H<sub>L+1</sub></span> 及全网唯一共享缓存 <span class="tex" data-tex="(\hat{K}, \hat{V})">(K̂, V̂)</span></span>
@@ -3116,7 +3619,7 @@ M = X
               </div>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 27</span><span class="pseudo-title">CED 预填充与尾部 SWA 有界重放</span><span class="pseudo-tag">DeepSeek V4.1 · 编码器—解码器</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 28</span><span class="pseudo-title">CED 预填充与尾部 SWA 有界重放</span><span class="pseudo-tag">DeepSeek V4.1 · 编码器—解码器</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 提示词序列 <span class="tex" data-tex="X">X</span>（最长 1M token）</span>
                 <span><strong>存储分级</strong> 全局 KV 持久化落盘；尾部 128 窗 SWA 仅驻内存短 TTL</span>
@@ -3165,10 +3668,10 @@ M = X
               </table>
             </div>
             <p>
-              40 层主干里真正生成主 KV 的只有个位数层。同时，为解决索引器自身 <span class="tex" data-tex="O(N)">O(N)</span> 打分在 1M 长度下变慢的新瓶颈，Full 层顺手运行<strong>分层稀疏索引器（HSI）</strong>：把历史按每 8 位置分块取峰值，挑出 Top-2,048 块拼成一个固定大小（16,384 位置）的<strong>共享候选池</strong>，后续 Reindex 层只在固定池内精挑 Top-512，把索引成本也锁成常数（图 11）。最后，主 KV 缓存再叠一层 <strong>OCP MXFP4</strong> 量化（E2M1 数值 + 每 16 通道一个 E4M3 缩放因子），并纳入量化感知训练（QAT）；量化在 <strong>RoPE 之后</strong>执行、算注意力前反量化回浮点，不依赖硬件原生 FP4 矩阵乘（对精度敏感的 SWA 窗口则保 FP8）。
+              40 层主干里真正生成主 KV 的只有个位数层。同时，为解决索引器自身 <span class="tex" data-tex="O(N)">O(N)</span> 打分在 1M 长度下变慢的新瓶颈，Full 层顺手运行<strong>分层稀疏索引器（HSI）</strong>：把历史按每 8 位置分块取峰值，挑出 Top-2,048 块拼成一个固定大小（16,384 位置）的<strong>共享候选池</strong>，后续 Reindex 层只在固定池内精挑 Top-512，把索引成本也锁成常数（图 13）。最后，主 KV 缓存再叠一层 <strong>OCP MXFP4</strong> 量化（E2M1 数值 + 每 16 通道一个 E4M3 缩放因子），并纳入量化感知训练（QAT）；量化在 <strong>RoPE 之后</strong>执行、算注意力前反量化回浮点，不依赖硬件原生 FP4 矩阵乘（对精度敏感的 SWA 窗口则保 FP8）。
             </p>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 28</span><span class="pseudo-title">CSA2：Full / Reindex / Reuse 三模式跨层复用</span><span class="pseudo-tag">DeepSeek V4.1 · 跨层复用</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 29</span><span class="pseudo-title">CSA2：Full / Reindex / Reuse 三模式跨层复用</span><span class="pseudo-tag">DeepSeek V4.1 · 跨层复用</span></div>
               <div class="pseudo-io">
                 <span><strong>静态配置</strong> 每层模式 <span class="tex" data-tex="\mathrm{mode}[l] \in \{\mathrm{Full}, \mathrm{Reindex}, \mathrm{Reuse}\}">mode[l]</span></span>
                 <span><strong>共享状态</strong> <code>shared = {C, Ik, pool, sel}</code> 跨层向下传递</span>
@@ -3178,7 +3681,7 @@ M = X
     <span class="k">if</span> mode[l] == Full:
         C = <span class="f">gen_KV</span>(H) <span class="c"># 仅个位数 Full 层重新生成压缩主 KV 内容</span>
         Ik = <span class="f">proj_IK</span>(H) <span class="c"># 同步生成全历史索引键</span>
-        pool = <span class="f">HSI_coarse</span>(<span class="tex" data-tex="q_l^{I}">q<sub>l</sub><sup>I</sup></span>, Ik) <span class="sh">固定 16,384</span> <span class="c"># 粗筛出大小恒定的共享候选池（见算法 29）</span>
+        pool = <span class="f">HSI_coarse</span>(<span class="tex" data-tex="q_l^{I}">q<sub>l</sub><sup>I</sup></span>, Ik) <span class="sh">固定 16,384</span> <span class="c"># 粗筛出大小恒定的共享候选池（见算法 30）</span>
         <span class="tex" data-tex="\mathrm{sel}_l">sel<sub>l</sub></span> = <span class="f">TopK</span>(<span class="f">score</span>(<span class="tex" data-tex="q_l^{I}">q<sub>l</sub><sup>I</sup></span>, Ik), 512) <span class="sh">Top-512</span> <span class="c"># 精挑本层最终读取的 512 条压缩条目</span>
         shared = {C, Ik, pool, <span class="tex" data-tex="\mathrm{sel}_l">sel<sub>l</sub></span>} <span class="c"># 刷新共享包，供后续组内层复用</span>
     <span class="k">elif</span> mode[l] == Reindex:
@@ -3220,10 +3723,10 @@ M = X
                 <text x="637" y="120" text-anchor="middle" font-size="11.8" fill="var(--muted)">选出私有 Top-512</text>
                 <foreignObject x="10" y="156" width="700" height="34" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="figlab" style="font-size:13.2px; color:var(--muted);">把原本 <span class="tex" data-tex="O(N)">O(N)</span> 的跨层重索引成本封顶为常数；Reuse 层更进一步，连池内打分一并省去</div></foreignObject>
               </svg>
-              <figcaption>图 11 · CSA2 分层稀疏索引器（HSI）。先粗筛固定候选池、再按层精挑，防止索引计算在 1M 长度下反客为主。</figcaption>
+              <figcaption>图 13 · CSA2 分层稀疏索引器（HSI）。先粗筛固定候选池、再按层精挑，防止索引计算在 1M 长度下反客为主。</figcaption>
             </figure>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 29</span><span class="pseudo-title">HSI 分层索引与 MXFP4 KV 存储</span><span class="pseudo-tag">DeepSeek V4.1 · 索引 / 精度</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 30</span><span class="pseudo-title">HSI 分层索引与 MXFP4 KV 存储</span><span class="pseudo-tag">DeepSeek V4.1 · 索引 / 精度</span></div>
               <div class="pseudo-io">
                 <span><strong>模块 1</strong> HSI 粗筛把全历史锁进 16,384 固定池</span>
                 <span><strong>模块 2</strong> OCP MXFP4 细粒度块量化（每 16 通道共用 1 个 E4M3 缩放因子）</span>
@@ -3268,7 +3771,7 @@ M = X
                   <text x="190" y="176" fill="var(--muted)">CED + CSA2 跨层共享 + MXFP4 · 约为 V1 的 1/437（1M 仅约 0.89 GB）</text>
                 </g>
               </svg>
-              <figcaption>图 12 · DeepSeek 全局 KV 演进（对数标尺）。当 1M 上下文单请求全局 KV 压进不到 1 GB，长程 Agent 状态才真正具备大规模常驻与持久化可能。</figcaption>
+              <figcaption>图 14 · DeepSeek 全局 KV 演进（对数标尺）。当 1M 上下文单请求全局 KV 压进不到 1 GB，长程 Agent 状态才真正具备大规模常驻与持久化可能。</figcaption>
             </figure>
 
             <h4 id="latest-swa">3. SWA 有界重放：近处逐字、不落盘、用时重投影</h4>
@@ -3306,7 +3809,7 @@ M = X
               </table>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 30</span><span class="pseudo-title">SWA 有界重放：训练模拟与推理增量 / 冷启动重建</span><span class="pseudo-tag">DeepSeek V4.1 · 有界重放</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 31</span><span class="pseudo-title">SWA 有界重放：训练模拟与推理增量 / 冷启动重建</span><span class="pseudo-tag">DeepSeek V4.1 · 有界重放</span></div>
               <div class="pseudo-io">
                 <span><strong>原料</strong> 编码器写好的共享潜变量 <code>shared.C</code></span>
                 <span><strong>成本</strong> 持久存储 <span class="tex" data-tex="0">0</span>；稳态 <span class="tex" data-tex="O(L_d)">O(L<sub>d</sub>)</span> / 步，冷启动上限 <span class="tex" data-tex="O(128 \cdot L_d)">O(128·L<sub>d</sub>)</span></span>
@@ -3348,7 +3851,7 @@ M = X
               <strong>Engram</strong>（DeepSeek × 北京大学，2026 年 1 月，arXiv:2601.07372）瞄准了标准 Transformer 一个长期被忽视的结构性短板：<strong>缺少原生的静态查表原语</strong>。人类语言与代码中充斥着大量高度定型的静态模式——专有名词（如 <em>“Diana, Princess of Wales”</em>）、成语搭配、API 模板与固定公式。因为没有查表机制，标准模型每遇到一次多 token 专名，都不得不耗费前几层昂贵的注意力与 FFN 动态「拼出」这个概念——相当于用神经网络最稀缺的推理深度，一遍遍现场背诵词典。
             </p>
             <p>
-              MoE 开辟的是<strong>条件计算（Conditional Computation）</strong>的稀疏轴——按需唤醒少量算力；Engram 开辟的是与之正交的第二条稀疏轴——<strong>条件记忆（Conditional Memory）</strong>：把静态知识装进巨型嵌入表，用 <span class="tex" data-tex="O(1)">O(1)</span> 查表直接接管，将宝贵的层深度解放给真正需要逻辑推演的计算。整套机制由四步串联，我们以输入片段 <code>"… Princess of Wales"</code> 为例走通全程（图 13）：
+              MoE 开辟的是<strong>条件计算（Conditional Computation）</strong>的稀疏轴——按需唤醒少量算力；Engram 开辟的是与之正交的第二条稀疏轴——<strong>条件记忆（Conditional Memory）</strong>：把静态知识装进巨型嵌入表，用 <span class="tex" data-tex="O(1)">O(1)</span> 查表直接接管，将宝贵的层深度解放给真正需要逻辑推演的计算。整套机制由四步串联，我们以输入片段 <code>"… Princess of Wales"</code> 为例走通全程（图 15）：
             </p>
             <ol>
               <li><strong>词表规范化压缩（Tokenizer Compression）</strong>：子词分词器常因大小写或前导空格，把语义完全相同的词切进不同 ID（如 <code>" Wales"</code>、<code>"wales"</code>、<code>"WALES"</code>），导致词表知识碎片化。Engram 先经过一个固定的满射投影 <span class="tex" data-tex="P: V \to V'">P: V→V′</span>（执行 NFKC 规范化、转小写与空白折叠），把等价写法折叠为同一规范 ID。这一步直接把 128K 词表的有效规模压缩约 <strong>23%</strong>，大幅提升后续哈希表的语义密度。</li>
@@ -3430,7 +3933,7 @@ M = X
                 <text x="645" y="262" text-anchor="middle" font-size="13.2" font-weight="640" fill="var(--ink)">残差写回</text>
                 <foreignObject x="594" y="270" width="102" height="28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="figlab" style="font-size:12.4px; color:var(--ds);"><span class="tex" data-tex="\mathbf{h}_t \leftarrow \mathbf{h}_t + \mathbf{y}_t">h<sub>t</sub> += y<sub>t</sub></span></div></foreignObject>
               </svg>
-              <figcaption>图 13 · Engram 条件记忆四步流水线。上方虚线框内寻址完全确定、不依赖任何前层隐状态，因此 196B 静态表可安全卸载至主机内存并提前异步预取；下方 GPU 融合区用上下文感知门控自动屏蔽多义歧义与哈希碰撞噪声。</figcaption>
+              <figcaption>图 15 · Engram 条件记忆四步流水线。上方虚线框内寻址完全确定、不依赖任何前层隐状态，因此 196B 静态表可安全卸载至主机内存并提前异步预取；下方 GPU 融合区用上下文感知门控自动屏蔽多义歧义与哈希碰撞噪声。</figcaption>
             </figure>
             <div class="formula">
               <span class="tex texd" data-tex="\begin{aligned}
@@ -3446,7 +3949,7 @@ M = X
               落到系统侧，Engram 更是解耦总参量与显存的利器：V4.1-Flash 在第 1、14 层各挂一张表，合计 <strong>196B 参数（每表约 3.84 亿行）</strong>。由于寻址只依赖原始输入 token、与网络计算完全无关，输入一进门即可把全部地址算清并从便宜的主机内存（DRAM）异步预取——论文实测 100B 级表卸载至主机内存，端到端吞吐损失不到 <strong>3%</strong>。
             </p>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 31</span><span class="pseudo-title">Engram：规范化多头哈希预取 → 上下文门控 → 卷积写回</span><span class="pseudo-tag">DeepSeek × 北大 · 条件记忆</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 32</span><span class="pseudo-title">Engram：规范化多头哈希预取 → 上下文门控 → 卷积写回</span><span class="pseudo-tag">DeepSeek × 北大 · 条件记忆</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 原始输入序列 <span class="tex" data-tex="x_{1..T}">x<sub>1..T</sub></span>、目标层主干隐状态 <span class="tex" data-tex="\mathbf{h}_t \in \mathbb{R}^{d}">h<sub>t</sub></span></span>
                 <span><strong>表规模</strong> V4.1 挂在第 1、14 层，合计 196B 驻留主机 DRAM</span>
@@ -3490,7 +3993,7 @@ M = X
               <span class="fn">式中 <span class="tex" data-tex="\mathbb{E}[\tau(m)] = 1 + \sum_{k=1}^{m} S_k">E[τ(m)] = 1 + Σ S<sub>k</sub></span> 为验证 <span class="tex" data-tex="m">m</span> 位草稿时的期望单轮产出 token 数（含目标模型末尾附赠 1 位），<span class="tex" data-tex="\mathrm{SPS}(B(m))">SPS(B(m))</span> 为总验证负载 <span class="tex" data-tex="B(m)">B(m)</span> 下引擎的每秒步数。线上实测极具说服力：在 DeepSeek-V4 生产环境替换 MTP-1，<strong>总吞吐持平口径下，单用户生成速度提升 60%–85%</strong>（V4-Pro 口径 57%–78%），并在高交互 tok/s 档位显著外推了吞吐—延迟帕累托前沿。</span>
             </div>
             <div class="pseudo f-ds">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 32</span><span class="pseudo-title">DSpark：半自回归起草、动态置信度调度与无损验证</span><span class="pseudo-tag">DeepSeek 2026 · 投机解码</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 33</span><span class="pseudo-title">DSpark：半自回归起草、动态置信度调度与无损验证</span><span class="pseudo-tag">DeepSeek 2026 · 投机解码</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 上一已接受锚点 token <code>anchor</code>、上下文 <code>ctx</code>、起草上限 <span class="tex" data-tex="\gamma = 5">γ = 5</span></span>
                 <span><strong>输出</strong> 目标模型并行验证后接受的 <span class="tex" data-tex="1 \sim (m^* + 1)">1 ~ (m*+1)</span> 个无损 token</span>
@@ -3535,7 +4038,7 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
 
             <h3 id="latest-qwen">Qwen4-Max：GDN 记大概、QSA 按微块找原文、GR 与 N-gram 三换代</h3>
             <p>
-              Qwen4 架构先由开源预告版 Qwen3.8-Flash-Next（2026 年 8 月，48 层 = 36 GDN + 12 QSA，125B 主干 + 51B N-gram、激活 6B）完整公开，11 月量产至 <strong>Qwen4-Max</strong>（<strong>2.4T 主干 / 71B 激活 + 328B N-gram</strong>、1M 上下文、原生图文视频），总参持平 Qwen3.8-Max 而激活降约 25%，一次性替换了全局注意力、残差流与词嵌入三大组件（图 14）：
+              Qwen4 架构先由开源预告版 Qwen3.8-Flash-Next（2026 年 8 月，48 层 = 36 GDN + 12 QSA，125B 主干 + 51B N-gram、激活 6B）完整公开，11 月量产至 <strong>Qwen4-Max</strong>（<strong>2.4T 主干 / 71B 激活 + 328B N-gram</strong>、1M 上下文、原生图文视频），总参持平 Qwen3.8-Max 而激活降约 25%，一次性替换了全局注意力、残差流与词嵌入三大组件（图 16）：
             </p>
             <ul>
               <li><strong>3 GDN + 1 QSA 混合注意力</strong>：3/4 的层为 GDN 线性注意力（零 KV 缓存，见第三章算法 13），剩余 1/4 全局层由全注意力换为 <strong>QSA（Qwen Sparse Attention）</strong>。为降低索引器开销，QSA 先将历史按 <strong>4 个 token 一个微块</strong>做均值聚合（归一化并配块首 RoPE），索引器（4 头 × 128 维）只对块打分——索引成本直降 4 倍，再选 Top-512 块展开为 2,048 个 token 交给稀疏 GQA 精算。官方测得 1M 长度下 QSA 内核 Prefill 提速最高 7.6×、Decode 4.9×（厂商数据）。因相邻 QSA 层间被三层 GDN 隔开、注意力模式跨层相关性弱，QSA 刻意选择<strong>每层独立索引</strong>而不跨层共享。</li>
@@ -3547,7 +4050,7 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
               <span class="fn">微块挑选的本质是用轻微的读取冗余（块内只要 1 个 token 相关，整块 4 个一并读入）换取索引阶段 4 倍的算力与带宽削减。</span>
             </div>
             <div class="pseudo f-qwen">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 33</span><span class="pseudo-title">Qwen4（3 GDN + 1 QSA）层组调度与微块稀疏检索</span><span class="pseudo-tag">Qwen4 · 混合与稀疏注意力</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 34</span><span class="pseudo-title">Qwen4（3 GDN + 1 QSA）层组调度与微块稀疏检索</span><span class="pseudo-tag">Qwen4 · 混合与稀疏注意力</span></div>
               <div class="pseudo-io">
                 <span><strong>层组配比</strong> 每 4 层 = 3 层 GDN（零 KV 定长状态）+ 1 层 QSA（微块稀疏精查）</span>
                 <span><strong>索引粒度</strong> 每 4 个 token 封 1 块，挑 Top-512 块 = 2,048 token</span>
@@ -3612,10 +4115,10 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
                 <text x="434" y="278" font-size="12.2" fill="var(--muted)">不占 GPU 显存与单 token 矩阵乘预算</text>
                 <text x="360" y="310" text-anchor="middle" font-size="12.5" fill="var(--muted)">与 DeepSeek Engram 殊途同归：静态模式用查表买，推理算力留给主干</text>
               </svg>
-              <figcaption>图 14 · Qwen4 三项架构换代同框：3 GDN + 1 QSA 混合注意力、四路门控残差 GR 与第 2 层 N-gram 主机内存查表。</figcaption>
+              <figcaption>图 16 · Qwen4 三项架构换代同框：3 GDN + 1 QSA 混合注意力、四路门控残差 GR 与第 2 层 N-gram 主机内存查表。</figcaption>
             </figure>
             <div class="pseudo f-qwen">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 34</span><span class="pseudo-title">多路残差对比（GR vs mHC）与 N-gram 注入</span><span class="pseudo-tag">Qwen4 / DeepSeek · 残差与查表</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 35</span><span class="pseudo-title">多路残差对比（GR vs mHC）与 N-gram 注入</span><span class="pseudo-tag">Qwen4 / DeepSeek · 残差与查表</span></div>
               <div class="pseudo-io">
                 <span><strong>残差状态</strong> 四路并行流 <span class="tex" data-tex="H = [H_1, H_2, H_3, H_4] \in \mathbb{R}^{4 \times d}">H ∈ ℝ<sup>4×d</sup></span>（可存 FP8 省显存带宽）</span>
                 <span><strong>静态表</strong> Qwen4-Max 第 2 层一次性注入 328B 主机内存 N-gram 表</span>
@@ -3655,7 +4158,7 @@ S[0] = 1.0 <span class="c"># 前缀存活概率累乘初值</span>
               <strong>GLM-5.2 / 5.3</strong> 则推出保守而高效的 <strong>IndexShare</strong>：利用相邻层稀疏选择高度重合的实测规律，78 层中仅 <strong>21 层计算层</strong>（第 1、2、3、7、11、…、75 层）真正跑索引器，其余 <strong>57 层共享层</strong>直接复用最近计算层的 Top-2048 地址（主 KV 仍各自生成），跳过约 <strong>73%</strong> 索引计算。同日发布的全新基座 <strong>GLM-5.3-Flash</strong>（320B / 18B，45 层原生多模态）则集齐了 2026 年三大收敛共识：<strong>34 层 KDA + 11 层 KPool-DSA</strong>（每 4 token 池化键 + NoPE）与<strong>四路 mHC 残差</strong>。
             </p>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 35</span><span class="pseudo-title">稀疏索引三变体：门控 DSA / IndexShare / KPool-DSA</span><span class="pseudo-tag">Kimi / GLM · 稀疏索引</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 36</span><span class="pseudo-title">稀疏索引三变体：门控 DSA / IndexShare / KPool-DSA</span><span class="pseudo-tag">Kimi / GLM · 稀疏索引</span></div>
               <div class="pseudo-io">
                 <span><strong>共同目标</strong> 把稀疏注意力的「挑位置」索引成本再压低一个台阶</span>
                 <span><strong>三种抓手</strong> 索引头门控（Kimi K3.1）· 跨层共享地址（GLM-5.3）· 4-token 池化键（GLM-5.3-Flash）</span>
@@ -3682,13 +4185,17 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
                 </div>
               </div>
             </div>
+            <h3 id="latest-mimo">MiMiMo（HySparse2）：YOCO 两级 KV 共享与自解码器专家绑定循环</h3>
+            <p>
+              2026 年 12 月发布的 <strong>MiMiMo</strong>（708.9B / 24B 激活）与 DeepSeek V4.1-Flash 走上了一条高度共鸣却各有落点的状态架构路：两者同宗 YoCo，均把网络劈成「自解码器 / 因果编码器 + 跨解码器」并实现 <strong>Prefill 提前退出</strong>，且同样标配<strong>四路 mHC 残差</strong>与千亿级<strong>哈希 N-gram 静态查表</strong>（139B vs Engram 196B）。差异藏在两个取舍上：在 KV 共享上，V4.1 的 CED 从编码器末层统一批发全局 KV 并叠加 CSA2 三模式与 MXFP4；MiMiMo 的 <strong>HySparse2</strong> 则用<strong>外级 KV 桥接</strong>（仅由自解码器第 11、23 层输入给跨解码器 3 个全局层投影 KV）叠加<strong>内级 KV 复用</strong>（每组 5 层稀疏注意力直接复用下方全局层的 KV 与 token 级选中地址）。而在深度轴上，MiMiMo 更进一步把自解码器 2–23 层跑两遍且<strong>仅绑定占块参 98% 的路由专家</strong>（+0.74% 参数），让跨解码器只桥接第二程——以极微参数代价同时换来重复 Agent 数据的结构自正则化与 11%–36% 的输出 token 缩减（详见<a href="#mimo-mimimo">第六章 MiMiMo 详解</a>）。
+            </p>
             <h3 id="latest-mm">MiniMax-M4：全层块稀疏与 4 KiB SSD 页卸载的软硬协同</h3>
             <p>
               把 2026 年末六家的状态架构并排放在一起，12 月发布的 <strong>MiniMax-M4</strong> 恰恰代表了与 DeepSeek V4.1 互补的另一条极端路径：DeepSeek 选择把全局 KV 压缩与跨层共享推到极限（890 B/token），以「极致瘦身」把全量历史塞进显存或快速落盘；MiniMax-M4 则反过来做<strong>全层 128:1 共享 KV MQA + 4 KiB 块页对齐 + 提前两层 Lookahead</strong>——干脆接受 1M 动态 KV 超过 HBM 容量的现实（尤其在国产加速卡上），靠算法提前两层暴露地址、把全量历史卸载到本地/远端 SSD（<strong>MFlashKV</strong>），只把每层命中的 Top-128 块异步拉回 HBM（详见<a href="#mm-msa2">第七章 MSA2 与 MFlashKV</a>）。横向对比可见，M4 的 4× 可学池化索引与 Qwen4 QSA、GLM KPool-DSA 同样盯上了 4-token 索引压缩，而其把块长严对齐 4 KiB SSD 页并用 Lookahead 隐藏外存延迟的做法，则把算法—硬件边界进一步推进到了存储控制器层级。
             </p>
             <div class="key">
               <div class="kt">本章要点</div>
-              <p>读懂 2026 下半年架构演进只需紧盯一个问题：<strong>每一种状态，究竟是存、是共享、是查表、是卸载，还是重算？</strong>CED/CSA2 与 IndexShare 在层维共享，GDN/KDA 用定长状态免存 KV，Engram/N-gram 把静态记忆搬进主机内存，MFlashKV 借 Lookahead 把动态 KV 搬进 SSD，SWA 有界重放以恒定算力换零持久化存储——六条路线共同指向「架构、推理系统与存储硬件边界全面消融」的新阶段。</p>
+              <p>读懂 2026 下半年架构演进只需紧盯一个问题：<strong>每一种状态，究竟是存、是共享、是查表、是卸载，还是重算？</strong>CED/CSA2、HySparse2 与 IndexShare 在层维共享，GDN/KDA 用定长状态免存 KV，Engram/N-gram 把静态记忆搬进主机内存，MFlashKV 借 Lookahead 把动态 KV 搬进 SSD，SWA 有界重放以恒定算力换零持久化存储——六条路线共同指向「架构、推理系统与存储硬件边界全面消融」的新阶段。</p>
             </div>
           </section>
 
@@ -3715,7 +4222,7 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
                 <thead><tr><th>级别</th><th>复用对象</th><th>省哪笔账</th><th>代表实现</th><th>失效条件 / 代价</th></tr></thead>
                 <tbody>
                   <tr><th>L1 请求内</th><td>本请求已生成 token 的 KV，解码每步仅算新 token</td><td>Decode 由 <span class="tex" data-tex="O(N^2)">O(N²)</span> 降至每步 <span class="tex" data-tex="O(N)">O(N)</span></td><td>所有推理引擎 KV Cache；PagedAttention 分页防碎片</td><td>随上下文线性膨胀，催生以下四级</td></tr>
-                  <tr><th>L2 层间（架构内）</th><td>相邻层共享主 KV、索引键或 Top-K 地址</td><td>每 token 字节数 + 索引计算</td><td>CSA2 三模式、GLM IndexShare、CED 共享全局 KV</td><td>依赖层间模式相似，带近似误差，需训练适配</td></tr>
+                  <tr><th>L2 层间（架构内）</th><td>相邻层共享主 KV、索引键或 Top-K 地址</td><td>每 token 字节数 + 索引计算</td><td>CSA2 三模式、HySparse2 KV 桥接/复用、GLM IndexShare、CED 共享全局 KV</td><td>依赖层间模式相似，带近似误差，需训练适配</td></tr>
                   <tr><th>L3 请求间 · 前缀</th><td>共享前缀（系统提示、多轮历史、少样本）整段 KV</td><td>重复 Prefill 计算，命中近乎免费</td><td>vLLM 自动前缀缓存、SGLang RadixAttention、API Context Caching</td><td>严格逐位匹配，中段一改后缀全废</td></tr>
                   <tr><th>L4 跨轮 · 持久化</th><td>KV 分级卸载至主机内存 / SSD，供 Agent 暂停恢复或运行时扩展</td><td>长程 Agent 重复 Prefill 与 HBM 容量上限</td><td>V4.1 全局 KV 落 SSD + SWA 内存短 TTL；MiniMax-M4 MFlashKV（4 KiB 页对齐 SSD 异步预取）</td><td>受存储带宽约束，须按状态寿命与页粒度协同设计</td></tr>
                   <tr><th>L5 非前缀 · 块复用</th><td>位置与顺序可变的独立文档块 KV（RAG 场景）</td><td>多文档动态拼接的重复 Prefill</td><td>CacheBlend（拼块 + 选择性重算高偏差 token 缝合）</td><td>块间交叉注意力缺失与位置错位，属近似复用</td></tr>
@@ -3754,10 +4261,10 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
                 <text x="360" y="176" text-anchor="middle" font-size="13" fill="var(--muted)">SGLang RadixAttention 用基数树统一管理所有请求前缀，新请求沿树做最长前缀匹配</text>
                 <text x="360" y="202" text-anchor="middle" font-size="12.5" fill="var(--muted)">未改写历史的 Agent 轨迹天然逐轮追加，真实前缀命中率可达 98%–99%</text>
               </svg>
-              <figcaption>图 15 · L3 前缀缓存机制。各家 API「缓存命中输入大幅打折」以及长上下文基准常见的「90% 前缀命中」设定，底层皆源于此。</figcaption>
+              <figcaption>图 17 · L3 前缀缓存机制。各家 API「缓存命中输入大幅打折」以及长上下文基准常见的「90% 前缀命中」设定，底层皆源于此。</figcaption>
             </figure>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 36</span><span class="pseudo-title">L3 前缀缓存：链式块哈希与基数树匹配</span><span class="pseudo-tag">推理引擎 · 精确复用</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 37</span><span class="pseudo-title">L3 前缀缓存：链式块哈希与基数树匹配</span><span class="pseudo-tag">推理引擎 · 精确复用</span></div>
               <div class="pseudo-io">
                 <span><strong>数据结构</strong> 链式哈希键 <span class="tex" data-tex="h_b">h<sub>b</sub></span>（16 token/块）+ 基数树 <code>Tree</code></span>
                 <span><strong>精度保证</strong> 严格逐位等价于重算，零精度损失</span>
@@ -3783,7 +4290,7 @@ sel = <span class="f">expand</span>(<span class="f">TopBlocks</span>(<span class
               </div>
             </div>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 37</span><span class="pseudo-title">L5 CacheBlend：非前缀文档块复用与选择性缝合重算</span><span class="pseudo-tag">研究前沿 · 近似复用</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 38</span><span class="pseudo-title">L5 CacheBlend：非前缀文档块复用与选择性缝合重算</span><span class="pseudo-tag">研究前沿 · 近似复用</span></div>
               <div class="pseudo-io">
                 <span><strong>场景</strong> RAG 多文档块每次拼接顺序与组合不同，严格前缀缓存（L3）完全失配</span>
                 <span><strong>折中</strong> 直接拼接孤立缓存 + 仅重算偏差最大的 10%–20% token 缝合跨块注意力</span>
@@ -3875,12 +4382,12 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
                   <tr><th>信号注入</th><td>控制 token / 系统提示 / API 参数</td><td>OpenAI 的 reasoning effort、Anthropic 的 thinking budget、Qwen 的思考预算、MiniMax-M4 五档（low–max）、DeepSeek V4.1 的 1–100 连续旋钮，皆是将条件 <span class="tex" data-tex="e">e</span> 送入分布</td></tr>
                   <tr><th>上限收束</th><td>思考 token 封顶 + 强制转入答案区</td><td>达到预算仍未结束时注入收尾标记强制作答；经过档位训练的模型能在此优雅落地</td></tr>
                   <tr><th>下限拉升</th><td>预算强制（Budget Forcing）</td><td>思考过早收尾时在解码层追加 “Wait” 等续写词逼其继续检验，无需改权重</td></tr>
-                  <tr><th>内部深度</th><td>潜空间循环轮次（Loop）</td><td>GLM-5.4 将同一旋钮搬进架构层——不增加外部 token，而调节中段层循环轮次（逐题自适应仍属前沿课题）</td></tr>
+                  <tr><th>内部深度</th><td>潜空间循环轮次（Loop）</td><td>GLM-5.4 与 MiMiMo 将深度扩展搬进架构层——不增外部 token 而靠循环跑两程（MiMiMo 在 700B Agent 任务上实证以内部深度换取 11%–36% 输出 token 节省；逐题自适应轮次仍属前沿课题）</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="pseudo">
-              <div class="pseudo-head"><span class="pseudo-badge">算法 38</span><span class="pseudo-title">推理强度档位条件化训练与预算约束生成</span><span class="pseudo-tag">跨厂商 · 测试时扩展</span></div>
+              <div class="pseudo-head"><span class="pseudo-badge">算法 39</span><span class="pseudo-title">推理强度档位条件化训练与预算约束生成</span><span class="pseudo-tag">跨厂商 · 测试时扩展</span></div>
               <div class="pseudo-io">
                 <span><strong>输入</strong> 题目 <span class="tex" data-tex="x">x</span>、目标推理强度档位 <span class="tex" data-tex="e \in \{\mathrm{low}, \mathrm{medium}, \mathrm{high}, \mathrm{xhigh}\}">e</span></span>
                 <span><strong>核心机制</strong> 同一套权重学出条件策略族 <span class="tex" data-tex="\pi(\cdot \mid x, e)">π(·|x,e)</span>，推理期按预算表硬兜底</span>
@@ -3930,14 +4437,14 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
               <li><strong>数据战从「堆量」转向「精标、合成与环境回灌」</strong>：36T 之后纯爬取边际递减，PDF 知识抽取、专家教科书合成与高并发真实沙箱闭环（如 Kimi 沙箱、MiniMax MSynth/Mill）成为新增量引擎。</li>
               <li><strong>后训练进入多阶段防遗忘时代</strong>：从两段细分为四段、五段乃至「先扩后收」并行专家合流，如何在叠加推理、Agent 与通用对齐的同时防止前序能力被冲掉，成为各家报告共同重头戏。</li>
               <li><strong>缓存复用与存储调度全面下沉进模型架构层</strong>：CED、CSA2、IndexShare 把跨层共享写进架构，MSA2 + MFlashKV 更进一步把 4 KiB SSD 页对齐与提前两层 Lookahead 写进注意力定义，再借训练把近似误差提前驯化。</li>
-              <li><strong>静态查表确立为第二稀疏轴</strong>：Engram 与 N-gram 嵌入同年量产，把「背下来的静态模式」交由确定性哈希与主机内存异步预取，把稀缺的网络深度还给逻辑推理。</li>
-              <li><strong>深度开始与参数量脱钩</strong>：GLM-5.4 验证强基座续训改装 Loop 的可行性，打开了不增参数、不吐额外 token 即可扩展串行深度的新维度。</li>
+              <li><strong>静态查表确立为第二稀疏轴</strong>：DeepSeek Engram（196B）、Qwen4 N-gram（328B）与 MiMiMo 哈希 2/3-gram（139B）同年落地，把「背下来的静态模式」交由确定性哈希与主机内存异步预取，把稀缺的网络深度还给逻辑推理。</li>
+              <li><strong>深度开始与参数量脱钩</strong>：GLM-5.4（中段 28 层全共享 + Damp Gate）与 MiMiMo（700B 自解码器 22 层专家绑定循环，仅 +0.74% 参数追平 +38.2% 深度升级，并在重复数据下展现结构自正则化与 11%–36% Token 节省）先后验证强基座续训改装循环深度的可行性，打开了不靠堆参、不靠拉长输出即可扩展串行深度的新维度。</li>
               <li><strong>推理强度成为训练期一等公民</strong>：测试时计算预算从采样小旋钮升级为训练阶段即条件化的策略族（并正向「token + 交互轮次」联合代价演进）。</li>
             </ol>
 
             <h3>尚未定局的三处分歧</h3>
             <ul>
-              <li><strong>1M+ 上下文的注意力终局</strong>：压缩稀疏共享（DeepSeek / GLM-5.3）、3:1 线性混合 + 稀疏全局（Kimi K3.1 / Qwen4 / GLM-Flash）、全层硬件对齐块稀疏 + SSD 卸载（MiniMax-M4）与极端滑窗（MiMo V2.5）四条路径，究竟谁在更长上下文与异构国产算力的真实复杂负载下综合账本最优，仍有待规模化生产检验。</li>
+              <li><strong>1M+ 上下文的注意力终局</strong>：压缩稀疏与 YoCo 两级共享（DeepSeek V4.1 / MiMiMo HySparse2 / GLM-5.3）、3:1 线性混合 + 稀疏全局（Kimi K3.1 / Qwen4 / GLM-Flash）、全层硬件对齐块稀疏 + SSD 卸载（MiniMax-M4）与极端滑窗（MiMo V2.5）四条路径，究竟谁在更长上下文与异构国产算力的真实复杂负载下综合账本最优，仍有待规模化生产检验。</li>
               <li><strong>矩阵正交化优化器的工程深水区</strong>：Muon 已从 Kimi、GLM 迅速扩散至 Qwen4、DeepSeek 与 MiniMax-M4 新一代训练，但大方向收敛后分歧转入深水区——哪些参数子集适用正交化、Newton-Schulz 小奇异值调度、在策略 RL/MOPD 下的动量衰减（如 M4 降至 0.80），以及与 FP8/FP4 QAT 的耦合稳定性，仍缺跨实验室的统一黄金配方。</li>
               <li><strong>开源含金量与硬件生态的分化</strong>：六家均深度参与开源生态，但在权重开放节奏（如 Qwen4-Max 首发闭源、MiniMax-M4 计划在安全评估后分阶段开放权重）、底层 RL/训练框架开源程度（如 slime、DeepSpec），以及对非英伟达国产算力集群的软硬协同深度上，已拉出清晰差异。</li>
             </ul>
@@ -3974,6 +4481,8 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
               <li>Qwen3.8-Flash-Next 与 QSA 拆解 — <a href="https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towards-ultimate-cost-efficiency_603501?do=login" target="_blank" rel="noopener">Alibaba Cloud Community</a>、<a href="https://sebastianraschka.com/llm-architecture-gallery/qwen-sparse-attention/" target="_blank" rel="noopener">Sebastian Raschka: QSA</a></li>
               <li>Qwen4-Max 架构拆解（2.4T / 71B、328B N-gram、BPB）— <a href="https://juejin.cn/post/7708560743416332331" target="_blank" rel="noopener">掘金：Qwen4-Max 架构拆解</a></li>
               <li>MiMo 家族迭代梳理（MiMo-7B → V2.6、Hybrid SWA、MOPD）— <a href="https://juejin.cn/post/7691227873460125734" target="_blank" rel="noopener">掘金：MiMo 模型迭代梳理</a></li>
+              <li>HySparse2: Hybrid Sparse Attention with Two-Level KV Sharing（小米 LLM-Core，arXiv:2609.26368）— <a href="https://arxiv.org/abs/2609.26368" target="_blank" rel="noopener">arXiv:2609.26368</a></li>
+              <li>MiMiMo: Scaling Looped Language Models: Regularization and Efficiency in Depth（小米 LLM-Core × 上海交大，arXiv:2612.13385）— <a href="https://arxiv.org/abs/2612.13385" target="_blank" rel="noopener">arXiv:2612.13385</a>、<a href="https://www.alphaxiv.org/pdf/2612.13385" target="_blank" rel="noopener">alphaXiv PDF</a></li>
               <li>MiniMax-01 与 MiniMax-M1 技术报告（Lightning Attention、CISPO）— <a href="https://arxiv.org/abs/2501.08313" target="_blank" rel="noopener">arXiv:2501.08313</a>、<a href="https://arxiv.org/abs/2506.13585" target="_blank" rel="noopener">arXiv:2506.13585</a></li>
               <li>MiniMax-M2 系列与 MiniMax-M3 / MSA 论文 — <a href="https://arxiv.org/abs/2605.26494" target="_blank" rel="noopener">arXiv:2605.26494</a>、<a href="https://arxiv.org/abs/2606.13392" target="_blank" rel="noopener">arXiv:2606.13392</a></li>
               <li>MiniMax-M4 Technical Report（2.74T / 66B、MSA2、MFlashKV、MSynth/Mill、28 专家 MOPD）— <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">MiniMax-AI/MiniMax-M4</a>、<a href="https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf" target="_blank" rel="noopener">78 页技术报告 PDF</a></li>
@@ -4043,6 +4552,7 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
           var id = el.id || '';
           if (id === 'latest-ds' || id === 'latest-yoco' || id === 'latest-swa' || id === 'latest-engram' || id === 'latest-dspark') return 'var(--ds)';
           if (id === 'latest-qwen') return 'var(--qwen)';
+          if (id === 'latest-mimo') return 'var(--mimo)';
           if (id === 'latest-mm') return 'var(--mm)';
           var sec = el.closest ? el.closest('section') : null;
           if (sec) {
@@ -4265,22 +4775,45 @@ KV[fix] = <span class="f">recompute</span>(fix, context=完整拼接序列) <spa
         });
       })();
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://s4.zstatic.net/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script>
-      // ---- 全页 KaTeX 渲染（支持展示公式、内联数学记号、伪代码与 SVG 标签；离线回退至内联 HTML） ----
+      // ---- 全页 KaTeX 渲染（支持展示公式、内联数学记号、伪代码与 SVG 标签；主源失败时按 SRI 校验自动回退至备用源，离线回退至内联 HTML） ----
       (function () {
-        if (!window.katex) return;
-        document.querySelectorAll('.tex').forEach(function (el) {
-          var tex = el.getAttribute('data-tex');
-          if (!tex) return;
-          try {
-            katex.render(tex, el, {
-              throwOnError: false,
-              strict: false,
-              displayMode: el.classList.contains('texd')
-            });
-          } catch (e) {}
-        });
+        function renderAllTex() {
+          if (!window.katex) return;
+          document.querySelectorAll('.tex').forEach(function (el) {
+            var tex = el.getAttribute('data-tex');
+            if (!tex) return;
+            try {
+              window.katex.render(tex, el, {
+                throwOnError: false,
+                strict: false,
+                displayMode: el.classList.contains('texd')
+              });
+            } catch (e) {}
+          });
+        }
+        if (window.katex) {
+          renderAllTex();
+          return;
+        }
+        var jsMirrors = [
+          'https://cdn.jsdmirror.com/npm/katex@0.16.11/dist/katex.min.js',
+          'https://fastly.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'
+        ];
+        var jsSri = 'sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg';
+        function loadNext() {
+          var url = jsMirrors.shift();
+          if (!url) return;
+          var s = document.createElement('script');
+          s.src = url;
+          s.integrity = jsSri;
+          s.crossOrigin = 'anonymous';
+          s.onload = renderAllTex;
+          s.onerror = loadNext;
+          document.body.appendChild(s);
+        }
+        loadNext();
       })();
     </script>
   </body>
