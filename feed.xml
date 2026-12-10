@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月10日 (1/5) RPEG: Training Reasoning Language Models Scalably and Cost-Effectively</title>
-<link>https://arxiv.org/abs/2611.09207</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.09207</guid>
-<description><![CDATA[**作者**：Maciej Besta 等（ETH Zurich）
-
-**总结**：ETH Zurich 团队提出 RPEG，用数据为中心的图中间表示把推理模型 RL 训练的流水线结构与执行计划联合优化。在最多 256 张 GH200 上，相对 ReaL 提速最高 2 倍、相对 verl 单步延迟最多降低 2.48 倍，硬件利用率最高提升 30%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月10日-15推理模型RL训练图优化-11-10)]]></description>
-<pubDate>Tue, 10 Nov 2026 01:12:12 +0000</pubDate>
-</item>
-<item>
-<title>11月10日 (2/5) RuACT: Recovering Inactive Rubrics as Adaptive Critics and Teachers</title>
-<link>https://arxiv.org/abs/2611.09597</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.09597</guid>
-<description><![CDATA[**作者**：Yijun Li 等（浙江大学、华为）
-
-**总结**：浙大与华为团队发现 rubric-based GRPO 中 60.88% 的 query-rubric 观测因全过或全不过而失去学习信号，提出 RuACT 按失效类型分派教师或评论家角色回收监督。Qwen3-4B 平均分从 56.52% 提升至 59.12%，域外 HealthBench 与 ResearchQA 均有明显提升。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月10日-25失效评分规则再利用-11-10)]]></description>
-<pubDate>Tue, 10 Nov 2026 01:12:12 +0000</pubDate>
-</item>
-<item>
-<title>11月10日 (3/5) Meet Students Where They Are: Student-Prefix Teacher Adaptation for On-Policy Distillation</title>
-<link>https://arxiv.org/abs/2611.03133</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.03133</guid>
-<description><![CDATA[**作者**：Xue Zhang 等（北京交通大学、腾讯 Weixin AI）
-
-**总结**：北交大与腾讯 Weixin AI 指出 OPD 的教师在学生前缀上监督不可靠，提出 SPTA：先用 RLVR 让教师学会从学生前缀续写，再做标准蒸馏。Qwen3-4B→Qwen3-4B-Base 平均分从 31.52 提升至 35.30，在原本蒸馏近乎无效的配对上也恢复了 3 个百分点以上的增益。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月10日-35教师适配学生前缀-11-10)]]></description>
-<pubDate>Tue, 10 Nov 2026 01:12:12 +0000</pubDate>
-</item>
-<item>
-<title>11月10日 (4/5) Steerable Multi-Objective Group-Relative Preference Optimization with Jointly Trained Low-Rank Adapters</title>
-<link>https://arxiv.org/abs/2611.09634</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.09634</guid>
-<description><![CDATA[**作者**：Constantinos Karouzos 等（谢菲尔德大学）
-
-**总结**：谢菲尔德大学提出 LambdaMix，每个对齐目标训练一个 LoRA adapter，一次 GRPO 训练得到可按偏好向量切换的策略族。在 Qwen3-4B/9B/27B 与 Olmo 3 7B 上，其超体积全面超过条件策略与策略合并基线，且比一组 GRPO 专家策略更省训练量与存储。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月10日-45多目标GRPO一次训练-11-10)]]></description>
-<pubDate>Tue, 10 Nov 2026 01:12:12 +0000</pubDate>
-</item>
-<item>
-<title>11月10日 (5/5) MDSKILL: Learning to Internalize Skill Memory through Multi-View Distillation for Efficient Dynamic Agent Self-Evolution</title>
-<link>https://arxiv.org/abs/2611.05313</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.05313</guid>
-<description><![CDATA[**作者**：Dian Jin 等（浙江大学、快手）
-
-**总结**：浙大与快手提出 MDSKILL，把技能记忆拆成状态 grounding、动作规划、执行控制三个视角做多视角蒸馏，内化进共享策略。ALFWorld 上最高超过最强基线 7.1 个百分点，WebShop 最高 8.1 个百分点，且不增加计算开销。
-
-**今日点评**：今日五篇覆盖 RL 训练的效能三角：RPEG 优化训练系统本身的速度与成本，RuACT 与 SPTA 分别回收被浪费的奖励信号、修好蒸馏教师的监督，LambdaMix 让一次对齐产出可调偏好的策略族，MDSKILL 把 agent 的经验内化进策略。共同点是都在不堆更多算力的前提下找效率——系统层、信号层、教师层各有抓手；其中 RPEG 的 2 倍级加速与 RuACT 的失活 rubric 量化（60.88%）最值得优先细读。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月10日-55技能记忆多视角蒸馏-11-10)]]></description>
-<pubDate>Tue, 10 Nov 2026 01:12:12 +0000</pubDate>
-</item>
-<item>
 <title>11月11日 (1/5) Agentic-OPD: Recovering Forgotten Agent Capabilities via On-Policy Distillation for Agentic Tasks</title>
 <link>https://arxiv.org/abs/2611.12799</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.12799</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月9日-55cd1-扩散-LM-精确-RL-12-09)]]></description>
 <pubDate>Wed, 09 Dec 2026 00:53:24 GMT</pubDate>
+</item>
+<item>
+<title>12月10日 (1/5) Capturing Inter-Task Reinforcement Learning Dynamics for Adaptive Task-Sampling</title>
+<link>https://arxiv.org/abs/2612.12802</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.12802</guid>
+<description><![CDATA[**作者**：Rodrigo Coelho 等（Fraunhofer IISB、维尔茨堡大学、达姆施塔特工业大学）
+
+**总结**：多任务 RL 的任务采样策略不再靠手工规则，作者用进化策略直接学一个采样器，根据任务间学习动态实时分配采样。在合成实验中 Transformer 采样器捕获了 66.1% 的 headroom，远超最强基线 DRATS 的 26.2%；且学到的采样器能零样本迁移到未见任务集、甚至跨域迁移到 MuJoCo 与 Meta-World 连续控制任务。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月10日-15自适应多任务采样-12-10-2)]]></description>
+<pubDate>Thu, 10 Dec 2026 01:05:06 GMT</pubDate>
+</item>
+<item>
+<title>12月10日 (2/5) Training Language Models to Orchestrate Their Own Exploration</title>
+<link>https://arxiv.org/abs/2612.13552</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.13552</guid>
+<description><![CDATA[**作者**：Ian Wu 等（卡内基梅隆大学、加州大学伯克利分校）
+
+**总结**：长思维链越长越“内卷”，算力多花在打磨已有思路而非探索新方向；CMU 团队训练了一个 9B/27B 编排器模型，用合成数据中训学会编排、再用多轮 RL（任务奖励 + 探索奖励）打磨，让多智能体并行探索真正跑起来。9B 模型在 TCSBench 上从 11.1% 提升到 34.2%，且测试算力超过 100 万 token 后性能仍在提升。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月10日-25多智能体探索编排-12-10)]]></description>
+<pubDate>Thu, 10 Dec 2026 01:05:06 GMT</pubDate>
+</item>
+<item>
+<title>12月10日 (3/5) PIVOT: Policy Improvement via Trust-Region Optimization from Deployment Experience</title>
+<link>https://arxiv.org/abs/2612.13002</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.13002</guid>
+<description><![CDATA[**作者**：Shenghan Lin 等（清华大学交叉信息研究院、上海期智研究院）
+
+**总结**：清华团队搭建了真机迭代训练闭环，用部署中收集的演示、人类纠正与自主 rollout 混合数据，通过 TRFO（信赖域流匹配优化）稳定更新流匹配策略。三轮迭代后，洗衣、扎带、纸盒、小袋四项双臂精细操作任务成功率/吞吐量全部单调提升，扎带成功率从 49% 升至 86%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月10日-35信赖域部署微调-12-10)]]></description>
+<pubDate>Thu, 10 Dec 2026 01:05:06 GMT</pubDate>
+</item>
+<item>
+<title>12月10日 (4/5) OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</title>
+<link>https://arxiv.org/abs/2612.13675</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.13675</guid>
+<description><![CDATA[**作者**：Yaoyin Zhang 等（阶跃星辰、复旦大学、香港大学）
+
+**总结**：阶跃星辰团队让智能体 RL 训练复用已采集的 rollout，从成功轨迹中抽出按时间排序的状态变化作为辅助预测目标。Qwen2.5-7B 在 ALFWorld 上成功率从 GRPO 的 75.1% 提到 84.6%，在 ScienceWorld 上达到 40% 训练成功率所需样本比 GRPO 少 40.6%，且推理零额外开销。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月10日-45有序状态变化预测-12-10-2)]]></description>
+<pubDate>Thu, 10 Dec 2026 01:05:06 GMT</pubDate>
+</item>
+<item>
+<title>12月10日 (5/5) AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.12533</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.12533</guid>
+<description><![CDATA[**作者**：Haowen Gao 等（中科院计算所、中国科学院大学）
+
+**总结**：中科院计算所团队解决工具调用智能体在新 API 生态上“没数据、GRPO 学不动”的问题：先按 API 组合合成可验证任务与专家轨迹做 SFT，再用执行反馈驱动的 EGPO 做细粒度信用分配。Qwen3-4B 在 AppWorld 与 BFCL 多轮工具调用上 avg@4 比 GRPO 高 2.53 与 7.38 个点。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月10日-55工具调用GRPO提效-12-10)
+
+**今日点评**：今日 5 篇共同指向一个趋势：RL 训练的效率瓶颈正在从“算力”转向“信号”——DynATS 学会分配多任务采样、LOrE 学会编排探索、PIVOT 把部署经验转成稳定更新、OSCP 复用成功轨迹榨取更多监督、AnyTool 用沙箱执行反馈做信用分配；五篇都在回答同一个问题：如何让每一次环境交互、每一条轨迹、每一个 token 的训练信号更值钱。值得注意的是，今日 5 篇中有 3 篇来自中国团队（清华、阶跃星辰、中科院计算所），且均在真实任务或真实环境上验证，国内 RL 训练的研究密度仍在上升。]]></description>
+<pubDate>Thu, 10 Dec 2026 01:05:06 GMT</pubDate>
 </item>
 </channel>
 </rss>
