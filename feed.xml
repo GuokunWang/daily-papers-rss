@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月11日 (1/5) Agentic-OPD: Recovering Forgotten Agent Capabilities via On-Policy Distillation for Agentic Tasks</title>
-<link>https://arxiv.org/abs/2611.12799</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.12799</guid>
-<description><![CDATA[**作者**：Tingcheng Bian 等（百度、北京交通大学）
-
-**总结**：GRPO 训练智能体时只留最优检查点会丢掉已学会的能力。Agentic-OPD 把同一轮 RL 的全部历史检查点当作免费教师池，按学生能力缺口动态选教师、只在教师局部占优处蒸馏，Qwen3-4B 深搜平均准确率达 50.4%，超过 GPT-5.6（25.4%）与 DeepSeek-V4.1（42.7%）。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月11日-15检查点蒸馏找回遗忘能力-11-11)]]></description>
-<pubDate>Wed, 11 Nov 2026 00:55:48 GMT</pubDate>
-</item>
-<item>
-<title>11月11日 (2/5) Reframe: Observation-Aligned Multi-Teacher On-Policy Distillation for Agentic Visual Reasoning</title>
-<link>https://arxiv.org/abs/2611.12886</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.12886</guid>
-<description><![CDATA[**作者**：Haozhi Yuan 等（南京大学、中国科学院自动化研究所）
-
-**总结**：视觉智能体常忽略工具返回的观测。Reframe 用 GD-GRPO（证据奖励加随机丢弃原始视觉输入）训练空间/时间专家，再用 OG-MOPD 在 rollout 中途修复失效的工具动作，14 个图/视频基准全部领先，工具增益 5.23 分，87% 的总增益来自工具使用。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月11日-25观测对齐多教师蒸馏-11-11)]]></description>
-<pubDate>Wed, 11 Nov 2026 00:55:48 GMT</pubDate>
-</item>
-<item>
-<title>11月11日 (3/5) AgentOPSD: Turn-Level Credit Assignment via Recursive Belief Revision</title>
-<link>https://arxiv.org/abs/2611.12587</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.12587</guid>
-<description><![CDATA[**作者**：Yizhuo Li（北京理工大学）
-
-**总结**：GRPO 把单一优势广播到整条轨迹，难以定位长程任务中的关键决策。AgentOPSD 把教师-学生差异按轮次汇总并做递归贝叶斯信念修正，把优势重分配到关键轮次，Qwen2.5-7B 在 ALFWorld 上达 89.1% 成功率，且轮次越长优势越大。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月11日-35逐轮信用分配-11-11)]]></description>
-<pubDate>Wed, 11 Nov 2026 00:55:48 GMT</pubDate>
-</item>
-<item>
-<title>11月11日 (4/5) CARE-PO: Controllable Tool-Call Efficiency for LLM Agents</title>
-<link>https://arxiv.org/abs/2611.12125</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.12125</guid>
-<description><![CDATA[**作者**：Xiaoyang Ye 等（深圳大学、香港中文大学（深圳））
-
-**总结**：GAIA 轨迹中 82.8% 含有可删工具调用。CARE-PO 以任务难度锚定参考预算为调用定价，一次训练给出效率/能力两个可切换的操作点，GAIA 上成功率提升 3.4–6.1 分、调用减少 8.1%–51.2%，且全程未出现调用数坍缩。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月11日-45工具调用可控节流-11-11)]]></description>
-<pubDate>Wed, 11 Nov 2026 00:55:48 GMT</pubDate>
-</item>
-<item>
-<title>11月11日 (5/5) Watching Itself Watch: Self-Auditing Visual Reliance for Video Reasoning</title>
-<link>https://arxiv.org/abs/2611.11949</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.11949</guid>
-<description><![CDATA[**作者**：Rohan Dugad 等（德克萨斯大学奥斯汀分校）
-
-**总结**：视频推理的关键证据只藏在少数视觉决定性 token 里。VIOS 让模型自查视觉依赖，定位被忽视的视觉证据做密集蒸馏，12 个基准平均提升 3.6–4.6 分，训练步数减少 9 倍以上、FLOPs 减少 60 倍、生成 token 减少 111 倍。
-
-**今日点评**：今天的 5 篇有一个共同主题：RL 后训练正在从“多采样、多奖励”转向“更聪明的信用与监督”——Agentic-OPD 回收被丢弃的检查点、AgentOPSD 把信用分到轮次、Reframe 与 VIOS 把监督对准观测与视觉证据、CARE-PO 给工具调用定价；五篇都不靠堆算力，而是靠让已有的训练信号用得更准。在策略蒸馏（OPD）一日出现三篇，正在成为智能体后训练的标配组件。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月11日-55自查视觉依赖高效推理-11-11)]]></description>
-<pubDate>Wed, 11 Nov 2026 00:55:48 GMT</pubDate>
-</item>
-<item>
 <title>11月12日 (1/5) Closing the BF16-FP16 Convergence Speed Gap in RL Post-Training with Stochastic Rounding</title>
 <link>https://arxiv.org/abs/2611.13545</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.13545</guid>
@@ -1714,6 +1657,63 @@
 
 **今日点评**：今日 5 篇共同指向一个趋势：RL 训练的效率瓶颈正在从“算力”转向“信号”——DynATS 学会分配多任务采样、LOrE 学会编排探索、PIVOT 把部署经验转成稳定更新、OSCP 复用成功轨迹榨取更多监督、AnyTool 用沙箱执行反馈做信用分配；五篇都在回答同一个问题：如何让每一次环境交互、每一条轨迹、每一个 token 的训练信号更值钱。值得注意的是，今日 5 篇中有 3 篇来自中国团队（清华、阶跃星辰、中科院计算所），且均在真实任务或真实环境上验证，国内 RL 训练的研究密度仍在上升。]]></description>
 <pubDate>Thu, 10 Dec 2026 01:05:06 GMT</pubDate>
+</item>
+<item>
+<title>12月11日 (1/5) Clasp: Communication-Layer Address-Stable Pooling for Colocated RL Post-Training</title>
+<link>https://arxiv.org/abs/2612.14743</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.14743</guid>
+<description><![CDATA[**作者**：Ziqian Liu 等（腾讯、香港大学）
+
+**总结**：Colocated RL 后训练中，闲置通信缓冲常驻 HBM 挤占 KV 与激活空间。Clasp 用通信内存虚拟化在阶段切换时释放物理页、保留虚拟地址与 RDMA 访问身份，回收 95% 以上闲置通信缓冲；32 卡 H20、最高 235B MoE 上端到端吞吐 1.25×–1.76×，多轮 agent 负载最高 2.49×。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月11日-15通信缓冲虚拟化提速-12-11)]]></description>
+<pubDate>Fri, 11 Dec 2026 00:48:51 GMT</pubDate>
+</item>
+<item>
+<title>12月11日 (2/5) One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance for LLM Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.14890</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.14890</guid>
+<description><![CDATA[**作者**：Dongmin Li 等（中国科学院自动化研究所、腾讯混元、中国科学院大学）
+
+**总结**：GRPO 整组 rollout 全失败时优势为零、采样白费。TRACE 让策略训练时先自拟动作草稿再修正出执行动作，无需教师或参考解；全失败 prompt 占比由约 40% 降至约 25%，FrozenLake、BFCL v4、τ²-Bench 上比 GRPO 高 7.5–15.0 个百分点，评估时单遍直出。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月11日-25自拟草稿救GRPO-12-11)]]></description>
+<pubDate>Fri, 11 Dec 2026 00:48:51 GMT</pubDate>
+</item>
+<item>
+<title>12月11日 (3/5) Variance-Aware Sequence Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.14253</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.14253</guid>
+<description><![CDATA[**作者**：Fangxun Shu 等（ByteDance、加州大学圣地亚哥分校、新加坡国立大学）
+
+**总结**：VA-SPO 指出 DAPO/GSPO 的静态裁剪边界无视 prompt 难度差异，用组内 policy ratio 标准差 σ_r 动态调制非对称边界：高方差时放宽正优势上界、收紧负优势下界。Qwen3-VL-2B/8B 六个视觉推理基准平均 39.26%/49.56%，均优于 DAPO 与 GSPO，纯文本上同样领先。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月11日-35方差感知动态裁剪-12-11)]]></description>
+<pubDate>Fri, 11 Dec 2026 00:48:51 GMT</pubDate>
+</item>
+<item>
+<title>12月11日 (4/5) OpenFrogNano: Training 4B Coding Agents via Loop RL</title>
+<link>https://arxiv.org/abs/2612.14924</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.14924</guid>
+<description><![CDATA[**作者**：Shuhuai Zhang 等（Tiiny AI）
+
+**总结**：OpenFrogNano 以三轮「任务合成—难度校准—RL」闭环纯 RL 训练 Qwen3.5-4B 编码智能体，无 SFT、无教师轨迹蒸馏。794 个合成 Python 任务、370 个优化步后，SWE-bench Pro V2 51.61% avg@3、Verified 61.33%，比初始化高约 20 个百分点，模型、数据、管线与成本账本全开源。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月11日-454B编码智能体Loop-RL-12-11)]]></description>
+<pubDate>Fri, 11 Dec 2026 00:48:51 GMT</pubDate>
+</item>
+<item>
+<title>12月11日 (5/5) Let&#x27;s Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers</title>
+<link>https://arxiv.org/abs/2612.15491</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.15491</guid>
+<description><![CDATA[**作者**：Yunjae Won 等（KAIST AI）
+
+**总结**：CRISP 用一句自然语言负向提示把强教师变成「可靠的差教师」，两者 log 概率差作对比蒸馏奖励，无需 RL 训教师、只占一份教师权重。Qwen3-1.7B/4B 学生五基准平均增益 +12.3/+17.3 个百分点，约为最强基线两倍；正向 steering 则几乎无效且不随教师规模 scale。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月11日-55负向教师对比蒸馏-12-11)
+
+**今日点评**：今日五篇恰好拼出一幅高效 RL 的分层图景：系统层 Clasp 回收通信显存把吞吐抬到 2.49×，算法层 TRACE 与 VA-SPO 分别从轨迹采集与裁剪边界两处榨取组内信号，数据层 OpenFrogNano 把出题纳入闭环，蒸馏层 CRISP 用一句负向提示替代昂贵的教师 RL。共同主题是「不加算力、改结构」——浪费往往不在 FLOPs 本身，而在零优势组、静态边界、闲置缓冲与不可靠的奖励对比里。]]></description>
+<pubDate>Fri, 11 Dec 2026 00:48:51 GMT</pubDate>
 </item>
 </channel>
 </rss>
