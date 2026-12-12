@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月12日 (1/5) Closing the BF16-FP16 Convergence Speed Gap in RL Post-Training with Stochastic Rounding</title>
-<link>https://arxiv.org/abs/2611.13545</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.13545</guid>
-<description><![CDATA[**作者**：Mahdi Nazemi 等（NVIDIA）
-
-**总结**：NVIDIA 发现 RLVR 低学习率下 BF16 混精训练比 FP16 收敛慢，根源是 FP32 影子权重经 round-to-nearest 量化到 BF16 时小更新常常“粘住不动”。把量化改成随机舍入后，BF16 在不同模型与数据集上收敛速度与 FP16 相当，同时 KL 漂移小于调大 BF16 学习率的方案，且保留 BF16 的宽动态范围、无需 loss scaling。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月12日-15随机舍入弥合精度差距-11-12)]]></description>
-<pubDate>Thu, 12 Nov 2026 00:55:07 GMT</pubDate>
-</item>
-<item>
-<title>11月12日 (2/5) Are Dense Rewards Worth Their Tokens in GRPO?</title>
-<link>https://arxiv.org/abs/2611.13560</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.13560</guid>
-<description><![CDATA[**作者**：Vikash Singh 等（Case Western Reserve University）
-
-**总结**：用 1,668 次运行、六个模型做“等算力”对照：在 Qwen2.5-1.5B 上 Monte-Carlo 密集奖励按每次更新领先，等 token 时却低 14.3 个百分点、等训练时间低 7.8 个点，四种密集奖励变体无一超过标准 GRPO。而挑“预测成功率接近 1/2”的 prompt 训练在等算力下稳定提升 0.8-1.7 点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月12日-25GRPO密集奖励值不值-11-12)]]></description>
-<pubDate>Thu, 12 Nov 2026 00:55:07 GMT</pubDate>
-</item>
-<item>
-<title>11月12日 (3/5) AutoScaffold: AI-Guided Scaffolding for Reinforcement Learning of Language Models</title>
-<link>https://arxiv.org/abs/2611.14515</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.14515</guid>
-<description><![CDATA[**作者**：Zijian Zhang 等（JPMorgan AI Research、明尼苏达大学）
-
-**总结**：冻结的教师模型定期审视学生的 RL 训练轨迹、诊断瓶颈，自动生成脚手架（跨任务策略 + 单题提示），训练时给提示、评测时撤掉。同一框架在 ALFWorld（+7.2 点）、搜索问答（+4.0 点）、GPU 核函数生成（正确且快于 PyTorch 参考的任务占比 +5.0 点）与数学推理（约 1/3 训练步数超 QuestA）上全面超越 RL 基线。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月12日-35脚手架引导RLVR训练-11-12)]]></description>
-<pubDate>Thu, 12 Nov 2026 00:55:07 GMT</pubDate>
-</item>
-<item>
-<title>11月12日 (4/5) Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards</title>
-<link>https://arxiv.org/abs/2611.14015</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.14015</guid>
-<description><![CDATA[**作者**：Chi Liu 等（PayPal.AI）
-
-**总结**：MCPO 按模型“犹豫程度”（top-2 概率边际）分配信用，犹豫处多给奖励、少给惩罚，边际直接读训练器本来就要做的前向，零额外成本。在六个竞赛数学基准上 macro avg@32 平均提升 6.55 点（95% CI [4.1, 9.0]），pass@32 达 +13.8 点；但模型答案也变长 2-3 倍，收益与变长效应尚未分离。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月12日-45MCPO按犹豫分配信用-11-12)]]></description>
-<pubDate>Thu, 12 Nov 2026 00:55:07 GMT</pubDate>
-</item>
-<item>
-<title>11月12日 (5/5) A Theory of Policy Optimization in Post-Training: Coverage Collapse and Reference Resets</title>
-<link>https://arxiv.org/abs/2611.14467</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.14467</guid>
-<description><![CDATA[**作者**：Audrey Huang 等（哈佛大学、UIUC）
-
-**总结**：理论工作指出 REINFORCE（PPO/GRPO 的底子）即使在精确梯度与 KL 正则下，也会把最优回答的概率压向零（覆盖坍缩），收敛可需指数级步数；反复把 KL 参考重置为最新策略可缓解这一问题。作者形式化 APMD 元算法，首次证明风格化 PPO/GRPO 变体与 Kimi 风格平方损失算法是“覆盖保持”的，并给出全局收敛保证。
-
-**今日点评**：今日五篇都围绕同一个主题收敛：RL 训练的提效正在从“堆更多采样”转向“把算力花在刀刃上”——NVIDIA 用随机舍入修掉 BF16 的隐性浪费，Case Western 用等算力对照戳破密集奖励的性价比神话，AutoScaffold 与 MCPO 分别在 prompt 与 token 两个粒度上把信用分配做精，哈佛与 UIUC 的理论则给参考重置补上收敛保证。最值得马上试的是 BF16+SR 与 MCPO：改动小、成本低；最值得记在心里的是第二篇的方法论提醒——评估任何训练干预之前，先把算力对齐。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月12日-55后训练策略优化理论-11-12)]]></description>
-<pubDate>Thu, 12 Nov 2026 00:55:07 GMT</pubDate>
-</item>
-<item>
 <title>11月13日 (1/5) Coding Agent Memory Post-Training II: Unlocking the Memory Potential of Pre-trained File Operations for Long-Horizon Tasks via On-Policy Distillation</title>
 <link>https://arxiv.org/abs/2611.14009</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.14009</guid>
@@ -1714,6 +1657,63 @@
 
 **今日点评**：今日五篇恰好拼出一幅高效 RL 的分层图景：系统层 Clasp 回收通信显存把吞吐抬到 2.49×，算法层 TRACE 与 VA-SPO 分别从轨迹采集与裁剪边界两处榨取组内信号，数据层 OpenFrogNano 把出题纳入闭环，蒸馏层 CRISP 用一句负向提示替代昂贵的教师 RL。共同主题是「不加算力、改结构」——浪费往往不在 FLOPs 本身，而在零优势组、静态边界、闲置缓冲与不可靠的奖励对比里。]]></description>
 <pubDate>Fri, 11 Dec 2026 00:48:51 GMT</pubDate>
+</item>
+<item>
+<title>12月12日 (1/5) Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention</title>
+<link>https://arxiv.org/abs/2612.16864</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.16864</guid>
+<description><![CDATA[**作者**：Zihang Ma 等（MiniMax、清华大学）
+
+**总结**：把 Agent RL 分支轨迹的共享前缀组织成树只算一次，训练 token 减少 25–83%。192K 上下文 MiniMax-M3.1 训练加速 1.31×、M4 在 1M 上下文单步加速 1.4×–2.5×，reward 曲线与基线一致。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月12日-15前缀树消除重算-12-12-2)]]></description>
+<pubDate>Sat, 12 Dec 2026 00:49:23 +0000</pubDate>
+</item>
+<item>
+<title>12月12日 (2/5) CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training</title>
+<link>https://arxiv.org/abs/2612.16393</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.16393</guid>
+<description><![CDATA[**作者**：Zhiqiang Tan 等（哈尔滨工业大学（深圳））
+
+**总结**：同一 rollout 实例混合批处理多 policy 版本轨迹，靠相邻版本 BF16 权重字节差异 <1% 做稀疏版本存储。吞吐最高达 Laminar 2.90×、PSRL 2.53×，达峰值 reward 的墙钟时间减少 24%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月12日-25混合版本Rollout-12-12)]]></description>
+<pubDate>Sat, 12 Dec 2026 00:49:23 +0000</pubDate>
+</item>
+<item>
+<title>12月12日 (3/5) What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness</title>
+<link>https://arxiv.org/abs/2612.16829</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.16829</guid>
+<description><![CDATA[**作者**：Daniel Scalena 等（Cohere）
+
+**总结**：系统比较编码 Agent RL 中 rubric 奖励的构造投入：保住 pass@1 的同时，SWE-bench Verified 残留 scratch 产物从 29.5% 降到 5.4%。给提交打分时任务专属 rubric 泛化最好，给轨迹打分时 universal rubric 已够用。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月12日-35Rubric奖励设计-12-12)]]></description>
+<pubDate>Sat, 12 Dec 2026 00:49:23 +0000</pubDate>
+</item>
+<item>
+<title>12月12日 (4/5) On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models</title>
+<link>https://arxiv.org/abs/2612.17319</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.17319</guid>
+<description><![CDATA[**作者**：Tommaso Green 等（Cohere、曼海姆大学、普林斯顿大学）
+
+**总结**：OPSD 的思维坍缩是练习驱动的自动化：特权上下文越像模型自己的 rollout，推理压得越狠、准确率掉得越多，还会跨域泄漏。学生还会继承教师对上下文的信任，更易被恶意上下文带偏。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月12日-45自蒸馏思维坍缩-12-12)]]></description>
+<pubDate>Sat, 12 Dec 2026 00:49:23 +0000</pubDate>
+</item>
+<item>
+<title>12月12日 (5/5) CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models</title>
+<link>https://arxiv.org/abs/2612.16783</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.16783</guid>
+<description><![CDATA[**作者**：Tiankuo Hou 等（埃克塞特大学）
+
+**总结**：多教师 OPD 学生朝每位教师的校准外推点学习而非模仿教师本身，在 SD3.5-M 上超过教师且不牺牲偏好对齐。单点监督是稠密目标的无偏估计，更新吞吐再提升 1.45×。
+
+**今日点评**：五篇里两篇是纯 infra 提效（Tree-MSA 前缀共享、CoRoll 混合版本 rollout），成本瓶颈正从算法转向系统；另三篇围绕奖励与蒸馏：rubric 投入按打分对象分配、OPSD 坍缩源于自动化、多教师 OPD 靠外推超越教师。共同主题是别为不需要的约束付费。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月12日-55多教师OPD外推-12-12)]]></description>
+<pubDate>Sat, 12 Dec 2026 00:49:23 +0000</pubDate>
 </item>
 </channel>
 </rss>
