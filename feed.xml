@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月14日 (1/5) Negative-Only Policy Optimization for One-Sided Verifiable Rewards</title>
-<link>https://arxiv.org/abs/2611.17287</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.17287</guid>
-<description><![CDATA[**作者**：Jiacheng Xu 等（南洋理工大学、Skywork AI）
-
-**总结**：针对验证器只能证伪、不能证实的单侧可验证场景，NOPO 只用可信负样本训练，避开假阳性奖励污染。在 Qwen3-4B/8B 上平均 pass@16 达 52.86/52.13，全面超过 GRPO，且优势在推理时扩展与跨基准迁移中保持。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月14日-15只用负样本做-RLVR-11-14)]]></description>
-<pubDate>Sat, 14 Nov 2026 00:54:00 +0000</pubDate>
-</item>
-<item>
-<title>11月14日 (2/5) Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?</title>
-<link>https://arxiv.org/abs/2611.15404</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.15404</guid>
-<description><![CDATA[**作者**：Shuibai Zhang 等（威斯康星大学麦迪逊分校、KRAFTON）
-
-**总结**：LGPO 证明 GRPO 的重要性比率并非必需，真正起稳定作用的是裁剪实现的信任域；用当前策略似然门控替代比率计算，训练时间省约 18%，且在 GRPO 崩溃的全 on-policy 设定下依然稳定。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月14日-25重要性比率可有可无-11-14)]]></description>
-<pubDate>Sat, 14 Nov 2026 00:54:00 +0000</pubDate>
-</item>
-<item>
-<title>11月14日 (3/5) Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents</title>
-<link>https://arxiv.org/abs/2611.17167</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.17167</guid>
-<description><![CDATA[**作者**：Haochen Liu 等（浙江大学、百度）
-
-**总结**：决策模型当 actor 时都会被“先易后难”的子目标带偏，但看完整轨迹当 judge 时能准确评估每步；用 JEV 当老师教 Qwen2.5-1.5B 做 GRPO，ALFWorld 成功率从 72.8% 提升到 82.9%，WebShop 从 56.8% 提升到 71.4%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月14日-35差演员也能当好老师-11-14)]]></description>
-<pubDate>Sat, 14 Nov 2026 00:54:00 +0000</pubDate>
-</item>
-<item>
-<title>11月14日 (4/5) Experience-Handoff Reinforcement Learning for Recursive Self-Improvement</title>
-<link>https://arxiv.org/abs/2611.16409</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.16409</guid>
-<description><![CDATA[**作者**：Doyoung Kim 等（纽约大学、KAIST AI）
-
-**总结**：ACE-RL 把“经验交接”本身纳入学习：同一模型分饰 actor、reflector、curator 三角，按 playbook 对未来 rollout 的下游效果给奖励；在等训练算力下，四个 agentic 基准的 held-out 成绩全面超过只训 actor 的 GRPO。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月14日-45经验交接式自改进-11-14)]]></description>
-<pubDate>Sat, 14 Nov 2026 00:54:00 +0000</pubDate>
-</item>
-<item>
-<title>11月14日 (5/5) Outcome-Mass Alignment: Controlling Length-Dependent Trajectory Influence in Multi-Turn LLM Agent Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.16816</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.16816</guid>
-<description><![CDATA[**作者**：Dawei Zhang 等（中国科学院大学、中科院软件所、联想研究院）
-
-**总结**：多轮 agent RL 把轨迹展成多行样本时会算错“账”，失败轨迹展得更长、隐式权重被带偏；OMA 把 outcome 统计与目标质量对齐回唯一源轨迹，ALFWorld 端点成功率提升 7.0–9.4 个百分点，WebShop-SOL 成功 nAUC 从 0.399 提升到 0.511。
-
-**今日点评**：今日五篇都指向同一个方向：RL 训练的提效正在从“堆算力”转向“修机制”——NOPO 只用负样本、LGPO 砍掉重要性比率、OMA 修好多轮记账，都是在不加算力的前提下把训练做得更干净、更便宜；而两篇 agent 论文（决策模型当老师、经验交接）则提醒我们，奖励信号与经验本身同样值得优化。最值得马上试的是 LGPO 与 OMA：一个省一次前向，一个修一次记账，都是改动小、收益明确的工程改进。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月14日-55多轮轨迹权重对齐-11-14)]]></description>
-<pubDate>Sat, 14 Nov 2026 00:54:00 +0000</pubDate>
-</item>
-<item>
 <title>11月15日 (1/5) Indic-Task Gains and Regressions after Reinforcement Learning</title>
 <link>https://arxiv.org/abs/2611.16228</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.16228</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月13日-55弱评委过程奖励-12-13)]]></description>
 <pubDate>Sun, 13 Dec 2026 00:51:36 GMT</pubDate>
+</item>
+<item>
+<title>12月14日 (1/5) From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking</title>
+<link>https://arxiv.org/abs/2612.17179</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.17179</guid>
+<description><![CDATA[**作者**：Cristian Gutierrez-Gomez 等（Barcelona Supercomputing Center、Universitat Politècnica de Catalunya）
+
+**总结**：CheckmateRTL 用程序化生成的网表级变异种群构造故障版本，配合离线蒸馏与六个可验证奖励的 RLVR，把 SystemVerilog testbench 生成从刷覆盖率推进到能查功能错误。27B 模型 CVDP 功能检查 pass@1 达 36.2%，领先 753B/1T 前沿模型 12.8 个百分点；去掉检查奖励该项从 23.0% 塌到 0.4%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月14日-1527B验证超千亿模型-12-14)]]></description>
+<pubDate>Mon, 14 Dec 2026 00:50:10 GMT</pubDate>
+</item>
+<item>
+<title>12月14日 (2/5) Unlocking Compositional Visual Generation via Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.16496</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.16496</guid>
+<description><![CDATA[**作者**：Jialuo Li 等（Georgia Tech）
+
+**总结**：Imago 系统审计组合式文生图在线 RL 的奖励、语料、采样三轴：零样本概率加权奖励 ProbScore 避免偏好奖励的 reward hacking，场景图语料短→长课程胜朴素混合，前缀共享树采样每步加速 1.45–1.64 倍、梯度方差约减半。6B/8B 达开源 SOTA 并逼近 Nano-Banana 2。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月14日-25组合生成RL全配方-12-14)]]></description>
+<pubDate>Mon, 14 Dec 2026 00:50:10 GMT</pubDate>
+</item>
+<item>
+<title>12月14日 (3/5) Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use</title>
+<link>https://arxiv.org/abs/2612.15470</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.15470</guid>
+<description><![CDATA[**作者**：Xvyuan Liu 等（清华大学、Manifold AI、中关村学院）
+
+**总结**：Phycoder 以恒定 Markov 状态与物理回执替代全历史转录，用 SA-HDPO 状态对齐信用分配与 50/50 思考-动作梯度平衡，从 27B 基座零演示训出原生机器人智能体。LIBERO 达 75.0% 胜 PEAR，仅用 3.1k H100 GPU 小时，算力省 10 倍以上、轮次少 6.8 倍。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月14日-35机器人RL省十倍算力-12-14)]]></description>
+<pubDate>Mon, 14 Dec 2026 00:50:10 GMT</pubDate>
+</item>
+<item>
+<title>12月14日 (4/5) EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator</title>
+<link>https://arxiv.org/abs/2612.15347</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.15347</guid>
+<description><![CDATA[**作者**：Ziyan Jiang 等
+
+**总结**：EvoHint 把提示生成变成可学习问题：生成器以智能体自身尝试为条件、从持久记忆检索改写提示，用后续尝试奖励训练，与智能体交替共进化，推理时可摘除。智能体任务最高 +5.6 个百分点、数学推理平均最高 +3.1 个百分点，WebShop 上胜 GPT-5.5 提示生成器。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月14日-45提示生成器共进化-12-14)]]></description>
+<pubDate>Mon, 14 Dec 2026 00:50:10 GMT</pubDate>
+</item>
+<item>
+<title>12月14日 (5/5) When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation</title>
+<link>https://arxiv.org/abs/2612.16742</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.16742</guid>
+<description><![CDATA[**作者**：Jiawei Xin 等（独立研究者、中国石油西南油气田公司）
+
+**总结**：生产环境实证：放宽评分严格度让命中 +32.3%，而方法差距仅 0–4 题；换 rubric 翻转 46.8% 判定，准则分歧 39.4% 远超采样 13.1% 与模型家族 12.1%，且准则会被写进权重（LoRA 分歧 74.8%）。作者提出程序化事实→银标准→多家族一致性的三层参考架构。
+
+**今日点评**：今日五篇一条暗线：监督信号的构造决定 RL 上限。CheckmateRTL 用变异种群把「查错」做成可验证奖励，27B 越级胜千亿模型；Imago 说明奖励选错会 hack、语料与采样同样是设计变量；Phycoder 把状态压成回执、梯度还给动作 token，算力降一个数量级；EvoHint 让提示本身被奖励塑造、与智能体共进化。而最后一篇是刹车片：尺子不稳时，前面所有增益都可能测错——报数字前先审计评估。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月14日-55增益可能在尺子里-12-14)]]></description>
+<pubDate>Mon, 14 Dec 2026 00:50:10 GMT</pubDate>
 </item>
 </channel>
 </rss>
