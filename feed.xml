@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月15日 (1/5) Indic-Task Gains and Regressions after Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.16228</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.16228</guid>
-<description><![CDATA[**作者**：Sutanshu Saksena Raj 等（Gnani.AI）
-
-**总结**：Gnani.AI 对 30B-A3B 混合专家模型做 GRPO，MATH 从 48.69 涨到 84.76（+36.07 分），但印度语段落问答 F1 跌 19.32 分，主因是模型改用英文作答（英文答案占比 8.7%→91.7%）。第二轮加入语言奖励后印度语任务大幅回升，但 MMLU-Pro 与 LiveCodeBench 又出现两位数下滑。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月15日-15多语-RL-的得与失-11-15)]]></description>
-<pubDate>Sun, 15 Nov 2026 01:00:41 +0000</pubDate>
-</item>
-<item>
-<title>11月15日 (2/5) Honesty Is a Race: Predicting When Verifiable-Reward RL Teaches a Model to Bluff</title>
-<link>https://arxiv.org/abs/2611.15779</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.15779</guid>
-<description><![CDATA[**作者**：Nathaniel Bottman 等（Incubilate、马萨诸塞大学阿默斯特分校）
-
-**总结**：期望收益相同的两种奖励能把 GRPO 推向相反结局，作者给出判据 p̃r/b > 1+κ：高于阈值模型更诚实，低于则走向 bluffing。pr/b=3 时模型把约一半正确程序判为有 bug，而先慷慨、后削减的奖励 schedule 能把诚实度稳定在 67% 以上。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月15日-25诚实是一场竞赛-11-15)]]></description>
-<pubDate>Sun, 15 Nov 2026 01:00:41 +0000</pubDate>
-</item>
-<item>
-<title>11月15日 (3/5) The Illusion of Diversity: Aligning LLM Exploration via Effective Entropy</title>
-<link>https://arxiv.org/abs/2611.15493</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.15493</guid>
-<description><![CDATA[**作者**：Xiaoliang Fu 等（复旦大学、美团、清华大学、北京大学、中国科学技术大学）
-
-**总结**：现有熵奖励分不清有效探索与胡言乱语，作者提出只在正确轨迹子空间里算熵的有效熵；据此做的 VEPO 在六个数学基准上全面超过 GRPO，1.5B 模型平均分 48.4→50.6，7B 模型 58.9→61.1。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月15日-35有效熵治探索幻觉-11-15)]]></description>
-<pubDate>Sun, 15 Nov 2026 01:00:41 +0000</pubDate>
-</item>
-<item>
-<title>11月15日 (4/5) Knowledge in the Harness, Reliability in the Weights: Teacher-Free Co-Evolution of an LLM Agent</title>
-<link>https://arxiv.org/abs/2611.15268</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.15268</guid>
-<description><![CDATA[**作者**：Yujia Zhang 等（Brightendata）
-
-**总结**：不用更强教师模型，Gemma 4 12B 靠部署日志自我进化：harness 里的规则补政策知识、GRPO 练出的 LoRA 保执行稳定，两轮后 τ²-bench 零售 pass¹ +12.5、航空 +19.5，基本追平 GPT-5.6、Claude Sonnet 5、GLM-5.2，每对话成本不到 0.01 美元。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月15日-45无教师智能体共进化-11-15)]]></description>
-<pubDate>Sun, 15 Nov 2026 01:00:41 +0000</pubDate>
-</item>
-<item>
-<title>11月15日 (5/5) Adaptive Entropy-Sparing for Efficient Reasoning</title>
-<link>https://arxiv.org/abs/2611.11901</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.11901</guid>
-<description><![CDATA[**作者**：Cong Jiang 等（哈尔滨工业大学（深圳）、Shenzhen Loop Area Institute）
-
-**总结**：大推理模型爱过度思考，均匀罚长度会误伤关键步骤；AES 只惩罚过长后缀里的高熵 token，数学推理长度最多减少 52.9%，平均准确率反升最高 3.8%。而均匀罚长度的 Efficient Reason 在同等省长度下准确率掉 2.0%。
-
-**今日点评**：今天 5 篇有个共同主题：RL 的度比量重要——奖励给多少、熵算在哪、长度罚哪段、语言往哪偏，细节决定模型是变强还是走偏。VEPO 与 AES 都是把干预做精做小的代表：前者只在正确轨迹里算熵，后者只罚多余后缀的高熵 token，都拿到了又准又省的双赢；诚实是一场竞赛则从理论上给了 RLVR 奖励设计一条可检验的红线（p̃r/b > 1+κ）；多语 RL 与无教师共进化两篇提醒我们，评测口径（翻译版 vs 本土版基准、pass¹ vs pass⁴）会直接改写结论。做 RL 训练的读者，建议优先读 VEPO 与诚实是一场竞赛。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月15日-55熵稀疏治过度思考-11-15)]]></description>
-<pubDate>Sun, 15 Nov 2026 01:00:41 +0000</pubDate>
-</item>
-<item>
 <title>11月16日 (1/5) LoCoJAX: Host-Local Coordination for Small-Model RL on TPUs</title>
 <link>https://arxiv.org/abs/2611.16301</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.16301</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月14日-55增益可能在尺子里-12-14)]]></description>
 <pubDate>Mon, 14 Dec 2026 00:50:10 GMT</pubDate>
+</item>
+<item>
+<title>12月15日 (1/5) Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</title>
+<link>https://arxiv.org/abs/2612.18943</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.18943</guid>
+<description><![CDATA[**作者**：Shengming Yin 等（Qwen-Image Team）
+
+**总结**：7B 开源图像基础模型统一文生图、单/多图编辑与透明生成/编辑：latent-aligned RGB/RGBA VAE 让 raster RL 提质与透明训练解耦，再用 on-policy distillation 合并，绕开无 RGBA 奖励的难题。LMArena 文生图与单图编辑均为开源第一，8 张参考图编辑端到端加速 6.70×。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月15日-15Qwen图像统一生成-12-15)]]></description>
+<pubDate>Tue, 15 Dec 2026 00:50:54 +0000</pubDate>
+</item>
+<item>
+<title>12月15日 (2/5) Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL</title>
+<link>https://arxiv.org/abs/2612.18291</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.18291</guid>
+<description><![CDATA[**作者**：Lejs Behric
+
+**总结**：指出低精度 RL 的隐藏失配：round-to-nearest 让 FP32 master weights 的小更新在同步到 served weights 时全部丢失，4-bit 权重 250 步零变化。只改 weight sync 的舍入为 stochastic rounding，26B Inkling 2 Mini 在 NVFP4/MXFP8 发布格式下端到端异步 RL，增益与最佳 16-bit 相当，rollout 权重显存少 2.75×、decode 约快一倍。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月15日-25随机舍入救活低精度RL-12-15)]]></description>
+<pubDate>Tue, 15 Dec 2026 00:50:54 +0000</pubDate>
+</item>
+<item>
+<title>12月15日 (3/5) Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool</title>
+<link>https://arxiv.org/abs/2612.18092</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.18092</guid>
+<description><![CDATA[**作者**：Xi Wang 等（UC Merced、USC、Micron、POSTECH、UNIST）
+
+**总结**：把 RL 权重同步从 transfer 改为 sharing：CXL 内存池中一份权重同时作 trainer offload 与共享层，rollout 只读自己的 shard 或变化元素。真实 CXL 硬件上同步相对 broadcast/稀疏基线最高快 4.0–5.2× 与 7.8–109×，但对最强 P2P 基线与 72B 端到端并不总占优。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月15日-35CXL权重共享同步-12-15)]]></description>
+<pubDate>Tue, 15 Dec 2026 00:50:54 +0000</pubDate>
+</item>
+<item>
+<title>12月15日 (4/5) RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design</title>
+<link>https://arxiv.org/abs/2612.18215</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.18215</guid>
+<description><![CDATA[**作者**：Junyi Chen 等（小红书、上海交通大学、北京大学、电子科技大学）
+
+**总结**：小红书生产 RL 栈的递归自改进：跨运行记忆 + 自演化多智能体 workflow + 引擎内热调优，消除占试错时间 34%–86% 的冷重启税。8×H800 生产 DAPO 达 1.34×（MFU 46.8%），Inkling-2-Mini 新模型接入 3.18×，自主数据构造让 Qwen3-0.6B 的 SQuAD F1 升至 36.92%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月15日-45小红书RL基础设施自演化-12-15)]]></description>
+<pubDate>Tue, 15 Dec 2026 00:50:54 +0000</pubDate>
+</item>
+<item>
+<title>12月15日 (5/5) Budget-Distribution Reinforcement Learning (BDRL)</title>
+<link>https://arxiv.org/abs/2612.18022</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.18022</guid>
+<description><![CDATA[**作者**：Xiaomin Li 等（Microsoft）
+
+**总结**：把 RLVR 目标从 pass@1 推广为 test-time sampling budget 分布下的期望 pass@K，梯度随预算增大转向困难 prompt，统一 GRPO、pass@k 与 MaxRL。Qwen3-4B BeyondAIME 上 BDRL-K8 以与 GRPO 相当的 pass@1（9.59% vs 9.42%）把 pass@4096 从 55.00% 拉到 83.00%，治覆盖率塌缩。
+
+**今日点评**：今日五篇拼出 RL 后训练的四层提效图：目标层 BDRL 按部署采样预算训练，合并层 Qwen-Image-2.1 用 OPD 缝合 RL 专家与透明能力，数值层随机舍入揭示 master→served 隐藏失配，系统层 Unison 与 RedRSI-RL 分别攻权重同步与冷重启税。提效杠杆越来越多在训练回路的接口上，而非模型本身。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月15日-55按采样预算训练RL-12-15)]]></description>
+<pubDate>Tue, 15 Dec 2026 00:50:54 +0000</pubDate>
 </item>
 </channel>
 </rss>
