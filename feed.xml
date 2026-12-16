@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月16日 (1/5) LoCoJAX: Host-Local Coordination for Small-Model RL on TPUs</title>
-<link>https://arxiv.org/abs/2611.16301</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.16301</guid>
-<description><![CDATA[**作者**：Loki Chen 等（Meta）
-
-**总结**：Meta 针对 TPU 上小模型 RL 训练的协调开销问题提出 LoCoJAX，把 rollout 与奖励计算本地化到每个 host、只做全局同步训练。Qwen3-0.6B 上每步比调优后的 Pathways 基线快 1.3–3.6 倍，GSM8K 上用 8 卡就跑赢了基线用 64 卡的单步耗时。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月16日-15小模型-RL-提速-36-倍-11-16)]]></description>
-<pubDate>Mon, 16 Nov 2026 01:05:08 GMT</pubDate>
-</item>
-<item>
-<title>11月16日 (2/5) The Value of Thinking: Learning When to Reason in Hybrid Decision Models</title>
-<link>https://arxiv.org/abs/2611.16961</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.16961</guid>
-<description><![CDATA[**作者**：Zhengxu Yu 等（华为诺亚方舟实验室、利物浦大学、伦敦大学学院）
-
-**总结**：华为诺亚方舟实验室等提出混合决策模型 HDM，同一个冻结 backbone 要么一次前向直接作答（零 token），要么在“思考价值”超过定价时才展开完整推理。JevBench 上 HDM-4B 以 0.857 分超过 Jev 的 0.851，中位延迟从 0.652 秒降到 0.179 秒。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月16日-25学会何时值得思考-11-16)]]></description>
-<pubDate>Mon, 16 Nov 2026 01:05:08 GMT</pubDate>
-</item>
-<item>
-<title>11月16日 (3/5) From Delegation to Coordination: Learning Efficient Multi-Agent Deep Research</title>
-<link>https://arxiv.org/abs/2611.17041</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.17041</guid>
-<description><![CDATA[**作者**：Yuyang Wu 等（蚂蚁集团、电子科技大学、浙江大学、东南大学）
-
-**总结**：蚂蚁集团等提出 LEAD-RL，主、子智能体共享同一策略联合训练，用评审 rubric 给每份子智能体报告打贡献分、门控团队优势的分配。BrowseComp 上比共享团队信用的联合训练准确率提高 2.49 个百分点、关键路径成本降低 24.5%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月16日-35多智能体委派提效-11-16)]]></description>
-<pubDate>Mon, 16 Nov 2026 01:05:08 GMT</pubDate>
-</item>
-<item>
-<title>11月16日 (4/5) Safety as a Budget: Calibrating the Control Channel of Constrained GRPO for Vision-Language Models</title>
-<link>https://arxiv.org/abs/2611.16628</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.16628</guid>
-<description><![CDATA[**作者**：Bo Han（兰州大学）
-
-**总结**：兰州大学把 VLM 安全表述为两个预算，用拉格朗日乘子在约束 GRPO 内执行，并修复了评分器均值偏差与组内标准化抵消乘子这两处失效。Qwen3-VL-2B 上 held-out 有害率从标准 GRPO 的 8.9% 降到 4.8%，过度拒答至多 2%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月16日-45约束-GRPO-安全预算-11-16)]]></description>
-<pubDate>Mon, 16 Nov 2026 01:05:08 GMT</pubDate>
-</item>
-<item>
-<title>11月16日 (5/5) StateAlign: Internalizing State-Aware Decision-Making for Reliable Multi-Turn Tool Agents via Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.16304</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.16304</guid>
-<description><![CDATA[**作者**：Zhexi Lu 等（伦萨勒理工学院、IBM Research）
-
-**总结**：伦萨勒理工学院与 IBM Research 提出 StateAlign，把任务状态显式建出来，用状态对比 RL 让智能体按当前状态做不同的事。Qwen3-8B 上 BFCL v4 多轮准确率从 45.5% 提升到 55.2%，无工具幻觉率从 62.2% 降到 56.1%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月16日-55工具智能体状态对齐-11-16)
-
-**今日点评**：今天五篇的共同点：RL 训练正在从“堆奖励、拼规模”转向“把训练过程本身算清楚”——Meta 在 TPU 上抠协调开销、华为诺亚让模型自己决定值不值得想、蚂蚁给多智能体信用记账、兰大把安全写成预算、IBM 与 RPI 让智能体先看清状态再动手。效率与可靠性正在成为 RL 的主线，而不是事后补丁。]]></description>
-<pubDate>Mon, 16 Nov 2026 01:05:08 GMT</pubDate>
-</item>
-<item>
 <title>11月17日 (1/5) TIDE: Reclaiming Lost Performance In On-Policy Reinforcement Learning</title>
 <link>https://arxiv.org/abs/2611.17924</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.17924</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月15日-55按采样预算训练RL-12-15)]]></description>
 <pubDate>Tue, 15 Dec 2026 00:50:54 +0000</pubDate>
+</item>
+<item>
+<title>12月16日 (1/5) ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</title>
+<link>https://arxiv.org/abs/2612.21970</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.21970</guid>
+<description><![CDATA[**作者**：Yichuan Wang 等（Meta Superintelligence Labs、UC Berkeley、Princeton University）
+
+**总结**：固定任务集会随策略变强而失效：太简单的与够不着的都不给信号。ArtRL 让 coding agent 在线改写无信号任务的指令、环境、参考解与验证器，配合两级任务记忆校准难度、解耦盲写验证器防作弊、异步刷新零 wall-clock 开销。仅 1,235 个种子任务纯 RL，Qwen3.5-9B 在 Terminal-Bench 2.1 上 22.2%→40.2%，固定任务 RL 仅 31.0%，且 reward hacking 最少。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月16日-15任务在线改写提效-12-16)]]></description>
+<pubDate>Wed, 16 Dec 2026 00:49:11 +0000</pubDate>
+</item>
+<item>
+<title>12月16日 (2/5) When to Remember: Working-Set Scheduling for Agentic RL Rollouts</title>
+<link>https://arxiv.org/abs/2612.22039</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.22039</guid>
+<description><![CDATA[**作者**：Tianqi Xu 等（Qwen Business Unit of Alibaba、Carnegie Mellon University、Zhejiang University）
+
+**总结**：阿里 Qwen 团队的 QwenKeep 是 agentic RL rollout 的两阶段工作集调度器：早期偏 decode 并发，上下文变长、状态重建变贵后切换到 cache-first 准入，并用 KV cache 与 recurrent state 双预算界定受保护工作集。在 SGLang 上、Qwen3.5-397B 上相对 SGLang Model Gateway 在四个基准分别加速 1.76×、3.71×、2.02×、1.08×。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月16日-25Rollout工作集调度-12-16)]]></description>
+<pubDate>Wed, 16 Dec 2026 00:49:11 +0000</pubDate>
+</item>
+<item>
+<title>12月16日 (3/5) Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents</title>
+<link>https://arxiv.org/abs/2612.22025</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.22025</guid>
+<description><![CDATA[**作者**：Nanbeige Lab 等（Boss Zhipin）
+
+**总结**：3B 非 embedding 参数的 Looped Transformer 紧凑 agent 模型，核心是在 SFT 与 RL 之间插入以 33B 为教师的 reward-weighted OPD：学生自生成回合上的稠密 token 级蒸馏叠加 response 级 reward 加权，数据侧上采样关键/困难/易错回合、过滤低价值回合。论文称 41 个基准全面领先 ≤4B 基线并总体压过 9B/15B 模型，OPD 增益大于随后 RL 且可叠加（绝对数字跨报告协议不可比，见笔记点评）。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月16日-353B模型OPD蒸馏-12-16)]]></description>
+<pubDate>Wed, 16 Dec 2026 00:49:11 +0000</pubDate>
+</item>
+<item>
+<title>12月16日 (4/5) Rescuing Zero-Gradient Groups in Agent Reinforcement Learning through Execution-Certified Hindsight Relabeling</title>
+<link>https://arxiv.org/abs/2612.22000</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.22000</guid>
+<description><![CDATA[**作者**：Xiaotang Shang 等（北京邮电大学）
+
+**总结**：软件工程 agent RL 中 60%–80% rollout 失败、全失败组在 GRPO 下零梯度。RESCUE 只回收被执行认证的失败：patch 的行为改变须被独立实现复现，再反向构造成合成 issue 走独立 hindsight 通道。回收 11.7% 失败 rollout、救回 23.5% 全失败组，7B 在 SWE-bench Verified 子集 14.1%→18.2%，达基线最终水平只需 0.61× rollout。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月16日-45零梯度组回收-12-16)]]></description>
+<pubDate>Wed, 16 Dec 2026 00:49:11 +0000</pubDate>
+</item>
+<item>
+<title>12月16日 (5/5) ST-DAG: Verified State-Transition DAG for Efficient Agentic Reinforcement Learning Rollouts</title>
+<link>https://arxiv.org/abs/2612.21412</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.21412</guid>
+<description><![CDATA[**作者**：Haoyuan Xu 等（哈尔滨工业大学、美团、鹏城实验室）
+
+**总结**：同任务 sibling rollout 的有状态工具重复执行是 agentic RL 的主要服务成本。ST-DAG 把工具执行组织成经验证的状态转移 DAG：不同调用历史到达等价工具状态即可复用，转移经隔离副本重放验证后才入库，并发同转移请求合并。六个基准工具服务加速最高 3.958×（vs 无缓存）、1.697×（vs 精确历史缓存），零结果不匹配、奖励无退化。
+
+**今日点评**：五篇拼出一条完整的 agentic RL 提效链——ArtRL 改任务让每条 rollout 都有信号，RESCUE 把零梯度的失败组回收成数据，QwenKeep 调度模型状态、ST-DAG 复用工具执行，两头压 rollout 成本，Nanbeige 则示范 OPD 作为 SFT 与 RL 之间的中间层。算法创新在退潮，数据与系统工程成为主战场；同时提醒，跨报告的基准绝对数字（如 3B 报 68.57 的 Terminal-Bench）协议不可比，看方法与消融，别只看榜。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月16日-55工具状态DAG复用-12-16)]]></description>
+<pubDate>Wed, 16 Dec 2026 00:49:11 +0000</pubDate>
 </item>
 </channel>
 </rss>
