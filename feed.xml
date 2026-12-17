@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月17日 (1/5) TIDE: Reclaiming Lost Performance In On-Policy Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.17924</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.17924</guid>
-<description><![CDATA[**作者**：Mathew Jacob 等（华盛顿大学、布朗大学、加州大学伯克利分校、纽约大学）
-
-**总结**：同址同步 RL 后训练中，长尾 rollout 让 GPU 空闲最高占总运行时间的 30%、整体利用率仅 56.6%。TIDE 在保持 on-policy 语义的前提下动态转用 rollout GPU 做训练并迁移长尾 rollout，端到端提速最高 1.36 倍，达到最优吞吐的 97%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月17日-15同址-RL-长尾提速-11-17-3)]]></description>
-<pubDate>Tue, 17 Nov 2026 00:58:19 GMT</pubDate>
-</item>
-<item>
-<title>11月17日 (2/5) AutoRL: A Multi-Agent System towards Autonomous Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.17790</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.17790</guid>
-<description><![CDATA[**作者**：Simon Tang 等（美团、香港中文大学、上海科技大学、复旦大学）
-
-**总结**：多智能体系统 AutoRL 让 Perceptors、Proposers 与 Orchestrator 分工值守 RL 训练，可在线热更新或检查点恢复修正配方。Qwen3-4B 上 9 个基准全部超过静态 GRPO，AIME 2024 从 46.67% 提到 66.67%，并支撑了 14.7 天无人值守的编码智能体长跑。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月17日-25RL-训练自动驾驶员-11-17)]]></description>
-<pubDate>Tue, 17 Nov 2026 00:58:19 GMT</pubDate>
-</item>
-<item>
-<title>11月17日 (3/5) ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL</title>
-<link>https://arxiv.org/abs/2611.18533</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.18533</guid>
-<description><![CDATA[**作者**：Zelin He 等（宾夕法尼亚州立大学、LinkedIn、加州大学圣塔芭芭拉分校）
-
-**总结**：该工作把智能体 RL 的 harness 改成可从数据学习、随训练演化的程序，含 Compression 与 Steering 两个组件。CodeSearch 上相对固定支架基线提升 14–24%，在 1.5B–8B 模型上均有效。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月17日-35智能体支架可演化-11-17)]]></description>
-<pubDate>Tue, 17 Nov 2026 00:58:19 GMT</pubDate>
-</item>
-<item>
-<title>11月17日 (4/5) ARCHER: From Rationale Imitation to Executable Reasoning in Small Language Models</title>
-<link>https://arxiv.org/abs/2611.18494</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.18494</guid>
-<description><![CDATA[**作者**：Dhruv Dixit 等（史蒂文斯理工学院）
-
-**总结**：ARCHER 让小模型把数学推理写成可执行的动作轨迹，TRACE 编译 CoT 做 SFT，HiGRA 再以分层门控奖励做 RL 优化。5 个 sub-10B 骨干宏平均比最强工具基线高 5.51 个百分点，MATH-500 提升 8.95 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月17日-45小模型可执行推理-11-17-2)]]></description>
-<pubDate>Tue, 17 Nov 2026 00:58:19 GMT</pubDate>
-</item>
-<item>
-<title>11月17日 (5/5) PaperCritic: Training AI Reviewers to Assess the Soundness of Papers</title>
-<link>https://arxiv.org/abs/2611.17834</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.17834</guid>
-<description><![CDATA[**作者**：Hyun Ryu 等（KAIST AI、卡内基梅隆大学、LG AI Research）
-
-**总结**：PaperCritic 只评论文严谨性，以精确率与召回率的 F1 作 RL 奖励训练 4B 审稿模型。域内 macro F1 45.1，超过 Claude Opus 5 与 DeepSeek-V4-Flash，且能迁移到 Nature 系列论文与代码、法律、故事写作评审。
-
-**今日点评**：今日五篇覆盖了 RL 训练效率的三个层面：TIDE 回收 GPU 小时，AutoRL 与 ModHarness-RL 把训练监督与支架本身自动化、可学习化，ARCHER 与 PaperCritic 则展示了奖励设计的新空间（可执行轨迹、评审 F1）。共同点是把原来靠人手调的东西变成可学习、可度量的对象。值得跟进的是 TIDE 的开源落地与 AutoRL 的长跑记录能否复现。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月17日-55RL-训练-AI-审稿人-11-17-2)]]></description>
-<pubDate>Tue, 17 Nov 2026 00:58:19 GMT</pubDate>
-</item>
-<item>
 <title>11月18日 (1/5) ViRA: Toward Ultra-High-Resolution Visual Agents via Cross-Input Relative Policy Optimization</title>
 <link>https://arxiv.org/abs/2611.21605</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.21605</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月16日-55工具状态DAG复用-12-16)]]></description>
 <pubDate>Wed, 16 Dec 2026 00:49:11 +0000</pubDate>
+</item>
+<item>
+<title>12月17日 (1/5) Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration RL</title>
+<link>https://arxiv.org/abs/2612.24687</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.24687</guid>
+<description><![CDATA[**作者**：Zijing Zhang 等（Microsoft Research Asia、北京大学）
+
+**总结**：MORL 让共享策略在多种结构不同的编排下联合做 RL（每种编排独立 GRPO 分组），并用 Discounted-UCB 动态分配 rollout 预算。7 个 Search QA 基准平均比 rollout 对齐的单一编排基线高 5.3 EM 分，OOD 多跳 Bamboogle +7.8、MuSiQue +5.7，ALFWorld 与 WebShop 亦一致提升。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月17日-15多编排RL破单一框架-12-17)]]></description>
+<pubDate>Thu, 17 Dec 2026 00:49:05 +0000</pubDate>
+</item>
+<item>
+<title>12月17日 (2/5) Hinge: Learning Efficient Long-Horizon Software Agents from Compaction Boundaries</title>
+<link>https://arxiv.org/abs/2612.23859</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.23859</guid>
+<description><![CDATA[**作者**：Chenghao Sun 等（阿里巴巴、中国科学院深圳先进技术研究院、清华大学、上海交通大学）
+
+**总结**：Hinge 把上下文压缩边界当作对照点，从同一压缩前历史分支采样后续轨迹，分离历史与后续决策的信用。Qwen3.5-9B 在 SWE-bench Verified 达 52.40%，三基准均超 CompactionRL 与 GRPO，共同解出任务上少用 30.7–39.1% 环境动作。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月17日-25压缩边界做信用分配-12-17)]]></description>
+<pubDate>Thu, 17 Dec 2026 00:49:05 +0000</pubDate>
+</item>
+<item>
+<title>12月17日 (3/5) Reasoning Geometry Guides Agentic Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.24136</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.24136</guid>
+<description><![CDATA[**作者**：Yanbiao Ma 等
+
+**总结**：GEMTA 用内部表征的流形几何分数调制每个工具调用轮次的优势，无需人工步骤标注。两个模型家族、六个多轮 agent 基准全部 12 组评测超过基座与纯结果 RL，最大增益 10.24 分，输出 token 最多降 40.3%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月17日-35推理几何调制优势-12-17)]]></description>
+<pubDate>Thu, 17 Dec 2026 00:49:05 +0000</pubDate>
+</item>
+<item>
+<title>12月17日 (4/5) Merging RL Experts: Skills Add, Drifts Compound</title>
+<link>https://arxiv.org/abs/2612.24751</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.24751</guid>
+<description><![CDATA[**作者**：Fadhel Ayed 等（华为巴黎研究中心）
+
+**总结**：独立训练的 RL 专家直接相加合并时技能大体保留，但对基座的漂移超可加，达各专家 KL 之和的 1.21–1.97 倍，且集中在少量共享高敏感坐标。把这些坐标回退到基座值可降漂移 60–80%，基本保留合并收益。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月17日-45RL专家合并漂移-12-17)]]></description>
+<pubDate>Thu, 17 Dec 2026 00:49:05 +0000</pubDate>
+</item>
+<item>
+<title>12月17日 (5/5) The Fidelity-Resolution Principle: When Fine-Grained Credit Helps or Hurts Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.24328</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.24328</guid>
+<description><![CDATA[**作者**：Giuseppe Ettorre 等（Alomana）
+
+**总结**：细粒度信用是否有益取决于价值估计器在该分辨率下的保真度与误差结构，不存在普适精度阈值。受控 MDP 中保真度 0.05 时局部信用八环境全差于无 critic 训练；数学推理 critic 的转移值相关仅 0.106，低于交叉区间。
+
+**今日点评**：今日五篇主线是信用分配的粒度之争：MORL、Hinge、GEMTA 都在把信号切细，保真–分辨率原理则提醒估计器不够准时切细反而有害；专家合并的漂移研究补上了分域 RL 的代价账。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月17日-55信用分辨率的保真限-12-17)]]></description>
+<pubDate>Thu, 17 Dec 2026 00:49:05 +0000</pubDate>
 </item>
 </channel>
 </rss>
