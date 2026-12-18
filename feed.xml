@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月18日 (1/5) ViRA: Toward Ultra-High-Resolution Visual Agents via Cross-Input Relative Policy Optimization</title>
-<link>https://arxiv.org/abs/2611.21605</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.21605</guid>
-<description><![CDATA[**作者**：Huawei Lin 等（罗彻斯特理工学院、普渡大学、犹他大学、NVIDIA）
-
-**总结**：针对超高分辨率视觉智能体凭常识猜答案的问题，提出 CrossRPO：在对比集上训练，同一问题配多个仅证据区域不同的图像版本，只有读到证据才能整组答对。仅约 3,500 条训练数据，ViRA-Bench 集准确率达 63.3%，超过 GRPO 的 59.3%；ViRA-27B 在多数基准上超过最高思考档位的 Claude Haiku 5.5 与 GPT-6-Luna。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月18日-15视觉智能体对比集RL-11-18-4)]]></description>
-<pubDate>Wed, 18 Nov 2026 01:02:55 +0000</pubDate>
-</item>
-<item>
-<title>11月18日 (2/5) K2-Horizon: A Frontier Fleet of Open Source Language Models</title>
-<link>https://arxiv.org/abs/2611.21003</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.21003</guid>
-<description><![CDATA[**作者**：K2 Team（Institute of Foundation Models）
-
-**总结**：月之暗面基础模型研究院开源 6 个模型（0.9B 密模型至 375B-A23B MoE），22T token 预训练语料、约 10T 合成数据与 RL 训练栈 RL360 全部公开。7B 模型在 SWE-bench Verified 上达 72.4%，远超同级 Qwen3.5-9B 的 50.8%；Uno 扩散适配器可无损加速解码最高 2.2 倍。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月18日-25K2开源旗舰模型群-11-18)]]></description>
-<pubDate>Wed, 18 Nov 2026 01:02:55 +0000</pubDate>
-</item>
-<item>
-<title>11月18日 (3/5) Where Should LLM Agents Adapt at Test Time? In Context, in Weights, or Both</title>
-<link>https://arxiv.org/abs/2611.19700</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.19700</guid>
-<description><![CDATA[**作者**：Parsa Mirtaheri 等（Apple）
-
-**总结**：Apple 的研究比较智能体测试时适应的两条路：把经验放进上下文（ICL）与用 GRPO 更新权重。单用 ICL 就把四环境平均成功率从 28.8% 提升到 49.4%，再叠加 GRPO 达到最高的 51.6%；SDPO 效果不稳定。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月18日-35智能体测试时适应-11-18)]]></description>
-<pubDate>Wed, 18 Nov 2026 01:02:55 +0000</pubDate>
-</item>
-<item>
-<title>11月18日 (4/5) GPRM: Global Perspective Process Reward Model</title>
-<link>https://arxiv.org/abs/2611.20755</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.20755</guid>
-<description><![CDATA[**作者**：Zifan Zhang 等（武汉大学、上海交通大学、阿里巴巴）
-
-**总结**：阿里巴巴等提出全局视角过程奖励模型，同时看历史步骤、当前步骤与未来步骤，从回顾、展望、自查、目标对齐四个维度评估每一步。4B 模型在 PRMBench 上 73.9、ProcessBench 上 74.3，超过 GPT-4o 的 66.8 与 61.9；GRPO 相对 SFT 再提升 1.0 与 2.0 分。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月18日-45全局视角过程奖励模型-11-18-2)]]></description>
-<pubDate>Wed, 18 Nov 2026 01:02:55 +0000</pubDate>
-</item>
-<item>
-<title>11月18日 (5/5) Stochastic Self-Distillation for Flow-Based Vision-Language-Action Models</title>
-<link>https://arxiv.org/abs/2611.20460</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.20460</guid>
-<description><![CDATA[**作者**：Jingru Guo 等（帝国理工学院）
-
-**总结**：帝国理工把 π0 流匹配动作头自蒸馏成随机单步策略，动作头前向提速 7.7 倍，零方差 rollout 组占比从 63% 降至 35%。GRPO 后训练后 π0.5 在 LIBERO 上成功率达 93.0%，相对检查点提升 20.6%，超过 π_RL 的四步 GRPO 策略。
-
-**今日点评**：今日五篇的共同主线：让 RL 训练更高效、更可信。CrossRPO 用对比集堵住奖励漏洞，GPRM 用全局视角做过程奖励，VLA-SSD 用单步蒸馏换采样多样性与速度，Apple 的研究给出“上下文+权重”组合适应的实证答案，K2-Horizon 则把整套 RL infra（RL360）连同 22T 语料一起开源。值得注意的是，奖励信号的设计（对比集、四维评估、多验证器）正在成为 RL 提效的主战场，而非单纯堆算力；下个值得盯的点是这些方法在更大规模训练上的表现，以及 RL360 开源后的实际可用性。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月18日-55单步VLA加速GRPO-11-18)]]></description>
-<pubDate>Wed, 18 Nov 2026 01:02:55 +0000</pubDate>
-</item>
-<item>
 <title>11月19日 (1/5) What RL on Expert-Built Tasks Teaches Nemotron 3.5 Super</title>
 <link>https://arxiv.org/abs/2611.22161</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.22161</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月17日-55信用分辨率的保真限-12-17)]]></description>
 <pubDate>Thu, 17 Dec 2026 00:49:05 +0000</pubDate>
+</item>
+<item>
+<title>12月18日 (1/5) MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.27067</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.27067</guid>
+<description><![CDATA[**作者**：Peter Sushko 等（Allen Institute for AI、University of Washington、Carnegie Mellon University）
+
+**总结**：Ai2 全开源视觉网页智能体 MolmoWeb2（2B–27B）：两阶段 SFT 后在真实网站上异步 GRPO，单次调用 LLM judge 作奖励，每步 RL 约快 3 倍。27B 在 Online-Mind2Web 达 75.3%、Odysseys 完美解决 46.0%，RL 使重复循环降约 3.7 倍，少量拒绝数据教会的安全行为在 RL 后基本保持。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月18日-15开源网页智能体RL配方-12-18)]]></description>
+<pubDate>Fri, 18 Dec 2026 00:50:27 GMT</pubDate>
+</item>
+<item>
+<title>12月18日 (2/5) STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.26329</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.26329</guid>
+<description><![CDATA[**作者**：Anxin Tian 等（Huawei, Hong Kong）
+
+**总结**：STIR 修复 GRPO 中无梯度的组：结构化执行证据让教师定位失败分叉点，沙盒回退后由学生自生成修正后缀替换失败槽位，全零组另建共享提示组。Qwen3-14B 在 SWE-bench Verified 达 20.4%（GRPO 17.0%），本地验证高 GRPO 4.38 个百分点，达到 GRPO 峰值的记录步时少 17.5%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月18日-25失败轨迹修复救GRPO-12-18)]]></description>
+<pubDate>Fri, 18 Dec 2026 00:50:27 GMT</pubDate>
+</item>
+<item>
+<title>12月18日 (3/5) Direction-Stratified Distillation: Directional Supervision and Gradient Concentration in On-Policy Distillation</title>
+<link>https://arxiv.org/abs/2612.26111</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.26111</guid>
+<description><![CDATA[**作者**：Jian Xiong 等（百度大模型前沿研究部、复旦大学）
+
+**总结**：OPD 按修正量全局选 token 会系统性偏向负修正，DSD 改为按修正符号分层、层内排名并等比例保留 40%。梯度分析显示 40% 已捕获几乎全部对齐梯度分量、信噪比接近饱和；数学与代码四组设置相对全 token OPD 提升 1.81%–5.96%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月18日-35OPD方向分层蒸馏-12-18)]]></description>
+<pubDate>Fri, 18 Dec 2026 00:50:27 GMT</pubDate>
+</item>
+<item>
+<title>12月18日 (4/5) Learned Rotations for Low-Bandwidth Pipeline-Parallel GRPO</title>
+<link>https://arxiv.org/abs/2612.25732</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.25732</guid>
+<description><![CDATA[**作者**：Paul Janson 等（Concordia University、Mila）
+
+**总结**：低带宽流水线并行 GRPO 中，激进压缩先杀死 rollout 的奖励方差、使组内无对比可学；学习正交编码基把激活能量集中到高精度坐标后，11.46 倍载荷压缩下 MATH-500 avg@8 达 62.4%，接近无压缩的 63.0%（原始基仅 21.2%），混合奖励组约为原始基的 9 倍。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月18日-45低带宽流水线GRPO-12-18)]]></description>
+<pubDate>Fri, 18 Dec 2026 00:50:27 GMT</pubDate>
+</item>
+<item>
+<title>12月18日 (5/5) Can Weight-Space Programming Replace GRPO for LLM Post-Training?</title>
+<link>https://arxiv.org/abs/2612.25872</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.25872</guid>
+<description><![CDATA[**作者**：Kuiye Ding 等（University of Technology Sydney）
+
+**总结**：匹配协议下对比权重空间编程（WSP）与 GRPO，并用 Format-Content Split 拆分格式红利与内容增益：WSP 增益几乎全部来自救回未解析/截断的答案，基座答案已可解析时仅 1/20 设置有提升（GRPO 12/20），且约束解码即可达到同等增益。结论是 WSP 为格式与终止修复，不能替代 GRPO。
+
+**今日点评**：今天五篇的主线是把算力花在真正有梯度的地方：MolmoWeb2 用异步化消除等 rollout 的空转，STIR 把全失败组改造成对比信号，DSD 只保留 40% 方向构成正确的 token，学习旋转基在 11.46 倍压缩下保住混合奖励组；而 WSP 的负结果提醒，涨点也可能只是格式红利。高效 RL 训练的竞争，正从算法公式转向信号质量与系统吞吐。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月18日-55权重编程替代不了GRPO-12-18-2)]]></description>
+<pubDate>Fri, 18 Dec 2026 00:50:27 GMT</pubDate>
 </item>
 </channel>
 </rss>
