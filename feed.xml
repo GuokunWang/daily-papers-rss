@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月20日 (1/5) Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts</title>
-<link>https://arxiv.org/abs/2611.24059</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.24059</guid>
-<description><![CDATA[**作者**：Zhenrui Yue 等（伊利诺伊大学香槟分校、阿贡国家实验室、Amazon）
-
-**总结**：伊利诺伊大学香槟分校团队提出 MRPD：不再为多专家合并重新采样，而是按专家自己的训练顺序回放 RL 日志，在已记录轨迹上重算策略梯度并蒸馏最终专家的分布。Qwen3-4B 学生在推理、搜索、SQL 三域平均 58.6 分，超过在线蒸馏 MOPD（58.1），合并成本只有训练专家算力的约 1/7。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月20日-15专家日志回放合并-11-20)]]></description>
-<pubDate>Fri, 20 Nov 2026 00:55:00 GMT</pubDate>
-</item>
-<item>
-<title>11月20日 (2/5) Evidence-Based Credit Assignment for Search-Augmented Language Models</title>
-<link>https://arxiv.org/abs/2611.23824</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.23824</guid>
-<description><![CDATA[**作者**：Wen Wang 等（腾讯、中国科学院大学、哈尔滨工业大学、中国人民大学、北京大学、北京理工大学）
-
-**总结**：腾讯实习团队提出 ECA，用“证据-only 势函数”衡量检索到的文档对参考答案似然的提升，给搜索智能体的每一次检索单独记功。Qwen2.5-7B 在 7 个搜索问答基准上比纯结果 GRPO 高 4.80 个百分点，且在 97.8% 的全失败 rollout 组中恢复出有效梯度信号。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月20日-25证据信用分配-11-20)]]></description>
-<pubDate>Fri, 20 Nov 2026 00:55:00 GMT</pubDate>
-</item>
-<item>
-<title>11月20日 (3/5) Depth Before Breadth: Reverse-to-Forward Curriculum with Advantage Decomposition for LLM Agent</title>
-<link>https://arxiv.org/abs/2611.24697</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.24697</guid>
-<description><![CDATA[**作者**：Siyuan Du 等（南京大学、北京大学、阿伯里斯特威斯大学）
-
-**总结**：南京大学团队把长程智能体 RL 拆成“先走进能力区、再在区内完成任务”两步：成对优势分别奖励走到更可解状态的前缀和完成任务的后缀，配合先逆后顺的课程。Qwen2.5-7B 在 ALFWorld 达 96.1%、WebShop 成功率 82.6%，均明显超过 GRPO 与 GiGPO。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月20日-35先深后广课程学习-11-20)]]></description>
-<pubDate>Fri, 20 Nov 2026 00:55:00 GMT</pubDate>
-</item>
-<item>
-<title>11月20日 (4/5) Communicative On-Policy Distillation: Distilling Black-Box Teacher Capabilities through Communication for Long-Horizon Tasks</title>
-<link>https://arxiv.org/abs/2611.23673</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.23673</guid>
-<description><![CDATA[**作者**：Lirui Luo 等（北京大学、京东、四川大学、北京理工大学、中国人民大学、香港科技大学）
-
-**总结**：北大与京东团队提出 COPD：黑盒教师不给 logits 也能蒸馏——学生用自然语言主动向教师提问，再把成功的问答当特权参考做在策略自蒸馏。Qwen3.5-4B 在 CAMG-II 上从 45.3% 提到 59.8%，且学到的能力可迁移到 Terminal-Bench 与 SWE-Bench Pro。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月20日-45黑盒教师对话蒸馏-11-20)]]></description>
-<pubDate>Fri, 20 Nov 2026 00:55:00 GMT</pubDate>
-</item>
-<item>
-<title>11月20日 (5/5) Option-GRPO: Hierarchical RL Against AI Slop in Code Generation for Unseen SDKs</title>
-<link>https://arxiv.org/abs/2611.23633</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.23633</guid>
-<description><![CDATA[**作者**：Prashank Kadam（Cerby）
-
-**总结**：单作者工作 Option-GRPO 从 SDK 源码里挖可复用的代码模式当课程与动作空间，用执行奖励做分层 GRPO。Qwen3-32B 在 12 个未见 SDK 上 pass@1 达 61.4%，比扁平 GRPO 高 8.7 个点，生成的代码还短 27%、API 调用少 34.7%。
-
-**今日点评**：今天 5 篇的共同主题是“让 RL 训练的每一份信号都更值钱”：MRPD 把专家训练日志变成免费课程，ECA 让每一次检索都有单独的功劳簿，Depth Before Breadth 把长程信用拆成“走进去”和“做完它”两步，COPD 让学生学会向黑盒教师提问，Option-GRPO 则把代码质量本身写进奖励。没有一篇在换目标函数，红利全在信号组织、课程设计和训练流程里。单篇最值得先读 MRPD 和 ECA，前者省算力，后者救了全失败组里的梯度。只看论文、不做投资建议。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月20日-55分层GRPO治AI味代码-11-20)]]></description>
-<pubDate>Fri, 20 Nov 2026 00:55:00 GMT</pubDate>
-</item>
-<item>
 <title>11月21日 (1/5) Beam Model Technical Report</title>
 <link>https://arxiv.org/abs/2611.26358</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.26358</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月19日-55早期轮次信用重分配-12-19)]]></description>
 <pubDate>Sat, 19 Dec 2026 00:50:43 +0000</pubDate>
+</item>
+<item>
+<title>12月20日 (1/5) Forging Obstacles into Reasoning via Guided Exploration</title>
+<link>https://arxiv.org/abs/2612.27975</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.27975</guid>
+<description><![CDATA[**作者**：Shuyang Jiang 等（腾讯优图实验室、上海交通大学、复旦大学）
+
+**总结**：GRPO 全错组奖励相同、优势为零，FORGE 把失败尝试的卡点抽成中间子问题、无需参考解恢复学习信号，语义选择保多样性、双角色奖励同时训 solver 与 hinter。Qwen3.5-4B 上 500 步、20K 题内 Pass@1 58.4%、Pass@32 83.3%，超官方后训练模型 5.05/12.18 个百分点。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月20日-15失败尝试变子问题-12-20-2)]]></description>
+<pubDate>Sun, 20 Dec 2026 00:50:14 +0000</pubDate>
+</item>
+<item>
+<title>12月20日 (2/5) SAKI-RL: Kernel-Independent Sampling-Time Alignment for Aggressive Reinforcement Learning Rollouts</title>
+<link>https://arxiv.org/abs/2612.28051</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.28051</guid>
+<description><![CDATA[**作者**：Songyan Dai（浙江大学）
+
+**总结**：把 rollout 引擎降格为 token 提案者，由与 trainer 一致的 target verifier 决定哪些 token 进入训练，训练分布与提案模型无关、mismatch 变纯成本。0.5B 提案者驱动 7B GRPO 训练时间降 31.2%，每提交 token 时间降 50.4%–57.7%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月20日-25小模型提案大模型定分布-12-20)]]></description>
+<pubDate>Sun, 20 Dec 2026 00:50:14 +0000</pubDate>
+</item>
+<item>
+<title>12月20日 (3/5) PostSim: An Operator-Level Simulation Framework for Reinforcement Learning Post-Training</title>
+<link>https://arxiv.org/abs/2612.27830</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.27830</guid>
+<description><![CDATA[**作者**：Daikang Kuang 等（北京大学）
+
+**总结**：算子级执行图加跨角色状态/资源建模，仿真完整同步 RL 后训练流程（生成、打分、优化、权重发布），真机试错前离线选配置。38 个 H200 配置迭代时间误差 8.33%、峰值显存误差 7.28%，并给出 235B MoE/512 卡 EP 选择案例。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月20日-35RL后训练算子级仿真-12-20-3)]]></description>
+<pubDate>Sun, 20 Dec 2026 00:50:14 +0000</pubDate>
+</item>
+<item>
+<title>12月20日 (4/5) VDRA: Value Dispersion-Guided Rollout Allocation for Segment-level Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.28305</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.28305</guid>
+<description><![CDATA[**作者**：Van Thanh Pham 等
+
+**总结**：固定 rollout 预算按子节点价值离散度再分配 segment 级 Monte Carlo 采样，短视野代理预估离散度、按误差传播加权。1.5B/7B 数学推理宏平均比均匀分配 SPO 高 2.3/3.5 分，Qwen3-1.7B 上 10 GPU 小时后五种 RLVR 方法中最优。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月20日-45按价值离散度分配rollout-12-20)]]></description>
+<pubDate>Sun, 20 Dec 2026 00:50:14 +0000</pubDate>
+</item>
+<item>
+<title>12月20日 (5/5) Generative Verification of Evolving Code States for Early Feedback and RL Rewards</title>
+<link>https://arxiv.org/abs/2612.29253</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.29253</guid>
+<description><![CDATA[**作者**：Zihan Ma 等（西安交通大学、南洋理工大学、A*STAR、澳门大学）
+
+**总结**：生成式验证器在最终测试前对代码状态给出理由、修复区域与判定，两阶段证据投影加 field-wise 信号训练。9B 二值准确率 87.67% 超 397B 教师，一次判断抵八个额外测试，最难切片同召回执行慢 6.5×（64 路并行）。
+
+**今日点评**：今日五篇主线高度一致：RL 训练的瓶颈正从算法公式转向预算分配。FORGE 利用全错组、VDRA 按离散度分配 rollout、SAKI-RL 用小提案者压 rollout 成本、CodeVerifier 用结构化判断替代昂贵执行、PostSim 则在真机之前仿真配置。高效 RL 的竞争，越来越是采样、反馈与系统三本账一起算。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月20日-55生成式代码验证器-12-20)]]></description>
+<pubDate>Sun, 20 Dec 2026 00:50:14 +0000</pubDate>
 </item>
 </channel>
 </rss>
