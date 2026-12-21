@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月21日 (1/5) Beam Model Technical Report</title>
-<link>https://arxiv.org/abs/2611.26358</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.26358</guid>
-<description><![CDATA[**作者**：Reflection Team 等（Reflection）
-
-**总结**：Reflection 发布 501.3B 总参数、23.4B 激活参数的稀疏 MoE 大模型 Beam，专为代码、推理与 agentic 任务优化。后训练动用 1.05 万块 GB300 GPU、四周跑出 1 亿多次 rollouts，是迄今公开实验室最大规模的 RL 训练之一；SWE-bench Verified 81.6、AIME 2026 97.7，能力随 RL 算力增加仍未见平台期。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月21日-15Beam万卡RL大模型-11-21)]]></description>
-<pubDate>Sat, 21 Nov 2026 00:56:12 +0000</pubDate>
-</item>
-<item>
-<title>11月21日 (2/5) RL Post-Training in Diffusion Transformers Is Activation Steering</title>
-<link>https://arxiv.org/abs/2611.26627</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.26627</guid>
-<description><![CDATA[**作者**：Tuna Han Salih Meral 等（Virginia Tech、Georgia Tech、fal、IBM Research）
-
-**总结**：扩散模型 RL 后训练的大部分收益并不需要学到新的输入依赖变换。一组固定的激活平移向量（在 SD3.5-M 上仅 0.29M 参数，为 RL LoRA 的 1/65）就能恢复 90.0–96.3% 的奖励增益；只用转向向量做在线 RL，甚至能在 OCR 与 PickScore 上超过权重 RL 的增益。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月21日-25扩散RL收益激活平移-11-21)]]></description>
-<pubDate>Sat, 21 Nov 2026 00:56:12 +0000</pubDate>
-</item>
-<item>
-<title>11月21日 (3/5) Budget Internalization: Fixed-Budget RLVR Trades Test-Time Scaling for In-Budget Accuracy</title>
-<link>https://arxiv.org/abs/2611.26172</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.26172</guid>
-<description><![CDATA[**作者**：Ilia Zavidnyi 等（JetBrains Research、布拉格捷克技术大学）
-
-**总结**：RLVR 训练时固定的 rollout 长度上限会被模型“内化”成行为约束：4K 预算训练的 Qwen3.5-4B 在 4K 时比基座高 34.8 个百分点，到 64K 时反而低 30.2 个百分点。rollout 上限不是免费的成本旋钮，训练预算的选择会直接塑造模型的推理长度习惯。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月21日-35RLVR预算内化损扩展-11-21)]]></description>
-<pubDate>Sat, 21 Nov 2026 00:56:12 +0000</pubDate>
-</item>
-<item>
-<title>11月21日 (4/5) ROAM-GRPO: Enforcing Reasoning Diversity in GRPO via Routed Off-mode Approach Mining</title>
-<link>https://arxiv.org/abs/2611.25926</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25926</guid>
-<description><![CDATA[**作者**：Jeff Duan 等（Caltech、Living Intelligence）
-
-**总结**：针对 RLVR 的模式坍缩，ROAM-GRPO 把已解题目路由到“离模”轨道，挖出不同解法再自蒸馏回策略。Qwen3.5-2b 在 MATH lvl5 子集上训练后，困难评估集的 pass@16 峰值提升 4.7%，正确解的嵌入余弦距离扩大约 1.5–2 倍。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月21日-45GRPO推理多样性-11-21)]]></description>
-<pubDate>Sat, 21 Nov 2026 00:56:12 +0000</pubDate>
-</item>
-<item>
-<title>11月21日 (5/5) Calibrated Decision Rewards: Training Language Models with a Judge That Knows How Sure It Is</title>
-<link>https://arxiv.org/abs/2611.25135</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25135</guid>
-<description><![CDATA[**作者**：Rudransh Agnihotri 等（FuturixAI Research）
-
-**总结**：RLCDR 把 LLM 变成“会算自己有多确定”的决策模型来做奖励：Qwen3-1.7B 用 GRPO 在 MATH 上训练 100 步后，MATH500 从 72.2% 升到 76.8%（+4.65），追平用标准答案做奖励的 76.9%，且全程无需参考答案；找第一个错误步骤还优于专用的 7B 过程奖励模型。
-
-**今日点评**：今日五篇都指向同一个问题：RL 后训练的收益与代价到底来自哪里。Beam 用万卡规模证明 RL 算力仍在兑现；激活平移与预算内化则从机制上提醒我们，收益可能比想象中更“浅”、代价可能藏在训练设定里；ROAM-GRPO 与校准奖励分别从多样性与奖励可信度两个方向给出可落地的改进。值得继续盯：Beam 的 RL 配方细节与开源权重发布，以及预算内化在大模型与开放式任务上是否同样成立。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月21日-55校准奖励训语言模型-11-21)]]></description>
-<pubDate>Sat, 21 Nov 2026 00:56:12 +0000</pubDate>
-</item>
-<item>
 <title>11月22日 (1/5) RL Can Only Reinforce What It Sees Succeed</title>
 <link>https://arxiv.org/abs/2611.26084</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.26084</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月20日-55生成式代码验证器-12-20)]]></description>
 <pubDate>Sun, 20 Dec 2026 00:50:14 +0000</pubDate>
+</item>
+<item>
+<title>12月21日 (1/5) Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis</title>
+<link>https://arxiv.org/abs/2612.28290</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.28290</guid>
+<description><![CDATA[**作者**：Siqi Miao 等（Google Cloud AI、Georgia Institute of Technology、Google Research）
+
+**总结**：用当前策略合成下一轮更难的搜索题，配合 6.45 亿文档本地搜索环境做异步 RL。Cirrus-Search-35B 内部集从基座 17.5% 升至 73.1%，真实搜索 BrowseComp 85.6%、BrowseComp-Plus 95.5%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月21日-15能力前沿任务合成-12-21)]]></description>
+<pubDate>Mon, 21 Dec 2026 00:49:28 +0000</pubDate>
+</item>
+<item>
+<title>12月21日 (2/5) APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</title>
+<link>https://arxiv.org/abs/2612.28864</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.28864</guid>
+<description><![CDATA[**作者**：Junbin Qiu 等（香港科技大学（广州））
+
+**总结**：指出离线 RLVR 的真实目标是把参考策略投影到验证器准确率=1 且 KL 最小的策略，APEX 用二元正确性似然直接拟合该投影。有限样本界按 1/[Nq(1-q)] 缩放，Search-R1 七个 QA 基准上胜过在线 GRPO。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月21日-25APEX离线RLVR投影-12-21)]]></description>
+<pubDate>Mon, 21 Dec 2026 00:49:28 +0000</pubDate>
+</item>
+<item>
+<title>12月21日 (3/5) Count the constraints, not the tests: verifier diversity in reinforcement learning from execution feedback</title>
+<link>https://arxiv.org/abs/2612.29096</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.29096</guid>
+<description><![CDATA[**作者**：Vicente Barros 等
+
+**总结**：代码 RLVR 应数测试能区分的有效约束数而非测试个数。固定任务与测试数、只变选哪 3 个测试：异簇选取 pass@1 11.0%，同簇 9.5%，pass@20 几乎不动，增益在单次可靠性。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月21日-35数约束不数测试-12-21)]]></description>
+<pubDate>Mon, 21 Dec 2026 00:49:28 +0000</pubDate>
+</item>
+<item>
+<title>12月21日 (4/5) When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents</title>
+<link>https://arxiv.org/abs/2612.28456</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.28456</guid>
+<description><![CDATA[**作者**：Zihang Yu 等（北京大学、中科院自动化所、哈尔滨工业大学（深圳））
+
+**总结**：多轮 agent 联合预测环境观测可能重伤控制，元凶是池化损失归一化与观测目标错位。1,509 个预注册密封任务中池化损失使 ScienceWorld 成功率低 14.05 个百分点；处方是动作/观测解耦平均加因果对齐目标。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月21日-45环境预测伤控制-12-21)]]></description>
+<pubDate>Mon, 21 Dec 2026 00:49:28 +0000</pubDate>
+</item>
+<item>
+<title>12月21日 (5/5) The Matched-Outcome Paradox: Minimax Topologies for Credit Assignment in Verifiable RL</title>
+<link>https://arxiv.org/abs/2612.28033</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.28033</guid>
+<description><![CDATA[**作者**：Guhan Chen 等（清华大学、华为大模型数据技术实验室、南京大学）
+
+**总结**：证明成功率、奖励方差、混合组比例决定不了 RLVR 学习速度：指标相同的任务学习时间可差指数级。决定成本的是训练时未知原语数，reward-leap order k 给出最优速率 d^k 与课程排法。
+
+**今日点评**：今日五篇一条暗线：RL 训练的瓶颈正从算法转向信号与任务的供给侧——Cirrus 用策略回路经营题目难度，APEX 与匹配结果悖论从理论上指出混合组/结果统计的边界，数约束与环境预测两篇则提醒验证器区分度与损失归一化这些「不起眼」的设计决定上限。高效 RL 的下一程，拼的是数据与验证器的工程品味。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月21日-55匹配结果悖论-12-21)]]></description>
+<pubDate>Mon, 21 Dec 2026 00:49:28 +0000</pubDate>
 </item>
 </channel>
 </rss>
