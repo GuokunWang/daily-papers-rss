@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月22日 (1/5) RL Can Only Reinforce What It Sees Succeed</title>
-<link>https://arxiv.org/abs/2611.26084</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.26084</guid>
-<description><![CDATA[**作者**：Ruben Sanchez-Corcuera 等（University of Deusto）
-
-**总结**：用先验与正确答案都精确已知的拼图世界做控制实验，证明 outcome-reward RL 只能强化采样中见过成功的动作。正确动作罕见时能否学会由“期望获胜组数”决定，约 35 组对应五五开的学会概率；该规律跨组大小 4–256、GRPO 变体与 1.3M–85M 模型规模均成立。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月22日-15RL只能强化见过的成功-11-22)]]></description>
-<pubDate>Sun, 22 Nov 2026 00:55:32 GMT</pubDate>
-</item>
-<item>
-<title>11月22日 (2/5) Cross-Question Reliable Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.25292</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25292</guid>
-<description><![CDATA[**作者**：Hector G. Rodriguez 等（TU Darmstadt、hessian.AI）
-
-**总结**：指出逐题打分的置信度 RL 会把置信度推向 0 或 1、丢失问题间的排序信息。提出的 CARE 奖励对一组问答联合计分、按组内相对位置强化置信度，数学任务 5% 风险下覆盖率从 0.8% 提升至 42.4%，HotpotQA 训练后分布外 C@5 从 12.3% 提升至 23.6%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月22日-25跨问题可靠RL-11-22)]]></description>
-<pubDate>Sun, 22 Nov 2026 00:55:32 GMT</pubDate>
-</item>
-<item>
-<title>11月22日 (3/5) Decision-Focused Reinforcement Learning for LLM Post-Training</title>
-<link>https://arxiv.org/abs/2611.25597</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25597</guid>
-<description><![CDATA[**作者**：Haotian Zhai 等（University of Texas at Austin）
-
-**总结**：针对“预测准不等于决策好”，提出以负决策遗憾为奖励的决策导向 RL 后训练 DFRL，让 LLM 直接为下游优化问题的决策成本而学。H&M 真实库存规划上相对 SFT 降低遗憾 31.4%，相对最强传统预测基线降低 12.4%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月22日-35决策导向RL后训练-11-22-2)]]></description>
-<pubDate>Sun, 22 Nov 2026 00:55:32 GMT</pubDate>
-</item>
-<item>
-<title>11月22日 (4/5) AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher</title>
-<link>https://arxiv.org/abs/2611.26510</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.26510</guid>
-<description><![CDATA[**作者**：Guoxin Chen 等（中国人民大学）
-
-**总结**：提出自主后训练系统 AutoMaster：LLM 智能体分析教师轨迹、设计自然语言 skill 抑制坏习惯、激发好行为，再用 Skill-FT 微调学生。在 Terminal、Search、软件工程任务、Qwen3.5-4B/9B 学生上六组设定全部优于 vanilla SFT，平均提升 1.42–8.99 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月22日-45自主后训练-11-22)]]></description>
-<pubDate>Sun, 22 Nov 2026 00:55:32 GMT</pubDate>
-</item>
-<item>
-<title>11月22日 (5/5) Policy Improvement-Guided Replay for Continual Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.25989</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25989</guid>
-<description><![CDATA[**作者**：Qin-Wen Luo 等（南京航空航天大学）
-
-**总结**：从策略改进原理重看持续 RL 的遗忘问题，提出 CoLiR：用“对比似然”给历史 prompt 打分、只回放最值得保的旧任务。在 Qwen3-VL 2B/4B/8B 三个尺寸上取得最高的最终平均准确率与阶段平均准确率，8B 上相对 CPO 的最终准确率优势达 9.99 个百分点。
-
-**今日点评**：今日五篇有一个共同指向：RL 后训练的瓶颈正在从“怎么训”转向“训什么、采什么、留什么”——成功样本的出现频率、置信度的相对排序、奖励与决策成本的对齐、教师轨迹的行为质量、历史任务的回放选择，五个工作分别在采样、奖励、数据、回放四个环节上把启发式换成了可计算的原则。最值得跟进的是第一篇给出的采样预算经验法则与第三篇的决策遗憾奖励，前者直接指导 RLVR 的采样配置，后者把 LLM 后训练接进了真实优化场景。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月22日-55持续RL回放防遗忘-11-22-2)]]></description>
-<pubDate>Sun, 22 Nov 2026 00:55:32 GMT</pubDate>
-</item>
-<item>
 <title>11月23日 (1/5) Blind Spots Travel, Knowledge Stays Home: What RL Inherits from an LLM Judge</title>
 <link>https://arxiv.org/abs/2611.25191</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.25191</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月21日-55匹配结果悖论-12-21)]]></description>
 <pubDate>Mon, 21 Dec 2026 00:49:28 +0000</pubDate>
+</item>
+<item>
+<title>12月22日 (1/5) SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions</title>
+<link>https://arxiv.org/abs/2612.31328</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.31328</guid>
+<description><![CDATA[**作者**：Ethan Mendes 等（Microsoft Research、Georgia Institute of Technology）
+
+**总结**：不建环境、不用在线 rollout，把离线 agent 轨迹改造成「找出被替换的动作/观测」的自监督题做 on-policy RL。WebShop 新任务 pass@1 从 56.6% 提到 66.8%，行为克隆崩到 0.0%；更难任务与跨环境均优于 BC 与世界模型，还能作在线 RL 初始化。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月22日-15离线轨迹自监督RL-12-22)]]></description>
+<pubDate>Tue, 22 Dec 2026 00:49:45 GMT</pubDate>
+</item>
+<item>
+<title>12月22日 (2/5) Contextual Credit Diffusion for LLM Post-training</title>
+<link>https://arxiv.org/abs/2612.30570</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.30570</guid>
+<description><![CDATA[**作者**：Wenze Lin 等（清华大学、北京航空航天大学、易方达基金）
+
+**总结**：把 RL/SFT 压在单个参考 token 上的信用按上下文可互换性扩散到整个词表，给出稠密奖励，无需教师模型。六个数学基准上 GRPO/DAPO 平均 +2.4–4.7 分、SFT +2.9–3.2 分；替换实验中高信用 token 与参考 token 答案一致率超 80%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月22日-25信用扩散到词表-12-22)]]></description>
+<pubDate>Tue, 22 Dec 2026 00:49:45 GMT</pubDate>
+</item>
+<item>
+<title>12月22日 (3/5) InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.30546</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.30546</guid>
+<description><![CDATA[**作者**：Chunyu Sun 等
+
+**总结**：把 harness 与教师提示当训练期脚手架、评测时全部撤掉：Stage I 策略自写 harness，Stage II 只训残差难题加教师诊断。9B 学生 Terminal-Bench 2.0 比 Stock RL 高 7.49 个百分点、SWE-bench Verified 高 6.74 个百分点，增益留在权重里并跨 harness 迁移。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月22日-35脚手架内化进权重-12-22)]]></description>
+<pubDate>Tue, 22 Dec 2026 00:49:45 GMT</pubDate>
+</item>
+<item>
+<title>12月22日 (4/5) COGENT: Co-Evolving a Privileged Information Generator with Student Feedback for On-Policy Self-Distillation</title>
+<link>https://arxiv.org/abs/2612.30374</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.30374</guid>
+<description><![CDATA[**作者**：Shaojie Shi 等（复旦大学、上海创新研究院、上海工程技术大学）
+
+**总结**：让特权信息（提示）生成器与学生共演化，奖励经结果校准、泄漏鲁棒阶梯与可靠性门控信用过滤。九个数学/代码/金融基准等权平均 56.37%→63.82%，比最强基线 +5.78 个百分点，code_contests 21.82%→35.00%，推理零开销。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月22日-45提示生成器共演化-12-22)]]></description>
+<pubDate>Tue, 22 Dec 2026 00:49:45 GMT</pubDate>
+</item>
+<item>
+<title>12月22日 (5/5) Learning Dynamics for Feedback-Aware Recursive Self-Improvement</title>
+<link>https://arxiv.org/abs/2612.30693</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.30693</guid>
+<description><![CDATA[**作者**：Xinrui Chen 等（中国科学院大学杭州高等研究院）
+
+**总结**：用学习动力学沿共享参考续训传播学习者—材料反馈，决定递归自改进每轮选哪个更新，并证明正确材料也能造成排名反转。同等算力下 PRELUDE-GRPO 七基准累计增益比 GRPO 高 34.99（Qwen3-4B）与 31.28（OLMo-3-7B）个百分点。
+
+**今日点评**：今日五篇一条暗线：高效 RL 的增益正从算法本体转向信号与材料的供给侧。SOLO 把离线轨迹改造成自监督题绕开环境成本，CCD 把单点信用扩散成稠密奖励，InScribe 与 COGENT 分别内化脚手架与教师提示，PRELUDE 则证明「选哪个更新继续」本身就值几十个百分点的累计增益。GRPO 本体未必再有大改，拼的是喂给它什么、以及如何选。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月22日-55反馈感知更新选择-12-22)]]></description>
+<pubDate>Tue, 22 Dec 2026 00:49:45 GMT</pubDate>
 </item>
 </channel>
 </rss>
