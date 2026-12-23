@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月23日 (1/5) Blind Spots Travel, Knowledge Stays Home: What RL Inherits from an LLM Judge</title>
-<link>https://arxiv.org/abs/2611.25191</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25191</guid>
-<description><![CDATA[**作者**：Liang Yue 等（科罗拉多大学博尔德分校）
-
-**总结**：814 次 GRPO 实验表明，LLM 评委对单个答案的知识几乎无法通过 RL 迁移到学生模型（平均每百题只纠正约 1 题），但评委对某一类问题的系统性怀疑会整类传染——仅 12 条误判就能让模型对新问题中 98% 的前政权首都拒绝回答。作者还发现，用学生自己采样投票作奖励，在多数配对上与答案 key 效果相当。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月23日-15评委盲点传染-11-23)]]></description>
-<pubDate>Mon, 23 Nov 2026 01:01:15 GMT</pubDate>
-</item>
-<item>
-<title>11月23日 (2/5) On-Policy Morphing into Hybrid Attention Models</title>
-<link>https://arxiv.org/abs/2611.24809</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.24809</guid>
-<description><![CDATA[**作者**：Disen Lan 等（ByteDance Seed、复旦大学、南洋理工大学）
-
-**总结**：ByteDance Seed 提出 FlashMorph2，用在线方式决定混合注意力模型中哪些层保留全注意力：对采样到的离散架构做端到端评估，并在恢复目标下联合优化选层分数与权重。在 Qwen3 各尺寸上比 FlashMorph 在 RULER 平均高 2.42 分，选层仅需 0.72–3.57 GPU 小时。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月23日-25混合注意力在线选层-11-23)]]></description>
-<pubDate>Mon, 23 Nov 2026 01:01:15 GMT</pubDate>
-</item>
-<item>
-<title>11月23日 (3/5) Sage-Evolve-Preview: Adaptive Observation for Post-Training Self-Improvement</title>
-<link>https://arxiv.org/abs/2611.26132</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.26132</guid>
-<description><![CDATA[**作者**：Yinhao Tang 等（中国科学技术大学、上海人工智能实验室）
-
-**总结**：针对后训练递归自改进的平台期，提出自适应观测（AdaObs）：锚点目标固定，观测按诊断细化、难度递增、横向扩展三档自适应调整。在 8 个锚点上均分从 66.4 升至 73.7，演化出的 harness 迁移到 PostTrainBench 后七任务平均最高提升 6.9 分。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月23日-35自适应观测破平台期-11-23)]]></description>
-<pubDate>Mon, 23 Nov 2026 01:01:15 GMT</pubDate>
-</item>
-<item>
-<title>11月23日 (4/5) VisAlloc: Allocating Visual Supervision for On-Policy Self-Distillation</title>
-<link>https://arxiv.org/abs/2611.25069</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25069</guid>
-<description><![CDATA[**作者**：Haoran Xu 等（浙江大学、复旦大学、快手）
-
-**总结**：针对多模态在线自蒸馏中均匀监督稀释视觉信号的问题，提出 VisAlloc：样本级用成对 teacher 过滤出视觉证据真正决定对错的样本，token 级用反事实视角敏感度追加监督。Qwen3.5-4B 在 8 个基准上宏观平均 81.44，比 Vision-OPD 复现高 0.97 分。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月23日-45视觉监督按需分配-11-23-2)]]></description>
-<pubDate>Mon, 23 Nov 2026 01:01:15 GMT</pubDate>
-</item>
-<item>
-<title>11月23日 (5/5) SiliconGym: A Versatile Reinforcement Learning Environment for Agentic EDA</title>
-<link>https://arxiv.org/abs/2611.25658</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.25658</guid>
-<description><![CDATA[**作者**：Hejia Zhang 等（加州大学圣迭戈分校、佐治亚理工学院、NVIDIA）
-
-**总结**：首个面向芯片设计智能体的跨任务、跨工具链 RL 环境，统一 candidate-feedback 协议覆盖 RTL、testbench、PPA、多轮仓库修复与全层级 SoC 流程。256 条回答的 RL 批次比原生 ChipSeek 快 21.9%，验收门挡掉 57.4% 的虚假 PPA 收益，开源仿真训练的模型在商用 Xcelium 评分下与商用训练模型仅差 0.16 个百分点。
-
-**今日点评**：今天的五篇共同指向一个判断：RL 训练的瓶颈正在从算法转向反馈的可信度与效率。评委的盲点会整类传染，PPA 的虚假收益要靠验收门来挡，自改进的平台期可能只是观测耗尽；与此同时，在线正在成为共识动作——选层、蒸馏都强调在模型自身的分布上做决策。值得跟进的是 FlashMorph2 与 AdaObs 的后续开源与复现，以及 SiliconGym 能否成为 EDA 智能体的标准训练底座。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月23日-55EDA-智能体-RL-环境-11-23-2)]]></description>
-<pubDate>Mon, 23 Nov 2026 01:01:15 GMT</pubDate>
-</item>
-<item>
 <title>11月24日 (1/5) CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency</title>
 <link>https://arxiv.org/abs/2611.27119</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.27119</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月22日-55反馈感知更新选择-12-22)]]></description>
 <pubDate>Tue, 22 Dec 2026 00:49:45 GMT</pubDate>
+</item>
+<item>
+<title>12月23日 (1/5) Intellect-4</title>
+<link>https://arxiv.org/abs/2612.35428</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.35428</guid>
+<description><![CDATA[**作者**：Prime Intellect Team（Prime Intellect）
+
+**总结**：Prime Intellect 把 DeepSeek-V4-Flash-Base 后训练成 284B MoE 模型 INTELLECT-4，数据、SFT、异步 RL、harness 与评测共用一套开源栈，异步 RL 1,130 步、456 张 B200 跑 9.5 天。14 个 agentic 基准中 13 个胜过同 base 后训练的 DeepSeek-V4-Flash-0731，6 个开放权重模型中总体第一。双向 KV 传输使约 99% prompt token 跨轮复用，推理吞吐达 vLLM 默认配置的 3.37 倍/GPU。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月23日-15异步RL全栈开源-12-23)]]></description>
+<pubDate>Wed, 23 Dec 2026 00:51:08 +0000</pubDate>
+</item>
+<item>
+<title>12月23日 (2/5) Hydra: Scaling Multi-Agent Reinforcement Learning for Research</title>
+<link>https://arxiv.org/abs/2612.35149</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.35149</guid>
+<description><![CDATA[**作者**：Arnav Gudibande 等（Perplexity）
+
+**总结**：Hydra 从 321B 的 GLM-5.3-Flash 出发，只用大规模异步多智能体 RL 训练开放式网络研究团队，延迟与工具成本统一按美元计价进入 reward。WANDR 单 agent 分数 29.8%→63.6%，4 人团队高 effort 达 80.6% 且建模延迟从 97 分钟降到 69.3 分钟。Legal Research Bench v2 独立评测为开放权重第一，成本不到次名开放权重模型的 5%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月23日-25多智能体研究RL-12-23)]]></description>
+<pubDate>Wed, 23 Dec 2026 00:51:08 +0000</pubDate>
+</item>
+<item>
+<title>12月23日 (3/5) TreeChunk: Memory-Efficient Prefix-Tree Training via Chunked Backpropagation</title>
+<link>https://arxiv.org/abs/2612.35191</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.35191</guid>
+<description><![CDATA[**作者**：Jiarui Zhang（清华大学）
+
+**总结**：TreeChunk 把分块反向传播推广到 agentic RL 的前缀树，逆 DFS 顺序执行加内存感知 DP 规划器，共享祖先 KV 只建一次、分支激活用完即释放。统一显存预算下 Qwen3 0.6B–8B 相对 dense packing 加速 7.76–9.19 倍，相对 SplitTree 与 AReaL-DTA 分别快 1.06–1.24 倍与 1.12–1.35 倍，额外前缀前向开销仅 0.7%–1.9%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月23日-35前缀树分块反传-12-23)]]></description>
+<pubDate>Wed, 23 Dec 2026 00:51:08 +0000</pubDate>
+</item>
+<item>
+<title>12月23日 (4/5) Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks</title>
+<link>https://arxiv.org/abs/2612.35406</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.35406</guid>
+<description><![CDATA[**作者**：Jingwu Tang 等
+
+**总结**：Jupiter 用冻结 base 模型当 judge，奖励自教师写出既正确又符合学生思维模式的轨迹，解决特权信息导致的自蒸馏推理崩塌。在 base 64 次采样全错的硬数学题上，Jupiter+SFT 的 pass@16 为 43.1%，GRPO 为 23.0%，on-policy 自蒸馏分布外 pass@1 则崩到 24.3%。教师训对后 SFT 即是强默认，SFT 后再 OPD 可进一步修复分布偏移。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月23日-45思维模式自蒸馏-12-23)]]></description>
+<pubDate>Wed, 23 Dec 2026 00:51:08 +0000</pubDate>
+</item>
+<item>
+<title>12月23日 (5/5) Skill2Env: Reinforcing Agents with Collective Skills</title>
+<link>https://arxiv.org/abs/2612.31936</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.31936</guid>
+<description><![CDATA[**作者**：Binfeng Xu 等（NVIDIA）
+
+**总结**：Skill2Env 把 3.4k 个公开 Agent Skills 编译成 8k 个可执行终端 RL 环境，带程序化测试与源自 Skill 原文的行为 rubric，覆盖 13 个领域。Qwen3.8-27B 只训 150 步 FlashREINFORCE，Terminal-Bench 2.1 涨 9.0 个百分点、私有 S2EBench 涨 7.1 个百分点。DPPO 配方同样全指标提升，而强教师 SFT 反而拉低 Terminal-Bench 2.1。
+
+**今日点评**：今日五篇拼出 agentic RL 的完整账本：Intellect-4 与 Hydra 在系统层把异步 RL 推到 456 张 B200 与 1,000 张 GB300 的规模，并共同把成本写进训练目标；TreeChunk 在 kernel 与调度层把前缀共享的理论压缩变成 7.76–9.19 倍墙钟加速；Jupiter 与 Skill2Env 则在数据与信号层回答难题无奖励、环境无供给怎么办。共同趋势很清楚：高效 RL 训练的瓶颈正从算法公式转向系统、数据与计价方式的协同设计。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月23日-55Skill转RL环境-12-23)]]></description>
+<pubDate>Wed, 23 Dec 2026 00:51:08 +0000</pubDate>
 </item>
 </channel>
 </rss>
