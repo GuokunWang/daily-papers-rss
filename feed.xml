@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月24日 (1/5) CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency</title>
-<link>https://arxiv.org/abs/2611.27119</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.27119</guid>
-<description><![CDATA[**作者**：Ruijia Yang 等（香港科技大学（广州））
-
-**总结**：提出 RL 训练第三种执行布局“共驻”：每张 GPU 上 learner 与常驻 rollout 引擎经 CUDA MPS 共享设备，优化器状态放 host 内存、权重按层流式同步。Qwen3 上比 verl 最强异步基线快 1.11–2.24 倍，8×H100 上为 verl colocate_async 的 1.23 倍。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月24日-15训练采样同卡并行-11-24)]]></description>
-<pubDate>Tue, 24 Nov 2026 00:59:18 GMT</pubDate>
-</item>
-<item>
-<title>11月24日 (2/5) Don&#x27;t Discard Your Rollouts: Reusing Teacher RL Traces for Student Distillation</title>
-<link>https://arxiv.org/abs/2611.26803</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.26803</guid>
-<description><![CDATA[**作者**：Vashisth Tiwari 等（卡内基梅隆大学）
-
-**总结**：教师 GRPO 采样产生的 rollout 不必丢弃：按 prompt 通过率排序、先 SFT 热启动再 DPO，并用教师对数似然挑学生兼容的 completion。数学与代码任务上平均只比重新采样蒸馏低 0.37 分，数据集构建零额外推理成本。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月24日-25复用教师-RL-轨迹-11-24)]]></description>
-<pubDate>Tue, 24 Nov 2026 00:59:18 GMT</pubDate>
-</item>
-<item>
-<title>11月24日 (3/5) Structure Over Scale: Rethinking Adaptation for Reinforcement Learning with Verifiable Rewards</title>
-<link>https://arxiv.org/abs/2611.27148</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.27148</guid>
-<description><![CDATA[**作者**：Allan Kazakov 等（Bahçeşehir 大学）
-
-**总结**：RLVR 适配的关键不是 rank 而是更新的几何结构：LoRA 在冷启动 GRPO 下出现 rank collapse，DeepMath-Hard 上 r=64 时 73.1%、r=128 时跌至 4.7%；DoRA 与 QuanTA 只更新不到 0.6% 参数即可追平全参数微调。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月24日-35RLVR-适配重结构-11-24)]]></description>
-<pubDate>Tue, 24 Nov 2026 00:59:18 GMT</pubDate>
-</item>
-<item>
-<title>11月24日 (4/5) CreditFilter: Calibrated Token Weights over the Within-Response Entropy Rank for RLVR</title>
-<link>https://arxiv.org/abs/2611.27227</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.27227</guid>
-<description><![CDATA[**作者**：Hanqing Zhao 等（南洋理工大学、Amazon AGI）
-
-**总结**：把 token 对结果的影响形式化为 forking value，按回答内熵秩给指数权重、只加权分叉点 token，零额外前向。Qwen3-8B-Base 上 MATH500 比 DAPO 高 7.7 分，AIME24 高 10.5 分，AIME25 高 9.1 分。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月24日-45熵秩校准-token-权重-11-24)]]></description>
-<pubDate>Tue, 24 Nov 2026 00:59:18 GMT</pubDate>
-</item>
-<item>
-<title>11月24日 (5/5) Gumbel Substitution: Removing Sampler Drift from RL Without Trusting the Sampler</title>
-<link>https://arxiv.org/abs/2611.27375</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.27375</guid>
-<description><![CDATA[**作者**：Romain Fanucci 等（Reliquary）
-
-**总结**：协调器固定公开 Gumbel 噪声，训练器用同一噪声重算自己会采的 token，漂移期望对任意采样分布归零、无需信任采样器上报的概率。9B 模型上未修正训练的期望漂移至少是该方法的 170–4800 倍；去中心化网络实训 158 步、15.75B token，8 项 held-out 基准全部提升。
-
-**今日点评**：今天五篇的共同指向是 RL 训练的“算力账本”：CTRL 让训练与采样同卡共驻、省的是 GPU 空闲；复用教师轨迹省的是重复采样；CreditFilter 与结构化适配省的是无效更新与无效 token；Gumbel substitution 省的是对采样器的信任成本。五篇都没有提出全新的 RL 算法，都是在现有流程里把浪费与漂移抠出来——这正是高效 RL 训练当前最实在的进展方向。值得跟进的是 CTRL 在 verl 等框架里的落地，以及 CreditFilter 在更大模型与非数学任务上的复现。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月24日-55去信任采样防漂移-11-24)]]></description>
-<pubDate>Tue, 24 Nov 2026 00:59:18 GMT</pubDate>
-</item>
-<item>
 <title>11月25日 (1/5) ARC: Adaptive Rollout Control for Efficient Synchronous LLM Reinforcement Learning</title>
 <link>https://arxiv.org/abs/2611.29156</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.29156</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月23日-55Skill转RL环境-12-23)]]></description>
 <pubDate>Wed, 23 Dec 2026 00:51:08 +0000</pubDate>
+</item>
+<item>
+<title>12月24日 (1/5) Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.37570</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.37570</guid>
+<description><![CDATA[**作者**：Shengda Fan 等（Microsoft、浙江大学、新加坡国立大学、中国人民大学）
+
+**总结**：FocalRL 用 LLM locator 定位失败轨迹中的关键错误，回到错误前状态做有界局部重采样、用修复 rubric 打分，与全轨迹 outcome 组联合优化，对冲 GRPO 均匀广播 advantage 的历史价值偏移与后续随机性。Qwen3.5-9B 在 BrowseComp 达 57.9%（10B 以下新高），SWE-bench Verified 比 GRPO 高 5.0 个百分点，训练总成本仅高约 7.0%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月24日-15FocalRL-局部修复-12-24)]]></description>
+<pubDate>Thu, 24 Dec 2026 00:48:46 +0000</pubDate>
+</item>
+<item>
+<title>12月24日 (2/5) HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent</title>
+<link>https://arxiv.org/abs/2612.37194</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.37194</guid>
+<description><![CDATA[**作者**：Yufei Chen 等（山东大学、百度、阿姆斯特丹大学、莱顿大学）
+
+**总结**：HI-OPD 在标准 OPD 模仿项之外，加一条教师看完整轨迹与结局后给出的 turn 级 hindsight credit 进步项，并用动态模仿权重随学生变强逐步让进步项接管，保留探索空间。Qwen3-4B 学生在 ALFWorld、WebShop、ScienceWorld 上整体反超 30B 教师，且交互轮次更少。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月24日-25HI-OPD-后见之明蒸馏-12-24)]]></description>
+<pubDate>Thu, 24 Dec 2026 00:48:46 +0000</pubDate>
+</item>
+<item>
+<title>12月24日 (3/5) CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards</title>
+<link>https://arxiv.org/abs/2612.36549</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.36549</guid>
+<description><![CDATA[**作者**：Alexander Weers 等（慕尼黑工业大学、Munich Center for Machine Learning、帝国理工学院）
+
+**总结**：CIPS 用同组 rollout 的错误答案似然作对照：前缀只有相对错误答案也抬高正确答案似然才算进展，以此作 prefix 级 baseline 替代组均值，无需 reward model 或额外 rollout。Qwen3-1.7B 平均数学性能比 Dr. GRPO 高 1.6 分，单步时间基本不变，达到其最终性能的训练时间缩短约 25%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月24日-35CIPS-正误前缀基线-12-24)]]></description>
+<pubDate>Thu, 24 Dec 2026 00:48:46 +0000</pubDate>
+</item>
+<item>
+<title>12月24日 (4/5) Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation</title>
+<link>https://arxiv.org/abs/2612.36522</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.36522</guid>
+<description><![CDATA[**作者**：Linhao Zhong 等（浙江大学、蚂蚁集团）
+
+**总结**：统一受控基准：6 个领域专家教师蒸馏进一个学生，10 种 MOPD 方法 × Qwen3.5-2B/4B/9B × 14 个基准、450 次 checkpoint 评测、12,915.4 TPU 小时。基础 MOPD 已逼近教师复合参考，差距主要在收敛速度、训练稳定性、多教师打分成本（全教师打分贵 1.27–1.94 倍）与多轮 agentic 任务的严重退化。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月24日-45多教师-OPD-基准-12-24)]]></description>
+<pubDate>Thu, 24 Dec 2026 00:48:46 +0000</pubDate>
+</item>
+<item>
+<title>12月24日 (5/5) Generate Multiple Actions, Execute One: Experience-Guided Action Selection for LLM Agent Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.36829</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.36829</guid>
+<description><![CDATA[**作者**：Jiaxin Guo 等（复旦大学、中国科学技术大学、帝国理工学院、上海交通大学、华东师范大学）
+
+**总结**：EGAS 用历史经验池估计候选动作的成功概率，多生成、只执行选中的一个，未执行候选再做成成对偏好辅助信号，把多比较与多执行解耦。相对 GiGPO，ALFWorld/WebShop/Sokoban held-out 成功率提升 1.7–7.9 个百分点，达到其最佳性能所需完整训练轨迹少 7.3–25.0%。
+
+**今日点评**：今日五篇表面分散，实则同题：rollout 预算怎么花才值。FocalRL 把预算集中到少数关键错误的局部修复，EGAS 用经验池给候选动作定价、只执行一个，CIPS 用同组错误答案做免费对照组换 25% 训练时间，HI-OPD 让教师事后看全卷打分而非事前领读；MOPD 基准则泼了冷水——目标函数再花哨，终局精度也已贴近教师复合上限，真正的差距在稳定性、多轮退化和教师前向成本。高效 RL 训练的竞争点正在从“新算法”转向“信号的定价与分配”：谁能用更少的执行换到更准的 credit，谁就赢。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月24日-55EGAS-多生成一执行-12-24)]]></description>
+<pubDate>Thu, 24 Dec 2026 00:48:46 +0000</pubDate>
 </item>
 </channel>
 </rss>
