@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月25日 (1/5) ARC: Adaptive Rollout Control for Efficient Synchronous LLM Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.29156</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.29156</guid>
-<description><![CDATA[**作者**：Yihui Zhang 等（北京航空航天大学、利兹大学）
-
-**总结**：北航团队针对同步 RL 的 rollout 瓶颈提出闭环控制架构 ARC：在线判断 group 是否值得继续生成、挂起不确定样本稍后恢复、按供给缺口动态准入。在 Qwen3.5-35B-A3B 数学推理 RL 的在线评估中，rollout 时间减少 37.4%（1.60 倍加速），GRPO 有效吞吐提升 50.1%，同时回收 98.9% 的有效训练组，下游精度基本无损。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月25日-15同步RL提速16倍-11-25-2)]]></description>
-<pubDate>Wed, 25 Nov 2026 00:58:04 +0000</pubDate>
-</item>
-<item>
-<title>11月25日 (2/5) CO-GRAFT: Attributing Reinforcement Learning Gains in Search Agents via Role-Level Policy Grafting</title>
-<link>https://arxiv.org/abs/2611.31185</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.31185</guid>
-<description><![CDATA[**作者**：Ramraj Chandradevan 等
-
-**总结**：该工作提出与奖励无关的干预式归因框架 CO-GRAFT，把搜索智能体的行为切成推理、搜/答决策、查询生成、答案抽取四个角色，用 16 种嫁接组合与 Shapley 值分解 RL 的总收益。结论反直觉：查询生成最多只占 15% 的收益，收益大头在答案抽取与推理—决策耦合，且归因结构随模型规模显著漂移。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月25日-25搜索智能体收益归因-11-25)]]></description>
-<pubDate>Wed, 25 Nov 2026 00:58:04 +0000</pubDate>
-</item>
-<item>
-<title>11月25日 (3/5) AnchorCredit: Output-Anchored Credit Assignment for Structured Generation with Multiple Verifiable Rewards</title>
-<link>https://arxiv.org/abs/2611.30881</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.30881</guid>
-<description><![CDATA[**作者**：Gen Li 等（阿里巴巴集团）
-
-**总结**：阿里团队针对多可验证奖励下的跨分量信用错配提出 AnchorCredit，用输出锚点对推理句的注意力把分量级 advantage 路由到相关推理，无需额外标注或独立判别器。在自建的 ProductAttr 基准（7,200 条商品图文样本）上，权重 RMAE 从 30.86 降至 25.12；在 SGD 对话状态跟踪上 JGA 提升 6.00 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月25日-35多奖励信用分配-11-25)]]></description>
-<pubDate>Wed, 25 Nov 2026 00:58:04 +0000</pubDate>
-</item>
-<item>
-<title>11月25日 (4/5) JKO-GRPO: Augmenting GRPO with Wasserstein Proximal Steps for Flow-Matching VLAs</title>
-<link>https://arxiv.org/abs/2611.29646</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.29646</guid>
-<description><![CDATA[**作者**：Jiyong Kwon 等（普渡大学）
-
-**总结**：普渡团队把 Flow-GRPO 扩展为 Wasserstein 近端步：每组采样动作视为经验分布，用软离散 c-transform 从组相对优势构造输运目标，再经共享噪声回归投影回流匹配策略，并用随机时间分支扩展到序列控制。ManiSkill 上 400 次迭代后成功率 90.3%（Flow-GRPO 为 84.7%），且仅用 40% 的迭代数就达到对方最终水平。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月25日-45GRPO水运近端步-11-25)]]></description>
-<pubDate>Wed, 25 Nov 2026 00:58:04 +0000</pubDate>
-</item>
-<item>
-<title>11月25日 (5/5) What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym</title>
-<link>https://arxiv.org/abs/2611.30207</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.30207</guid>
-<description><![CDATA[**作者**：Yikai Zhang 等（AMD、密歇根大学）
-
-**总结**：AMD 团队系统审计 SWE-Gym 的奖励标签：9B 基础模型从未解出的任务中 74% 是测试本身拒绝正确修复（假阴性），而非任务太难。修复或删除错标任务后，同等规模与难度下模型在 SWE-bench Verified 与 SWE-bench Pro 上分别高出 2.4 与 2.7 分；团队同时发布了含 1,087 个已审计任务的 SWE-Gym-Verified。
-
-**今日点评**：今天的五篇有一个共同主题——RL 训练的收益正在从“算法本身”转向“训练过程的每一个环节”：ARC 抠 rollout 调度的算力账，CO-GRAFT 与 AnchorCredit 抠信用分配的准确账，JKO-GRPO 抠策略更新的几何账，而 SWE-Gym 的审计则提醒我们，最基础的账是奖励标签本身——74% 的“解不出来”其实是测试错了。做 RL 之前，先审计数据、校准信用、管好 rollout，这三件事的性价比正在超过单纯换算法。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月25日-55编码智能体数据审计-11-25)]]></description>
-<pubDate>Wed, 25 Nov 2026 00:58:04 +0000</pubDate>
-</item>
-<item>
 <title>11月26日 (1/5) To Critic Or Not To Critic</title>
 <link>https://arxiv.org/abs/2611.32013</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.32013</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月24日-55EGAS-多生成一执行-12-24)]]></description>
 <pubDate>Thu, 24 Dec 2026 00:48:46 +0000</pubDate>
+</item>
+<item>
+<title>12月25日 (1/5) EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback</title>
+<link>https://arxiv.org/abs/2612.39703</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.39703</guid>
+<description><![CDATA[**作者**：Vijayaraghavan Murali 等（Meta）
+
+**总结**：Meta 把私有代码库的真实开发会话挖成约 2000 个编辑任务，为每个任务合成经执行验证的 fail-to-pass 测试，奖励要求编辑同时通过类型检查（静态）与合成测试（动态）。在大型工业 monorepo 的留出任务上，双检通过率从 71.7% 升到 85.4%，高出 Muse Spark 1.3 共 8.9 个百分点，且每条 rollout 的 token 还少 29%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月25日-15静动态双检EditRL-12-25)]]></description>
+<pubDate>Fri, 25 Dec 2026 00:50:50 +0000</pubDate>
+</item>
+<item>
+<title>12月25日 (2/5) Learning at the Frontier: Targeted Reinforcement Learning for Deep Research Agents</title>
+<link>https://arxiv.org/abs/2612.39101</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.39101</guid>
+<description><![CDATA[**作者**：Can Wang 等（阿里巴巴 Token Hub、新加坡国立大学）
+
+**总结**：任务一旦被模型掌握，组内轨迹分数挤在一起、相对更新变弱；只改 rubric 又容易把 query 没说的事实变成评分条件。本文用轨迹中已检索但未被使用的证据把 query 与 rubric 一起重写，沿能力边界扩展任务。Qwen3-8B 上六个数据集全面超过 SFT，WebWalker 78.5 甚至超过教师 qwen3.7-max 的 75.6。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月25日-25能力边界任务扩展-12-25)]]></description>
+<pubDate>Fri, 25 Dec 2026 00:51:50 +0000</pubDate>
+</item>
+<item>
+<title>12月25日 (3/5) Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation</title>
+<link>https://arxiv.org/abs/2612.38783</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.38783</guid>
+<description><![CDATA[**作者**：Yilian Liu 等（字节跳动、北京邮电大学、南洋理工大学）
+
+**总结**：多轮 OPD 中学生一步走错就会污染后续环境状态，教师在错误状态上的监督也随之贬值。PREACT 让学生每轮先提 K=4 个候选、教师在执行前按困惑度选一个提交，只蒸馏被选中的响应。Qwen3-32B 教师、1.7B 学生时 ALFWorld 成功率 45.86%，高于 Vanilla OPD 的 39.66%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月25日-35执行前教师选动作-12-25)]]></description>
+<pubDate>Fri, 25 Dec 2026 00:52:50 +0000</pubDate>
+</item>
+<item>
+<title>12月25日 (4/5) Diversity-Preserving RLVR via Information Projection</title>
+<link>https://arxiv.org/abs/2612.38168</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.38168</guid>
+<description><![CDATA[**作者**：Yunlong Hou 等（耶鲁大学、新加坡国立大学）
+
+**总结**：GRPO 提升准确率的同时会过度锐化输出分布，压制其他正确解法。本文从信息投影出发提出 β-Bregman 策略优化（βBPO），在目标期望奖励下最小化与基座策略的散度，并给出表格模型下的证明。数学推理上 Pass@1 与 GRPO 相当，大采样预算的 Pass@k 更高，Qwen3-8B 的 Pass@512 最高提升 6.5%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月25日-45信息投影保多样性-12-25)]]></description>
+<pubDate>Fri, 25 Dec 2026 00:53:50 +0000</pubDate>
+</item>
+<item>
+<title>12月25日 (5/5) Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling</title>
+<link>https://arxiv.org/abs/2612.38896</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.38896</guid>
+<description><![CDATA[**作者**：Shuyao Xu 等（斯坦福大学、弗吉尼亚大学、新加坡国立大学）
+
+**总结**：部署轨迹现成可用，但为 RL 重建环境常不可行；用轨迹做上下文蒸馏时，弱部署 agent 很少到达任务后期阶段，后期决策在训练数据中严重欠采样。CDUP 先把轨迹切成任务阶段、定位瓶颈阶段，再把瓶颈及之后的步上采样。固定训练预算下，WebShop 上 Llama-3.2-3B 成功率从 2.3% 升到 18.8%，ScienceWorld 从 21.4% 升到 38.3%。
+
+**今日点评**：今日五篇的主线是「训练信号的分配」：EditRL 把奖励做成静态∧动态双检，60 步、约 2000 任务就反超更大的 Muse Spark 1.3，说明奖励质量压过 rollout 规模；Frontier 与 PREACT、CDUP 分别从任务侧、动作提交侧、轨迹采样侧解决同一件事——组内分数打包、学生走进坏状态、后期阶段欠采样，都是信号花在了错误的状态上；βBPO 则从更新规则层面指出 GRPO 自带频率放大、多样性流失有结构性原因。共同趋势：高效 RL 的杠杆正从「更多 rollout」转向「每条 rollout 在哪个状态、带什么信号」，大厂（Meta、阿里、字节）今日各占一篇且都给了可复现的工程细节。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月25日-55瓶颈阶段上采样-12-25)]]></description>
+<pubDate>Fri, 25 Dec 2026 00:54:50 +0000</pubDate>
 </item>
 </channel>
 </rss>
