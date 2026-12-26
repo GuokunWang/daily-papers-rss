@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月26日 (1/5) To Critic Or Not To Critic</title>
-<link>https://arxiv.org/abs/2611.32013</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.32013</guid>
-<description><![CDATA[**作者**：Jason Wei 等（Scale AI Research）
-
-**总结**：用 1200 多次训练对照比较 PPO 与 GRPO：小批量时 PPO 领先，大批量时 GRPO 追平甚至反超，critic 只在小算力预算下划算。终端 agent 任务上，PPO 以约四分之一的算力（91 vs 342 H100 GPU 小时）打平大批量 GRPO。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月26日-15Critic-去留之争-11-26)]]></description>
-<pubDate>Thu, 26 Nov 2026 01:00:00 GMT</pubDate>
-</item>
-<item>
-<title>11月26日 (2/5) Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</title>
-<link>https://arxiv.org/abs/2611.32884</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.32884</guid>
-<description><![CDATA[**作者**：Richmond Sin Jing Xuan 等（南洋理工大学）
-
-**总结**：针对长程 agent 证据不足就抢答的“懒惰”，提出用模拟器精确后验做过程奖励的 RLVB：9 个设定平均比基座提升 17.1%，且比用 LLM 评委的 PPO 少用 1.6 倍 GPU 小时。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月26日-25可验证信念治懒-11-26)]]></description>
-<pubDate>Thu, 26 Nov 2026 01:00:00 GMT</pubDate>
-</item>
-<item>
-<title>11月26日 (3/5) U-Statistics-Powered LLM Reasoning</title>
-<link>https://arxiv.org/abs/2611.33064</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.33064</guid>
-<description><![CDATA[**作者**：Shijin Gong 等（麻省理工学院、伦敦政治经济学院、中国科学技术大学）
-
-**总结**：把 GRPO 组大小选择转化为方差比估计问题，提出悲观估计器自适应选组：30 组设定中 27 组取得最低超额梯度均方误差，Qwen3-8B 在 10 个数学基准上平均分最高，额外训练时间仅 7–10%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月26日-35GRPO-组大小自适应-11-26)]]></description>
-<pubDate>Thu, 26 Nov 2026 01:00:00 GMT</pubDate>
-</item>
-<item>
-<title>11月26日 (4/5) Reinforcement Learning Can Be Recovered From Its Own Rollouts</title>
-<link>https://arxiv.org/abs/2611.33102</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.33102</guid>
-<description><![CDATA[**作者**：Jiayi Sheng 等（Tufa Labs、卡内基梅隆大学、哈佛大学）
-
-**总结**：只用 SFT 按原顺序重放 RL 训练存档的 rollout、不看任何奖励，就能几乎完整复现整条在线 RL 学习曲线；只用最后几步的 rollout 常能恢复最终模型性能。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月26日-45SFT-复现在线-RL-11-26)]]></description>
-<pubDate>Thu, 26 Nov 2026 01:00:00 GMT</pubDate>
-</item>
-<item>
-<title>11月26日 (5/5) ARS-VLM: Visually Aligned Augmented Random Search for Vision-Language Models</title>
-<link>https://arxiv.org/abs/2611.32147</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.32147</guid>
-<description><![CDATA[**作者**：Xiangwei Wang 等（墨尔本大学、复旦大学、上海交通大学）
-
-**总结**：把零阶方法 ARS 引入视觉语言模型推理后训练：Qwen3-VL-8B 上 20 步达到 GRPO 150 步的验证精度，静态显存仅为 GRPO 的约四分之一，7 个 OOD 基准精度相当。
-
-**今日点评**：今日五篇都指向同一个问题：RL 训练的钱到底花在哪里——critic 值不值、组大小怎么定、rollout 能不能复用、能不能不反向传播。共识正在形成：小预算下 critic 与精细的优势估计仍划算，但规模上去后，简单、无 critic、甚至零阶的路线正在追平；与此同时，RL 产生的 rollout 本身开始被当作可复用的资产，而不是一次性消耗品。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月26日-55ARS-VLM-零阶提效-11-26)]]></description>
-<pubDate>Thu, 26 Nov 2026 01:00:00 GMT</pubDate>
-</item>
-<item>
 <title>11月27日 (1/5) When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL</title>
 <link>https://arxiv.org/abs/2611.34777</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.34777</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月25日-55瓶颈阶段上采样-12-25)]]></description>
 <pubDate>Fri, 25 Dec 2026 00:54:50 +0000</pubDate>
+</item>
+<item>
+<title>12月26日 (1/5) Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness</title>
+<link>https://arxiv.org/abs/2612.39594</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.39594</guid>
+<description><![CDATA[**作者**：Kazuki Fujii 等
+
+**总结**：分离式异步 RL 的关键不是最大陈旧度上限 Wmax，而是 train:rollout 节点比是否平衡。作者用稳态排队关系定位平衡点，59 次推理 RL 运行验证：平衡后吞吐提升 1.80–2.15×、到达目标 AIME 精度快 1.47–2.24×，8 次崩溃全部发生在 train-bound 且陈旧度高于 15 时。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月26日-15异步RL先平衡节点-12-26)]]></description>
+<pubDate>Sat, 26 Dec 2026 00:54:00 +0000</pubDate>
+</item>
+<item>
+<title>12月26日 (2/5) Nesterov Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.41057</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41057</guid>
+<description><![CDATA[**作者**：Yuzhong Zhao 等（Microsoft Research）
+
+**总结**：NPO 用带 Nesterov 更新的移动锚点策略正则化离线 RL，目标无重要性比率。在 Qwen3.6-35B-A3B 异步 FP4 rollout 下 Countdown Pass@1 达 83.98%、AIME 24–26 平均 51.67%、agentic RL 成功率 85.81%，通用文本困惑度几乎不漂移，基线则普遍峰后崩溃。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月26日-25NPO稳住离线RL-12-26-2)]]></description>
+<pubDate>Sat, 26 Dec 2026 00:55:00 +0000</pubDate>
+</item>
+<item>
+<title>12月26日 (3/5) Group Advantage-Invariance Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.40728</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40728</guid>
+<description><![CDATA[**作者**：Hao Li 等（ERNIE Team, Baidu）
+
+**总结**：混合奖励后训练中，GAIPO 让离散验证奖励决定更新符号、连续偏好奖励只缩放幅度。GLM-4.5-Air 上 IF Avg. 达 87.47，比纯验证 GRPO 高 8.57 分，同时 UX 胜率从 9.2% 回升到 34.0%，避免等优先级融合的后期崩溃。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月26日-35GAIPO保验证奖励-12-26)]]></description>
+<pubDate>Sat, 26 Dec 2026 00:56:00 +0000</pubDate>
+</item>
+<item>
+<title>12月26日 (4/5) Why Do So Few Tokens Suffice for On-Policy Distillation? A Gradient-Based Analysis</title>
+<link>https://arxiv.org/abs/2612.40441</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40441</guid>
+<description><![CDATA[**作者**：Yifan He 等（Qwen Business Unit of Alibaba）
+
+**总结**：OPD 的学习信号高度集中：梯度范数 top 5% 的 token 占净投影 90% 以上。NormProxy 无需逐 token 反向传播即可找出这些关键 token，只监督每批 1% 时数学、代码、函数调用三项 Macro 分数 53.91/67.92/76.26，追平全量 OPD。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月26日-45OPD只需1token-12-26-3)]]></description>
+<pubDate>Sat, 26 Dec 2026 00:57:00 +0000</pubDate>
+</item>
+<item>
+<title>12月26日 (5/5) RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</title>
+<link>https://arxiv.org/abs/2612.41437</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41437</guid>
+<description><![CDATA[**作者**：Zhexuan Xu 等（Tsinghua University、Striding AI、Infinigence-AI 等）
+
+**总结**：RUA-R1 从 Qwen3.8-27B 零演示纯在线 RL，跨 7 个模拟器、13,890 个场景训练机器人使用智能体。四大操作基准平均成功率 80.0%（基座 19.9%），LIBERO 89.0%、零样本 LIBERO-PRO 88.3%，并迁移到四种真实机器人平台。
+
+**今日点评**：今日五篇恰好串起高效 RL 训练的四个层面：系统层先平衡异步节点比（1.80–2.15× 吞吐），算法层用移动锚点稳住离线更新（NPO）、用符号不变性调和硬软双奖励（GAIPO），监督层发现 OPD 只需 1% token（NormProxy），环境层则把异步 RL 推到跨模拟器的具身规模（RUA-R1）。共同主题是：效率瓶颈越来越不在“算得更多”，而在配比、方向与信号选择是否对——先定位瓶颈区间，再花算力。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月26日-55RUA-R1跨模拟器RL-12-26)]]></description>
+<pubDate>Sat, 26 Dec 2026 00:58:00 +0000</pubDate>
 </item>
 </channel>
 </rss>
