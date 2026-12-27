@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月27日 (1/5) When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL</title>
-<link>https://arxiv.org/abs/2611.34777</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34777</guid>
-<description><![CDATA[**作者**：Haowen Hou 等（上海交通大学、上海创新研究院、京东）
-
-**总结**：GRPO 在长程 agent 任务上常整组 rollout 全败、拿不到奖励梯度；SPLICE 在当前策略自己的失败轨迹里选拼接点、生成有界选项作局部训练目标，在 SWE-bench Verified 与 BrowseComp-Plus 上比 GRPO 高 2.8–9.8 个百分点，初始失败任务的毕业率从 8.1% 提到 18.9%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月27日-15失败轨迹拼接提效-11-27)]]></description>
-<pubDate>Fri, 27 Nov 2026 00:56:46 GMT</pubDate>
-</item>
-<item>
-<title>11月27日 (2/5) Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.34703</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34703</guid>
-<description><![CDATA[**作者**：Jiacheng Zhang 等（中国科学院自动化研究所、华为）
-
-**总结**：混合任务 RL 用统一策略跨域训练，但扩展时训练不稳定、算力分配难；Maco-RL 以配额调度器平衡多域异步 rollout、三缓冲采样按掌握程度分配算力，Qwen3.5-27B 在 5 个 agent 基准总分从 43.6 提到 54.2、持续扩展后达 60.1。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月27日-25混合任务-RL-扩规模-11-27-3)]]></description>
-<pubDate>Fri, 27 Nov 2026 00:56:46 GMT</pubDate>
-</item>
-<item>
-<title>11月27日 (3/5) vSFT: Learning to Verbally Tune Agents at Test Time</title>
-<link>https://arxiv.org/abs/2611.34440</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34440</guid>
-<description><![CDATA[**作者**：Qishuai Wen 等（阿里巴巴高德、Shenzhen Loop Area Institute、同济大学、上海交通大学）
-
-**总结**：测试时不用昂贵在线 RL 也能让 agent 变强：监督者用自然语言点评失败轨迹，超网络把言语监督转成 rank-8 LoRA 权重更新；Qwen3-4B 在 ALFWorld 上比 GRPO 高 8.7%、WebShop 上高 4.8%，只用 GRPO 4%–10% 的 rollout 预算。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月27日-35测试时言语微调-11-27)]]></description>
-<pubDate>Fri, 27 Nov 2026 00:56:46 GMT</pubDate>
-</item>
-<item>
-<title>11月27日 (4/5) Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL</title>
-<link>https://arxiv.org/abs/2611.34363</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34363</guid>
-<description><![CDATA[**作者**：Shreshth Rai 等（德里理工大学）
-
-**总结**：单库执行奖励下错查询靠运气也能拿满分；反事实数据库奖励把查询放到隐藏生成的数据库副本上再跑一遍，奖励作弊率从 54.1% 降到 1.9%，2,847 条正确查询零误杀；但更可信的奖励并未直接提升域内准确率。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月27日-45反事实奖励防作弊-11-27-2)]]></description>
-<pubDate>Fri, 27 Nov 2026 00:56:46 GMT</pubDate>
-</item>
-<item>
-<title>11月27日 (5/5) DLaR: Dynamic Stochasticity Control for Latent Reasoning in Large Language Models</title>
-<link>https://arxiv.org/abs/2611.33962</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.33962</guid>
-<description><![CDATA[**作者**：Xiaocheng Luo 等（苏州大学、明尼苏达大学）
-
-**总结**：潜推理的随机性不该一视同仁：DLaR 在 GRPO 内按置信度–熵信号动态调每步扰动强度、并按课程衰减基础随机性，Llama-3.2-1B 上 Pass@1/Pass@8 达 27.9%/50.6%，Qwen2.5-1.5B 上 46.8%/68.2%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月27日-55潜推理随机性动态调控-11-28)
-
-**今日点评**：今日五篇有个共同指向：RL 训练的瓶颈正在从“算力”转向“信号质量”——SPLICE 抢救全败组的零梯度、反事实奖励堵住可验证奖励的作弊口、vSFT 用言语反馈替代昂贵 rollout、Maco-RL 把多任务算力花在刀刃上、DLaR 则管住了潜推理里的随机性。五篇里最值得跟进的是 SPLICE 与 vSFT：一个让失败轨迹产生梯度，一个让测试时学习只花 GRPO 零头的预算。]]></description>
-<pubDate>Fri, 27 Nov 2026 00:56:46 GMT</pubDate>
-</item>
-<item>
 <title>11月28日 (1/5) Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents</title>
 <link>https://arxiv.org/abs/2611.34756</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.34756</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月26日-55RUA-R1跨模拟器RL-12-26)]]></description>
 <pubDate>Sat, 26 Dec 2026 00:58:00 +0000</pubDate>
+</item>
+<item>
+<title>12月27日 (1/5) Deconstructing Selective Full-Parameter LLM Post-Training:ZeRO-2 State Integrity, Prefix Cost Laws, and When Static Masks Suffice</title>
+<link>https://arxiv.org/abs/2612.40610</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40610</guid>
+<description><![CDATA[**作者**：Hao Wang 等（Independent Researcher）
+
+**总结**：冻结层加速全参数后训练，但冻结权重完好时 AdamW 动量可能已漂移；作者在 ZeRO-2+vLLM 上给出前缀成本律（每冻结一个前缀块反向 -42.92 ms），一次性静态掩码省 18.7% 活跃时间，自适应选层的开销大半来自打分与周期更新本身。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月27日-15冻结层后训练解剖-12-27)]]></description>
+<pubDate>Sun, 27 Dec 2026 00:48:35 +0000</pubDate>
+</item>
+<item>
+<title>12月27日 (2/5) HiVa-GRPO: Calibrated Hints and Harder Variants for Reinforcement Learning of Verilog Generation</title>
+<link>https://arxiv.org/abs/2612.40506</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40506</guid>
+<description><![CDATA[**作者**：Armin Abdollahi 等（University of Southern California）
+
+**总结**：GRPO 对全对/全错题目没有梯度，HiVa-GRPO 给难题加校准提示、给已掌握题造经仿真校验的更难变体，只新增训练组。仅 600 道训练题，CodeV-R1 在 VerilogEval v2 / RTLLM v2 达 pass@1 71.3% / 71.2%，为 7B Verilog 模型新高。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月27日-25提示与变体救GRPO-12-27)]]></description>
+<pubDate>Sun, 27 Dec 2026 00:48:35 +0000</pubDate>
+</item>
+<item>
+<title>12月27日 (3/5) Beyond Consensus: Anchoring Self-Evolving Reasoning in Code Execution</title>
+<link>https://arxiv.org/abs/2612.40227</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40227</guid>
+<description><![CDATA[**作者**：Qiyuan Chen 等（Alibaba Group、浙江大学）
+
+**总结**：自进化推理靠多数投票造伪标签会强化共同错误，ACE 改用冻结 Coder 的程序执行结果作锚，一份代码同时定标签、给步骤权重、促课程多样性。四个骨干七个数学基准平均均为最高，Qwen3-4B 达 48.89%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月27日-35代码执行锚定自进化-12-27)]]></description>
+<pubDate>Sun, 27 Dec 2026 00:48:35 +0000</pubDate>
+</item>
+<item>
+<title>12月27日 (4/5) DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts</title>
+<link>https://arxiv.org/abs/2612.39741</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.39741</guid>
+<description><![CDATA[**作者**：Hongbo Zhao 等（Alibaba Token Hub、中国科学院自动化研究所）
+
+**总结**：合并 RLVR 专家时既有谱方法按供给被动分配能量，各域恢复率失衡；DESA 在共享谱框架下显式重分配 delivered energy 并设 retention floor。五专家语言池平均准确率 68.62、平均恢复率 82.29%，均为最佳。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月27日-45RL专家合并的能量分配-12-27)]]></description>
+<pubDate>Sun, 27 Dec 2026 00:48:35 +0000</pubDate>
+</item>
+<item>
+<title>12月27日 (5/5) AutoSandbox: Driving Logs as Sandboxes for Efficient Reinforcement Learning of End-to-End Driving</title>
+<link>https://arxiv.org/abs/2612.38555</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.38555</guid>
+<description><![CDATA[**作者**：Zhidong Wang 等（Nanyang Technological University）
+
+**总结**：把标注驾驶日志编译成可重置、带反应式交通与可验证奖励的沙盒，特征空间渲染压低闭环 RL 成本，DMR-PPO 将特权标注只喂 critic。Bench2Drive 上从零 RL 成功率 75.9%，TransFuser++ 后训练驾驶分 84.2→89.8，均在约 24 GPU 小时内。
+
+**今日点评**：圣诞期间新论文以 12 月 23–24 日提交为主。五篇共同指向 RL 训练的成本结构：冻结层后训练要先扣掉自适应选层与优化器状态的隐形账，GRPO 的零方差组靠改造难度回收信号，自进化靠代码执行把验证器做实，专家合并靠能量预算记账，驾驶 RL 靠把日志编译成廉价沙盒。效率不只在优化器里，也在数据、验证与环境这三处。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月27日-55日志即沙盒做驾驶RL-12-27)]]></description>
+<pubDate>Sun, 27 Dec 2026 00:48:35 +0000</pubDate>
 </item>
 </channel>
 </rss>
