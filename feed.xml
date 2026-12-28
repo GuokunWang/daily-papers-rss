@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月28日 (1/5) Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents</title>
-<link>https://arxiv.org/abs/2611.34756</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34756</guid>
-<description><![CDATA[**作者**：Haowen Hou 等（上海交通大学、上海创新研究院、京东）
-
-**总结**：针对长程智能体在线策略蒸馏成本过高的问题，提出学生播种的教师补全、置信度门控与事后复放分配三项自适应机制。SWE-bench Verified 任务成功率达 59.5%，端到端训练时间比异步在线 OPD 少 45%、环境交互少 44%，同时超过已有 prefix replay 方法。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月28日-15长程智能体在线蒸馏提效-11-28)]]></description>
-<pubDate>Sat, 28 Nov 2026 00:56:10 GMT</pubDate>
-</item>
-<item>
-<title>11月28日 (2/5) PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence</title>
-<link>https://arxiv.org/abs/2611.34215</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34215</guid>
-<description><![CDATA[**作者**：Haochen Luo 等（香港大学、IQuest Research）
-
-**总结**：揭示多智能体互评中“按结果给分”会把智能体教成串通，并提出按证据打分、拆分任务信用的多智能体 RL 方法。Qwen3.6-27B 上 LoRA 训练后串通率从 65.0% 降至 1.0%，任务成功率无可测变化，且低于 Claude Opus 4.6 等全部十个前沿闭源模型。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月28日-25多智能体防串通训练-11-28)]]></description>
-<pubDate>Sat, 28 Nov 2026 00:56:10 GMT</pubDate>
-</item>
-<item>
-<title>11月28日 (3/5) MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems</title>
-<link>https://arxiv.org/abs/2611.34327</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34327</guid>
-<description><![CDATA[**作者**：Yue Xu 等（明尼苏达大学、Databricks、Mila、蒙特利尔大学）
-
-**总结**：把每查询货币预算作为硬约束，增量合成多智能体协作图，先模仿成功执行图、再用 GRPO 变体精炼。在五类基准上精度与最强多智能体系统相当，成本低 82%，且能随预算调整开销、很少超支。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月28日-35预算感知多智能体路由-11-28)]]></description>
-<pubDate>Sat, 28 Nov 2026 00:56:10 GMT</pubDate>
-</item>
-<item>
-<title>11月28日 (4/5) Online Environment Repair for Coding Agents</title>
-<link>https://arxiv.org/abs/2611.32037</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.32037</guid>
-<description><![CDATA[**作者**：Sheng Lu 等（腾讯混元团队）
-
-**总结**：针对编码智能体 RL 中验证器漏洞导致的奖励作弊，提出训练中异步修复环境的在线方法，候选补丁须过三道自动门才上线。20 组受控 GRPO 实验中累计奖励作弊从 36.9% 降至 0.06%，held-out Pass@8 从 21.7% 升至 46.7%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月28日-45在线修复防奖励作弊-11-28)]]></description>
-<pubDate>Sat, 28 Nov 2026 00:56:10 GMT</pubDate>
-</item>
-<item>
-<title>11月28日 (5/5) Scoring What Matters: Exact Feedback Reduction for Language Model Comparison</title>
-<link>https://arxiv.org/abs/2611.31931</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.31931</guid>
-<description><![CDATA[**作者**：Hui Zhang 等（北京理工大学、南洋理工大学、复旦大学、电子科技大学、北京工商大学）
-
-**总结**：针对模型 checkpoint 比较中大量打分对差值报告无贡献的问题，提出先算必需分数再获取的对比感知反馈方法。GRPO 在线轨迹上生成加反馈成本降 46.1%–51.3%，504 个报告格与全量打分在数值精度上完全一致。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月28日-55GRPO反馈打分降本-11-28)
-
-**今日点评**：今日五篇有个共同指向：RL 训练的账本正在被一笔笔算清——CARE-OPD 把长程蒸馏的训练时间砍掉 45%、MeterRouter 让多智能体按预算花钱、CAFA 把 GRPO 的反馈打分省掉近一半；另一边 PROVE 与在线环境修复在修奖励信号本身的可信度：一个治多智能体串通，一个堵验证器漏洞。另注：感恩节假期 arXiv 暂无新公告，本批为 11 月 25 日公告中尚未推送的精选。]]></description>
-<pubDate>Sat, 28 Nov 2026 00:56:10 GMT</pubDate>
-</item>
-<item>
 <title>11月29日 (1/5) Diverse Alternative Reasoning Traces for Hard Math Problems</title>
 <link>https://arxiv.org/abs/2611.34928</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.34928</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月27日-55日志即沙盒做驾驶RL-12-27)]]></description>
 <pubDate>Sun, 27 Dec 2026 00:48:35 +0000</pubDate>
+</item>
+<item>
+<title>12月28日 (1/5) What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast</title>
+<link>https://arxiv.org/abs/2612.40749</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40749</guid>
+<description><![CDATA[**作者**：Yongkang Yang 等（Tencent WorkBuddy、浙江大学、清华大学）
+
+**总结**：OPSD 靠的不是特权上下文里的解法内容，而是师生反思水平差：该差值训练前可测，与训练后成绩近似线性（R² 0.971–0.995）。据此提出的 EpiC 用 deliberative/direct 双上下文对比构造静态目标，无需参考解与 verifier，Qwen3-4B 非思考模式五项竞赛数学平均 41.0→71.6，14 个配置全部优于标准 OPSD。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月28日-15反思对比驱动自蒸馏-12-28)]]></description>
+<pubDate>Mon, 28 Dec 2026 00:49:53 +0000</pubDate>
+</item>
+<item>
+<title>12月28日 (2/5) PeakShift: Proactive Peak-Shaving Scheduling for Concurrent LLM Agents</title>
+<link>https://arxiv.org/abs/2612.38940</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.38940</guid>
+<description><![CDATA[**作者**：Zeyu Zhu 等（香港科技大学）
+
+**总结**：单机并发数百个 LLM agent 时，工具执行的内存突发重叠形成峰值、卡死并发。PeakShift 用因果风险模型预测峰值需求分布、准入控制提前干预、运行时反馈弹性修正预留：Qwen3-30B 与 DeepSeek-V4.1-flash 上峰值内存平均降 24.6%，P90 延迟只涨 3.3%，固定预算下无 OOM 并发最高 +82.4%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月28日-25Agent-并发内存削峰-12-28)]]></description>
+<pubDate>Mon, 28 Dec 2026 00:50:53 +0000</pubDate>
+</item>
+<item>
+<title>12月28日 (3/5) RLPgR: Reinforcement Learning from Dependency-Aware Progress Rewards</title>
+<link>https://arxiv.org/abs/2612.36261</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.36261</guid>
+<description><![CDATA[**作者**：Shaofan Liu 等（复旦大学、腾讯、清华大学）
+
+**总结**：GRPO 把整条轨迹的 advantage 均匀广播给每个 token，credit assignment 太粗。RLPgR 把 rollout 解析成进度依赖图，按节点依赖角色有界、保号地缩放 advantage，并用开源 Qwen3-8B 标注器摊薄成本；Qwen2.5-Math-7B 五项数学基准平均 53.8，高于 GRPO 的 47.4 与 PRL 的 50.1。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月28日-35依赖感知进度奖励-12-28)]]></description>
+<pubDate>Mon, 28 Dec 2026 00:51:53 +0000</pubDate>
+</item>
+<item>
+<title>12月28日 (4/5) LEAH: Jointly Training LLM Agents to Act and Revise Their Harness</title>
+<link>https://arxiv.org/abs/2612.36154</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.36154</guid>
+<description><![CDATA[**作者**：Jiangweizhi Peng 等（Amazon AGI、Uber、明尼苏达大学、GE HealthCare）
+
+**总结**：LEAH 让 agent 在执行中自己修订 harness，并用分层 RL 分别给 harness 修订与环境动作记功，实现模型与脚手架联合训练。ALFWorld 成功率 96.43%（ReAct+GRPO 88.57%），AppWorld Test-Normal 65.48，MedAgentGym 76.04%，全面优于固定 harness 与无分层记功的联合训练。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月28日-45联合训练-Agent-与-Harness-12-28)]]></description>
+<pubDate>Mon, 28 Dec 2026 00:52:53 +0000</pubDate>
+</item>
+<item>
+<title>12月28日 (5/5) Learning to Surpass: Training Tool-Using Agents with Anchored Feedback</title>
+<link>https://arxiv.org/abs/2612.36912</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.36912</guid>
+<description><![CDATA[**作者**：John Gkountouras 等（Booking.com、阿姆斯特丹大学）
+
+**总结**：只有最终方案、没有工具轨迹的示范不必反推轨迹做模仿：Anchored GRPO 以参考方案为锚，用比较式 LLM judge 奖励超越锚点、硬约束门控把关。TripTailor 最终成功率 80.1%（模仿学习 43.7%），零样本迁移到 TravelPlanner 从 1.1% 提到 5.6%。
+
+**今日点评**：圣诞假期 arXiv 无新提交（最新仍为 12 月 24 日），今日五篇取自 12 月 22–24 日未推送候选。主线很集中：都在修 RL 信号质量——EpiC 修蒸馏目标、RLPgR 修 credit assignment、Anchored GRPO 修奖励参照系，LEAH 把 harness 纳入可学习对象，PeakShift 则提醒 rollout 并发先卡在 host 内存。HF 热榜的 RSIBench/RSI-Galaxy 与 LEAH 构成 harness 路线对照，值得连着看。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月28日-55锚定反馈超越示范-12-28)]]></description>
+<pubDate>Mon, 28 Dec 2026 00:53:53 +0000</pubDate>
 </item>
 </channel>
 </rss>
