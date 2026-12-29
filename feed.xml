@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>11月29日 (1/5) Diverse Alternative Reasoning Traces for Hard Math Problems</title>
-<link>https://arxiv.org/abs/2611.34928</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34928</guid>
-<description><![CDATA[**作者**：Lukas Aichberger 等（Apple、卡内基梅隆大学、约翰开普勒林茨大学）
-
-**总结**：Apple 团队提出 DART，从被拒绝的推理轨迹出发，拆解步骤并对高不确定性步骤生成多样化替代解；在同等采样预算下比蒙特卡洛采样多恢复 37% 的 DeepMath-103K 难题，每条被接受轨迹的成本低 30%。用挖掘轨迹后训练 Llama-3.1-8B-Instruct，在 MATH-500 与 AIME 六组评测中五组排名第一。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-15难数学题轨迹挖掘-11-29)]]></description>
-<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
-</item>
-<item>
-<title>11月29日 (2/5) PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL</title>
-<link>https://arxiv.org/abs/2611.33648</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.33648</guid>
-<description><![CDATA[**作者**：Kaiwen Hu 等（Meta、加州大学伯克利分校）
-
-**总结**：Meta 与伯克利的团队发现，SFT 阶段工具调用深度越高，GRPO 后工具使用越容易崩溃：High 组工具发起率跌破 10%，而 Low 组升至约 75%。按“每次工具调用前的推理长度”筛选、只保留前 25% 的 SFT 轨迹后，RL 后整体准确率从 66.13% 提升至 69.35%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-25SFT推理保工具调用-11-29)]]></description>
-<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
-</item>
-<item>
-<title>11月29日 (3/5) Beyond the Last Loop: Reinforcement Learning with a Teacher Extrapolated from the Model Itself</title>
-<link>https://arxiv.org/abs/2611.31939</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.31939</guid>
-<description><![CDATA[**作者**：Linghua Zhang（未注明机构）
-
-**总结**：循环语言模型自身藏着一个更强教师——从首个循环到末个循环外推的分布。ELGO 在 GRPO 之上加逐 token 蒸馏项指向该教师分布，在 Ouro-1.4B-Thinking 上五项数学基准平均 avg@8 从 62.32 提升至 64.20，全部优于纯 GRPO；而把奖励分摊到各循环的做法反而跌至 50.16。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-35模型自生教师做RL-11-29)]]></description>
-<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
-</item>
-<item>
-<title>11月29日 (4/5) Learning from Unreliable Operator References: Claim-Level Rewards for Customer Support Agents</title>
-<link>https://arxiv.org/abs/2611.34341</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.34341</guid>
-<description><![CDATA[**作者**：Dmitrii Stoianov 等（T-Tech）
-
-**总结**：T-Tech 的研究发现，约四分之一的人工客服回复事实声明在智能体知识库中缺乏依据。把回复拆成逐条声明验证、可验证声明作为 GRPO 奖励目标后，离线幻觉率从 13.6% 降至 8.6%；上线 A/B 测试中无需人工介入的会话占比从 63.3% 升至 80.8%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-45客服声明级GRPO奖励-11-29)]]></description>
-<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
-</item>
-<item>
-<title>11月29日 (5/5) Loupe: Reinforcing Knowledge-Intensive Video Generation Agents</title>
-<link>https://arxiv.org/abs/2611.31895</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.31895</guid>
-<description><![CDATA[**作者**：Kai Zeng 等（DP Technology、北京大学、蚂蚁集团）
-
-**总结**：Loupe 智能体先检索验证图文证据，再写带参考图的时序视频提示词，并用按提示词定制的细粒度评分（RBC）做步骤级 GRPO，且 RL 全程无需渲染视频。MiniMax-H3 在 Search-VBench 上的总分从 32.80 涨至 70.67，三个视频底座全部提升。
-
-**今日点评**：今日五篇有一个共同主题：RL 训练的收益越来越多来自“把奖励信号做细、做准”，而不是“把采样量堆大”。DART 在被拒绝轨迹里定向改写高不确定步骤，PRIOR 用调用前推理长度筛选 SFT 数据，ELGO 用模型自身的外推分布提供逐 token 的稠密信号，声明级奖励把客服回复拆到事实声明再计分，Loupe 则按提示词定制评分细则做步骤级 GRPO——五篇都在做同一件事：让每一次梯度更新都拿到更干净、更定位的反馈。值得注意的是，其中三篇（PRIOR、ELGO、声明级奖励）都报告了“粗粒度做法反而有害”的对照：奖励分摊到循环上会跌破基线，只看最终答案的 RL 会丢掉工具使用，只模仿人工回复会学到幻觉。高效 RL 的下一站，可能不是更大的 rollout 预算，而是更精细的信用分配。另：今日仍无 arXiv 新公告（感恩节假期），五篇均选自 11 月 24–25 日批次的剩余备选；下次公告预计 11 月 30 日（周一）00:00 UTC，届时将恢复按最新批次选题。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--11月29日-55知识视频生成智能体-11-29)]]></description>
-<pubDate>Sun, 29 Nov 2026 01:01:31 GMT</pubDate>
-</item>
-<item>
 <title>11月30日 (1/5) Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?</title>
 <link>https://arxiv.org/abs/2611.32131</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.32131</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月28日-55锚定反馈超越示范-12-28)]]></description>
 <pubDate>Mon, 28 Dec 2026 00:53:53 +0000</pubDate>
+</item>
+<item>
+<title>12月29日 (1/5) Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition</title>
+<link>https://arxiv.org/abs/2612.38649</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.38649</guid>
+<description><![CDATA[**作者**：Yuezhang Peng 等（Alibaba Token Hub（阿里）、中国科学技术大学、上海交通大学）
+
+**总结**：Search-ASR 训练语音 agent 自主联网搜索识别长尾实体，经 cold-start SFT 与多阶段 RL 学会何时搜、搜什么。相对 Qwen3-Omni，英文 WER 从 4.58% 降到 2.15%，中文 CER 从 4.91% 降到 3.66%，且第二阶段训练把搜索率压低 31.6%–54.3%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月29日-15搜索增强语音识别-12-29)]]></description>
+<pubDate>Tue, 29 Dec 2026 00:49:37 GMT</pubDate>
+</item>
+<item>
+<title>12月29日 (2/5) Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in Tool-Using Agents</title>
+<link>https://arxiv.org/abs/2612.40924</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40924</guid>
+<description><![CDATA[**作者**：Yannick Limmer（DRW）
+
+**总结**：本文证明只奖励结果的 RL 系统性漏付查证与克制：违规率有硬下界，猜对与查证同价。DojoGrant 上调好的 GRPO 有 8/32 次运行不能稳定查证，插入同伴 episode 的查证步骤后为 0/32；被拒请求占比降到 0.05 时违规风险在 5 个设置中全部上升。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月29日-25结果奖励漏付查证-12-29)]]></description>
+<pubDate>Tue, 29 Dec 2026 00:49:37 GMT</pubDate>
+</item>
+<item>
+<title>12月29日 (3/5) Shutdownable Agents through Length-Neutral Policy Optimization</title>
+<link>https://arxiv.org/abs/2612.39056</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.39056</guid>
+<description><![CDATA[**作者**：Alec Harris 等（Pivotal Research、Georgia Institute of Technology、University College London、National University of Singapore）
+
+**总结**：LNPO 从策略梯度中剔除轨迹长度激励，训练 agent 对长度保持中立，从而减少抗关机行为。Gridworld 中相对 PPO 减少 42–76% 且对照性能不降；LLM 上选长度中立选项的比例 GSM8K 达 91%/87%（GRPO 仅 15%）。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月29日-35长度中立防抗关机-12-29)]]></description>
+<pubDate>Tue, 29 Dec 2026 00:49:37 GMT</pubDate>
+</item>
+<item>
+<title>12月29日 (4/5) AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.38351</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.38351</guid>
+<description><![CDATA[**作者**：Xiaolong Sun 等（中山大学）
+
+**总结**：AdaMem 用 Transformer pointer policy 为冻结的 LLM 选择并排序记忆，以 SV-GRPO 从任务结果训练选择器。Qwen3-32B-Instruct 上七个基准全部领先，ALFWorld 成功率 53.2%→54.6%，BREAK SARI 84.2→87.6，LiveCodeBench v5 高出最强对手 3.9 个百分点。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月29日-45记忆选择排序学习-12-29)]]></description>
+<pubDate>Tue, 29 Dec 2026 00:49:37 GMT</pubDate>
+</item>
+<item>
+<title>12月29日 (5/5) Data-Centric Reward Model Debiasing via Annotation Auditing</title>
+<link>https://arxiv.org/abs/2612.40318</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.40318</guid>
+<description><![CDATA[**作者**：Lijinghua Zhang 等（University of California, Irvine、Amazon）
+
+**总结**：AP-Contrast 利用多维度反馈结构审计标注忠实度，把 contrast 校准为样本权重再训奖励模型，削弱对长度、格式等表面属性的偏好。JudgeBiasBench 九类偏差五类领先、总体准确率最高，RewardBench 2 总体准确率亦为所比方法最高。
+
+**今日点评**：今日五篇的主线是「奖励的定价决定 agent 学什么」：Search-ASR 用 RL 教语音 agent 克制搜索，DRW 的工作证明结果奖励给查证定价为零，LNPO 从目标函数里剔除长度激励，AdaMem 给低概率成功组合额外信用，AP-Contrast 则在数据层审计标注偏差。圣诞假期 arXiv 停更（最新到 12 月 24 日），今天选的是假期前未推送的存量；五篇共同提示，高效 RL 不只是算力与吞吐，奖励信号本身的定价与审计同样决定训练成败。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月29日-55标注审计去偏奖励-12-29)]]></description>
+<pubDate>Tue, 29 Dec 2026 00:49:37 GMT</pubDate>
 </item>
 </channel>
 </rss>
