@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>12月1日 (1/5) PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</title>
-<link>https://arxiv.org/abs/2611.37942</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.37942</guid>
-<description><![CDATA[**作者**：Stephen Chung 等（DualverseAI）
-
-**总结**：DualverseAI 的 PocketRL 用激活拟合的梯度投影（ActGRA）与 16-bit 权重加半字节舍入余数，把 7B RLVR 训练显存从 113 GiB 压到 18 GiB。单张 RTX 5090 不到 8 小时、4.71 美元即可训出六个数学集平均 43.0% 的 7B 模型，与已发布模型均值相当；27B 只需 4 张卡。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月1日-15单卡训-7B-的-RLVR-12-01)]]></description>
-<pubDate>Tue, 01 Dec 2026 00:54:33 GMT</pubDate>
-</item>
-<item>
-<title>12月1日 (2/5) ProCAP: Decomposing Credit Assignment for Long-Horizon Agentic Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2611.37624</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.37624</guid>
-<description><![CDATA[**作者**：Weihong Zhong 等（腾讯混元、上海人工智能实验室、深圳 Loop Area Institute）
-
-**总结**：腾讯混元等提出的 ProCAP 把长程智能体每步的信用分配拆成合规性、适应性、进展度三维评估，配规则归因与合规封顶，叠加在 GRPO 之上。Qwen3.5-4B/9B 在 AppWorld、ClawGym 与分布外的 PinchBench 上平均分 50.4/65.1，比 GRPO 高 4.1/9.9 分，场景完成率最高提升 16.4 分。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月1日-25长程智能体信用分配-12-01)]]></description>
-<pubDate>Tue, 01 Dec 2026 00:54:33 GMT</pubDate>
-</item>
-<item>
-<title>12月1日 (3/5) Failed Rollouts Still Teach: Teacher-Free Supervision for Code Repair</title>
-<link>https://arxiv.org/abs/2611.35651</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.35651</guid>
-<description><![CDATA[**作者**：Chenyu Zhou 等（东京科学大学、浙江大学、新加坡国立大学）
-
-**总结**：东京科学大学等指出代码修复 RL 中超四分之三的 GRPO 更新因奖励全同而无梯度，提出以 token 编辑距离最近的已验证程序（修复见证）监督失败样本，无需教师模型。HumanEval+ 修复率 73%–82%，比 GRPO 高 37–58 个百分点，Qwen3-14B 以 6.5 倍更少的 GPU 时间达到同等精度。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月1日-35失败样本也能教-12-01)]]></description>
-<pubDate>Tue, 01 Dec 2026 00:54:33 GMT</pubDate>
-</item>
-<item>
-<title>12月1日 (4/5) Endogenous Forgetting in RL Post-Training</title>
-<link>https://arxiv.org/abs/2611.35529</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.35529</guid>
-<description><![CDATA[**作者**：Jingyan Shen 等（纽约大学、微软研究院）
-
-**总结**：纽约大学与微软研究院发现 on-policy RL 后训练存在内生遗忘：策略演化自己制造课程，学了又忘，顺序 SFT 的未恢复损失显著高于打乱顺序。成功轨迹回放可系统性减少遗忘、提升解题覆盖率，数学任务上 pass@64 最高提升 7.2 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月1日-45RL-后训练的内生遗忘-12-01)]]></description>
-<pubDate>Tue, 01 Dec 2026 00:54:33 GMT</pubDate>
-</item>
-<item>
-<title>12月1日 (5/5) Beyond Sharpening: Proper Scoring Policy Optimization for Online LLM Reasoning</title>
-<link>https://arxiv.org/abs/2611.37158</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.37158</guid>
-<description><![CDATA[**作者**：Zhengyuan Fan（西北工业大学）
-
-**总结**：西北工业大学的单作者工作把 GRPO 的 pass@1 目标精确拆成 Brier 分数与无标签锐化项，证明 GRPO 的增益几乎全来自前两层误差、且会放大少数派正确答案的丢失。提出的 PSPO 在仿真中把第三层问题占比从 21% 降到 0%，pass@16 从 0.866 升到 0.978。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月1日-55PSPO超越锐化-12-01)
-
-**今日点评**：今天五篇的共同主线是“RL 训练的效率与保真”：PocketRL 把 RLVR 的硬件门槛打到一张消费级显卡，ProCAP 与“失败样本”两篇分别从信用分配和失败监督上省预算、提信号精度，内生遗忘与 PSPO 则提醒我们——只盯 pass@1 会丢掉覆盖率与少数派正确答案。最值得跟进的是 PocketRL（可直接上手复现）与 ProCAP（长程智能体 RL 的信用分配新范式）。]]></description>
-<pubDate>Tue, 01 Dec 2026 00:54:33 GMT</pubDate>
-</item>
-<item>
 <title>12月2日 (1/5) Ratio-Free Policy Optimization: A Bias-Variance View of On-Policy Fine-Tuning</title>
 <link>https://arxiv.org/abs/2611.38446</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2611.38446</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月30日-55GoodRUA提速242倍-12-30)]]></description>
 <pubDate>Wed, 30 Dec 2026 00:50:10 +0000</pubDate>
+</item>
+<item>
+<title>12月31日 (1/5) A Deep Dive into Privileged Critics for Agentic RL</title>
+<link>https://arxiv.org/abs/2612.46772</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.46772</guid>
+<description><![CDATA[**作者**：Xintong Zhang 等（Accio Team, Alibaba Group、Beijing Institute of Technology）
+
+**总结**：把任务已有的评分标准（rubric、功能测试、验证脚本）只喂给 PPO 的 critic、actor 不变，五个留出基准比标准 PPO 高 0.76–3.37 分。达到相同训练奖励目标少用 10.4%–18.7% 的 rollout，收益主要来自对失败尝试更强的负反馈。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月31日-15特权Critic提效-12-31)]]></description>
+<pubDate>Thu, 31 Dec 2026 00:49:33 +0000</pubDate>
+</item>
+<item>
+<title>12月31日 (2/5) Deleted Rare Successes: Importance-Ratio Masking and Knowledge Collapse in Agentic RL</title>
+<link>https://arxiv.org/abs/2612.45716</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.45716</guid>
+<description><![CDATA[**作者**：Chuanqi Gao 等（Central South University）
+
+**总结**：重要性比率掩码删 token 梯度时，会系统性删掉低概率的「稀有成功」，使长尾知识塌陷：最不热门事实准确率训练降 2.3 分、删梯度再降 2.0 分。提出的 TAM 只封顶不删除，任务分相当时把长尾损失削减 50%–68%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月31日-25稀有成功被删-12-31)]]></description>
+<pubDate>Thu, 31 Dec 2026 00:49:33 +0000</pubDate>
+</item>
+<item>
+<title>12月31日 (3/5) Lightning Vision: A Roadmap to the Accuracy-Efficiency Frontier of Reasoning Vision-Language Models through On-Policy Distillation</title>
+<link>https://arxiv.org/abs/2612.46155</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.46155</guid>
+<description><![CDATA[**作者**：Yecheng Wu 等（Massachusetts Institute of Technology、NVIDIA）
+
+**总结**：为推理型 VLM 设计 OPD 配方：准确性信号须来自视觉理解差异，视觉推理又比文本推理更可压缩。联合蒸馏两种信号后，六个学生模型平均准确率 +1.54 个百分点，生成 token 减少 21.2%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月31日-35视觉OPD提速-12-31)]]></description>
+<pubDate>Thu, 31 Dec 2026 00:49:33 +0000</pubDate>
+</item>
+<item>
+<title>12月31日 (4/5) VISPO: Verification-State-Aware Policy Optimization for Reliable Multimodal Reasoning</title>
+<link>https://arxiv.org/abs/2612.46157</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.46157</guid>
+<description><![CDATA[**作者**：Yanhui Zhang 等（Nanjing University of Science and Technology）
+
+**总结**：训练能调用工具取证的 agentic verifier，按支持/不足/矛盾三状态做区域级 credit 重分配。VISPO-R 使 Qwen3-VL-8B 七基准平均分从 GRPO 的 62.7 提到 68.2，数学、通用推理、幻觉基准平均相对提升 13.6%、5.6%、10.3%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月31日-45验证状态感知优化-12-31)]]></description>
+<pubDate>Thu, 31 Dec 2026 00:49:33 +0000</pubDate>
+</item>
+<item>
+<title>12月31日 (5/5) Reflection-Conditioned Teacher-Student Test-Time Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.46050</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.46050</guid>
+<description><![CDATA[**作者**：Jianghao Wu 等（Monash University）
+
+**总结**：同一策略分饰学生与反思条件教师：教师给学生轨迹软一致性分数，CGTD 只挑 20% 分歧 token 做 mask-selective GRPO。Qwen3-4B 上 MMLU-Hard P@1 从 24.66 提到 32.88，AMC23 从 65.00 提到 82.50。
+
+**今日点评**：今天五篇的主线是评价信号与 token 级 credit：特权 critic 把评分标准喂给价值估计省下 10.4%–18.7% rollout；稀有成功被掩码删除则提醒稳定性操作会误伤长尾知识；Lightning Vision 讲 OPD 信号的选择与位置；VISPO 用可训练 verifier 做区域 credit 分配；RCTS 在无标签测试时用反思教师挑 token 更新。共同趋势是 RL 提效从「调算法」转向「设计信号的粒度与来源」。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月31日-55反思师生测试时RL-12-31)]]></description>
+<pubDate>Thu, 31 Dec 2026 00:49:33 +0000</pubDate>
 </item>
 </channel>
 </rss>
