@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>12月2日 (1/5) Ratio-Free Policy Optimization: A Bias-Variance View of On-Policy Fine-Tuning</title>
-<link>https://arxiv.org/abs/2611.38446</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.38446</guid>
-<description><![CDATA[**作者**：Xiaohu Xie 等（Amazon）
-
-**总结**：Amazon 团队发现实际 LLM 强化学习从不是严格 on-policy：每批 rollout 复用多步优化、采样来自独立推理引擎，GRPO 会随之退化甚至在代码任务上崩溃。RFPO 去掉重要性比率，改用优势加权的极大似然目标，辅以 z-score 优势、负样本与逐 token 信任域，在 Qwen3-4B 上全程稳定（MATH-500 0.873–0.875、LiveCodeBench-v6 0.67），且每步比无 KL 的 GRPO 快 1.4 倍。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-15无比率策略优化-12-02)]]></description>
-<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
-</item>
-<item>
-<title>12月2日 (2/5) Thompson-Sampled Curriculum for GRPO: Improving the Accuracy-Rollout Efficiency Frontier</title>
-<link>https://arxiv.org/abs/2611.39369</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.39369</guid>
-<description><![CDATA[**作者**：O. Ozan Koyluoglu（Samaya AI）
-
-**总结**：GRPO 只有组内奖励有差异时才产生梯度，标准数学集上约一半 rollout 落在零方差组、白白烧掉算力。Samaya AI 的 Thompson 采样课程在生成前预测哪些 prompt 会产出有区分度的奖励，Qwen3-1.7B 训练带来的准确率增益相对提高约 32%，去除 55–96% 的零方差组，DAPO 达到同样精度约需 2 倍 rollout。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-25GRPO-课程采样提效-12-02-2)]]></description>
-<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
-</item>
-<item>
-<title>12月2日 (3/5) LookAheadOPD: Progress-Guided On-Policy Distillation for Agentic Tasks</title>
-<link>https://arxiv.org/abs/2611.38242</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.38242</guid>
-<description><![CDATA[**作者**：Haojun Shi 等（耶鲁大学）
-
-**总结**：耶鲁团队指出教师偏好的动作未必推动任务进展，LookAheadOPD 在师生分歧的决策点做 5 步前瞻、按预期进展自适应加权蒸馏强度。Qwen3-4B 学生在 ALFWorld、WebShop、ScienceWorld 上成功率分别达 47.4%、22.2%、26.2%，全面超过 30B 教师。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-35前瞻式-OPD-蒸馏-12-02)]]></description>
-<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
-</item>
-<item>
-<title>12月2日 (4/5) Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</title>
-<link>https://arxiv.org/abs/2611.41862</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.41862</guid>
-<description><![CDATA[**作者**：Milad Aghajohari 等（Mila、蒙特利尔大学）
-
-**总结**：Mila 团队重新框定 RLVR 失配问题——应训练采样器而非训练器，在训练器前向中重放采样器的隐状态、logits 与路由决策。在 INT8 采样、INT4 KV 缓存与权重陈旧等严重失配下更稳定、奖励更高，且从数学上证明 Score Centering 只是其特例。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-45训练采样器而非训练器-12-02)]]></description>
-<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
-</item>
-<item>
-<title>12月2日 (5/5) Draw Once: Coupled Stochastic Rounding for RL Post-Training</title>
-<link>https://arxiv.org/abs/2611.39082</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2611.39082</guid>
-<description><![CDATA[**作者**：Chuyue Wang 等（宾夕法尼亚大学）
-
-**总结**：宾大团队发现 RL 后训练每次导出 FP8 权重都重新随机舍入，一次 redraw 约改变三分之一权重，既耗带宽又扰动似然比。Draw Once 让每个权重只抽一次阈值、每次导出复用，逻辑谜题准确率提高 11.1–19.4 个百分点，编码权重变化的字节数降到 1/266。
-
-**今日点评**：今日五篇共同指向 RL 训练的“漂移”与“浪费”：RFPO 与 Sampler Replay 分别从优化器与采样器两侧处理训练–推理漂移，TSC 盯住 GRPO 一半算力白烧的零方差组，LookAheadOPD 让教师监督只花在能推进任务的决策上，Draw Once 则把 FP8 舍入噪声从权重导出中钉死。最值得跟进的是 RFPO（GRPO 在代码任务上的崩溃是生产级 RL 的真问题）与 Sampler Replay（概念重构加多尺度验证）。另外值得注意：今天同一批里还有 Δ-OPD、FrontierSD 两篇 OPD 相关工作，OPD 正从“怎么蒸”走向“蒸哪里”。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月2日-55一次舍入稳-RL-训练-12-02-3)]]></description>
-<pubDate>Wed, 02 Dec 2026 00:58:51 +0000</pubDate>
-</item>
-<item>
 <title>12月3日 (1/5) Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning</title>
 <link>https://arxiv.org/abs/2612.02448</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2612.02448</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月31日-55反思师生测试时RL-12-31)]]></description>
 <pubDate>Thu, 31 Dec 2026 00:49:33 +0000</pubDate>
+</item>
+<item>
+<title>1月1日 (1/5) Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use</title>
+<link>https://arxiv.org/abs/2612.48633</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48633</guid>
+<description><![CDATA[**作者**：Zhixiang Wei 等
+
+**总结**：35B 总参、每 token 激活 3B 的纯 GUI 电脑操作智能体，只看截图用键鼠，三平台开源前列：MacAgentBench 75.0%、MacArena 89.6%、OSWorld 2.1 56.1%。靠可判分任务构造、全异步 RL、细粒度部分分与前缀树逐轮信用分配实现。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月1日-15紧凑GUI智能体-01-01)]]></description>
+<pubDate>Fri, 01 Jan 2027 00:48:55 +0000</pubDate>
+</item>
+<item>
+<title>1月1日 (2/5) Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation</title>
+<link>https://arxiv.org/abs/2612.49083</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49083</guid>
+<description><![CDATA[**作者**：Anikait Singh 等（Meta Superintelligence Labs、Stanford、CMU）
+
+**总结**：无验证器的开放任务里，智能体部署时用少量交互发现自然语言评价量规，量规生成器与 LLM judge 联合 RL 优化恢复 oracle 排序，再用于排序或轻量 RL 适配，胜 ICL 与进化搜索等非 oracle 基线。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月1日-25部署时发现量规-01-01)]]></description>
+<pubDate>Fri, 01 Jan 2027 00:48:55 +0000</pubDate>
+</item>
+<item>
+<title>1月1日 (3/5) Can Deliberative Thinking Replace Ground-Truth Verifiers? Compiling Verification Compute into Weights for Zero-Label Self-Evolution</title>
+<link>https://arxiv.org/abs/2612.48423</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48423</guid>
+<description><![CDATA[**作者**：Haoyue Liu 等（香港中文大学（深圳）、大连理工大学）
+
+**总结**：C2W 用同权重审慎思考做盲审替代金标验证器，零标签自进化：竞赛数学 +3.3~5.8 分、Pass@N +5.8~7.3 分，反超 Oracle GRPO-GT 2.2 分，8B GPQA-Diamond 50.51%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月1日-35审慎思考替验证器-01-01)]]></description>
+<pubDate>Fri, 01 Jan 2027 00:48:55 +0000</pubDate>
+</item>
+<item>
+<title>1月1日 (4/5) FlowMentor: A Generative Critic for RL and On-Policy Distillation in Text-to-Image Generation</title>
+<link>https://arxiv.org/abs/2612.48368</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48368</guid>
+<description><![CDATA[**作者**：Zeeshan Khan 等（Inria、ENS、CNRS、PSL）
+
+**总结**：单个潜空间生成式 Critic 统一文生图 RL 与 on-policy 蒸馏，同时给稠密奖励与去噪教师目标；SD3.5-M 三基准胜先前方法、训练成本降 10 倍以上，FLUX.1-dev GenEval-2 64.5 开源新高。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月1日-45生成式Critic统一RL与OPD-01-01)]]></description>
+<pubDate>Fri, 01 Jan 2027 00:48:55 +0000</pubDate>
+</item>
+<item>
+<title>1月1日 (5/5) PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents</title>
+<link>https://arxiv.org/abs/2612.48089</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48089</guid>
+<description><![CDATA[**作者**：Qingliang Zhang 等（ByteDance、南开大学、清华大学、中科院计算机网络信息中心）
+
+**总结**：给 GRPO 加自动进度清单奖励与分层（轨迹间+子任务级）优势，8B 模型长程 GUI 三场景平均成功率 79.3%，超 GRPO 16.0 个百分点，一次性训练成本 823 美元。
+
+**今日点评**：今日五篇一条主线——信用与验证。Youtu-VL-GUI 与 PAGE 都在解决长轨迹信用分配；Meta-Rubrics 与 C2W 都在无标签时自造验证信号；FlowMentor 把裁判与教师合一。高效 RL 的增益越来越来自奖励/验证/信用的结构设计，而非单纯堆 rollout。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月1日-55进度感知GUI强化学习-01-01)]]></description>
+<pubDate>Fri, 01 Jan 2027 00:48:55 +0000</pubDate>
 </item>
 </channel>
 </rss>
