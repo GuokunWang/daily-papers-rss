@@ -6,63 +6,6 @@
 <description>每天精选 5 篇值得读的论文，中文解读。</description>
 <language>zh-CN</language>
 <item>
-<title>12月3日 (1/5) Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2612.02448</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.02448</guid>
-<description><![CDATA[**作者**：Ruixiang Zhang（Apple）
-
-**总结**：Apple 单作者提出序列级分数中心化 SeqSC，解决序列级 RL 方法在量化、带噪、陈旧采样器下的漂移与崩溃。Qwen3 4B–30B 在 15 种失配设置下零崩溃，相对 token 级中心化平均准确率提升 6.6–14.6 个百分点，MoE 模型上达到同等精度所需训练步数约减半。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月3日-15序列级分数中心化-12-03)]]></description>
-<pubDate>Thu, 03 Dec 2026 00:53:57 GMT</pubDate>
-</item>
-<item>
-<title>12月3日 (2/5) Refresh or Reweight? Two Kinds of Training-Inference Mismatch in LLM Reinforcement Learning</title>
-<link>https://arxiv.org/abs/2612.02058</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.02058</guid>
-<description><![CDATA[**作者**：Runguo Li 等（伊利诺伊大学香槟分校、图宾根大学、中南林业科技大学）
-
-**总结**：把训练-推理失配拆成“权重滞后”与“引擎差异”两类，提出 GRACE（门控刷新 + 中心化估计）。9 种设置全部最优，滞后采样器下比在策略训练少用 7–9 倍刷新，NVFP4 下比中心化截断重要性采样高至 4.4 个百分点，单步成本低 11%。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月3日-25刷新还是重加权-12-03)]]></description>
-<pubDate>Thu, 03 Dec 2026 00:53:57 GMT</pubDate>
-</item>
-<item>
-<title>12月3日 (3/5) Help Is Not Always a Cost: Difficulty-Aware RL for Efficient Hybrid Intelligence</title>
-<link>https://arxiv.org/abs/2612.01473</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.01473</guid>
-<description><![CDATA[**作者**：Hanning Zhang 等（加州大学圣芭芭拉分校、NVIDIA）
-
-**总结**：本地 Qwen3-4B 编排器可随时调用云端 GPT-OSS-20B 专家，难度感知 RL 按题目难度决定“求助是加分还是扣分”。AIME-2025 上委派 31.9% 达 72.3%，比同委派率的 DA-GRPO 高 5 个百分点；零样本迁移到 Claw-Eval 得 57.0%，超过 Oracle 界。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月3日-35求助不是成本-12-03)]]></description>
-<pubDate>Thu, 03 Dec 2026 00:53:57 GMT</pubDate>
-</item>
-<item>
-<title>12月3日 (4/5) ReBranch: Self-Evolving Agents through Retrospective Branching</title>
-<link>https://arxiv.org/abs/2612.01870</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.01870</guid>
-<description><![CDATA[**作者**：Jie Deng 等（中国科学院软件研究所、中国科学院大学）
-
-**总结**：把失败轨迹变成“修订任务”：策略自己提议修订位置与替代动作，并用原始任务奖励独立执行验证。Qwen3-4B 在 WebShop、ALFWorld、ScienceWorld 上直接执行平均成功率 78.1%、一次修订后 88.3%，比同起点 GRPO 高 1.7 与 8.7 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月3日-45回溯分支自进化-12-03)]]></description>
-<pubDate>Thu, 03 Dec 2026 00:53:57 GMT</pubDate>
-</item>
-<item>
-<title>12月3日 (5/5) Parity Replay: Recovering Unfiltered Rollouts from Filtered LLM Self-Training Logs</title>
-<link>https://arxiv.org/abs/2612.00739</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.00739</guid>
-<description><![CDATA[**作者**：Bo Li 等（亚利桑那州立大学、浙江大学）
-
-**总结**：RLVR 日志只保留“有对有错”的混合组，带来幸存者偏差；奇偶重放用一个无训练的简单规则把零梯度组比例的低估从 5.50/10.68 个百分点压到 0.29/0.43，并证明重放一半已是上限。HumanEval 上 pass@8 偏差从 +4.6/+6.8 降到 −0.2 个百分点。
-
-**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--12月3日-55奇偶重放去偏-12-03)
-
-**今日点评**：五篇的共同主线是“训练信号的失真与修正”。SeqSC 与 GRACE 修 rollout 与训练器之间的漂移和失配：一个把中心化做到序列级，一个先拆解偏差再决定刷新还是截断；Parity Replay 修日志过滤带来的幸存者偏差；难度感知 RL 修“求助=成本”的奖励符号；ReBranch 把失败变成带验证的训练信号。最值得跟进的是 SeqSC 与 GRACE——两者同日给出互补解法，若在做 MoE 或异步 RL 训练，建议两篇合读。另注：微软的 Freehand（agent harness，11 个设置平均 +5.1 分、成本 −49%）与 EnvOpt（agent post-training 环境优化）同日登上 HF 热门，可作备选关注。]]></description>
-<pubDate>Thu, 03 Dec 2026 00:53:57 GMT</pubDate>
-</item>
-<item>
 <title>12月4日 (1/5) Grounded Policy Learning for Computer Use Agents</title>
 <link>https://arxiv.org/abs/2612.04357</link>
 <guid isPermaLink="true">https://arxiv.org/abs/2612.04357</guid>
@@ -1714,6 +1657,63 @@
 
 **论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月1日-55进度感知GUI强化学习-01-01)]]></description>
 <pubDate>Fri, 01 Jan 2027 00:48:55 +0000</pubDate>
+</item>
+<item>
+<title>1月2日 (1/5) Score Centering Beyond The First Step</title>
+<link>https://arxiv.org/abs/2612.50712</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.50712</guid>
+<description><![CDATA[**作者**：Yu (Sid) Wang（Microsoft）
+
+**总结**：把 Score Centering 还原为 token 级目标的梯度，再在同一批 rollout 上做多步最小二乘回归，不增加采样量。INTELLECT-2 Math 上 800 次更新峰值/平均准确率比最优 GRPO 高 4.30/5.46 个百分点，峰值达 81.45%。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月2日-15同批多步更新提效-01-02-2)]]></description>
+<pubDate>Sat, 02 Jan 2027 00:49:47 +0000</pubDate>
+</item>
+<item>
+<title>1月2日 (2/5) Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.49920</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49920</guid>
+<description><![CDATA[**作者**：Xiang Chen 等（同济大学、湖南大学）
+
+**总结**：固定 token 预算下，把预算跨 prompt 重新分配远胜组内精挑续写：冻结审计梯度 MSE 降 29.50%，学到先验加每题一抽降 39.04%。在线训练半预算准确率反超全量生成 4.952 个百分点。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月2日-25跨题分配预算更省-01-02)]]></description>
+<pubDate>Sat, 02 Jan 2027 00:49:47 +0000</pubDate>
+</item>
+<item>
+<title>1月2日 (3/5) Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading</title>
+<link>https://arxiv.org/abs/2612.51113</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.51113</guid>
+<description><![CDATA[**作者**：Ziyang Xu 等（香港中文大学、中科院自动化所）
+
+**总结**：Premise-Lift 用一次冻结参考前向做符号对称扰动信用分配，零 CoT 打分、零额外 rollout。Qwen3-8B 上比 Dr.GRPO 高 6.4 个百分点，Qwen3-4B 上高 13.4 个百分点，并给出符号对称中性的充要条件定理。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月2日-35前提扰动信用分配-01-02)]]></description>
+<pubDate>Sat, 02 Jan 2027 00:49:47 +0000</pubDate>
+</item>
+<item>
+<title>1月2日 (4/5) OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning</title>
+<link>https://arxiv.org/abs/2612.50992</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.50992</guid>
+<description><![CDATA[**作者**：Haoran Luo 等（南洋理工大学、北京邮电大学、新加坡国立大学）
+
+**总结**：窗口填满前主动分段压缩、超图记忆保留可重开的原始媒体、每段独立样本做单 rollout RL。12 个全模态基准全部领先，平均 F1 27.0，比最强基线高 4.5 分。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月2日-45全模态上下文压缩-01-02)]]></description>
+<pubDate>Sat, 02 Jan 2027 00:49:47 +0000</pubDate>
+</item>
+<item>
+<title>1月2日 (5/5) Overthinking Contagion Collapse: Finite-Budget Thinking-Mode Distillation Failure and Zero-Teacher RL Recovery</title>
+<link>https://arxiv.org/abs/2612.49677</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49677</guid>
+<description><![CDATA[**作者**：Yuanshuo Wang 等
+
+**总结**：有限预算下把 4B thinking 教师 OPD 蒸馏进 0.6B 会引发过思传染崩塌，MATH-500@2048 掉 18–22 个百分点、截断率升至 77.2%–81.2%。零教师长度感知 Budget-GRPO 反而涨 15.8 个百分点，零验证器版基本打平。
+
+**今日点评**：五篇里四篇在抠同一件事——预算。Score Centering 多步回归是「同批数据多走几步」，选择性续写是「token 跨题分配」，Premise-Lift 是「一次冻结前向换信用」，过思崩塌则是反面教材：预算有限时蒸馏 thinking 教师反而有害。OmniPlex-RL 把同样思路搬到全模态智能体。高效 RL 的共识正在形成：先把每一份采样预算吃干，再谈加量。
+
+**论文笔记**：[点击查看](https://telegra.ph/每日论文速览--1月2日-55思考蒸馏过思崩塌-01-02-2)]]></description>
+<pubDate>Sat, 02 Jan 2027 00:49:47 +0000</pubDate>
 </item>
 </channel>
 </rss>
